@@ -216,7 +216,8 @@ def segmented(look, spine, cuts, ids, overlap, stripe_n, tip_cap=0.14, end="", l
             c_ = (x + tx * d * joint_cap * 0.9, y + ty * d * joint_cap * 0.9)
             extra += line(f"M{_f(a_)} Q{_f(c_)} {_f(b_)}", joint_line, 2)
         hidden = (0, pcap[0] - 1) if tight_joints else ()     # first stretch of each edge lies under the segment (or body) in front
-        shape = rig_part(look, pts, skip=pcap + hidden + (dcap if tight_joints and not last else ()), seam=() if last or tight_joints else dcap, seam_op=0.22,
+        shape = rig_part(look, pts, skip=pcap + hidden + (dcap if not last and (tight_joints or not joint_line) else ()),
+                         seam=() if last or tight_joints or not joint_line else dcap, seam_op=joint_line,
                          belly=band_belly(spine, max(0, s0 - overlap), s1), layers=spine_stripes(spine, s0, s1, stripe_n[k]) + extra)
         if under: shape = under(k, s0, s1) + shape
         x, y, *_ = spine.at(s0)

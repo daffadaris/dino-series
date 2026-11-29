@@ -62,7 +62,7 @@ def hind_leg(side):
     foot = piv(f"foot-{side}", f"{C}-foot", *F(ANKLE[0] + o[0], ANKLE[1] + o[1]),
                part(m(FOOT, o), far=far, tex=False) + toes(side, HIND_TOES, far, o, h=0.085))
     shin = piv(f"shin-{side}", f"{C}-shin", *F(KNEE[0] + o[0], KNEE[1] + o[1]), foot + part(m(SHIN, o), far=far))
-    return piv(f"leg-{side}", f"{C}-leg", *F(HIP[0] + o[0], HIP[1] + o[1]), shin + part(m(THIGH, o), skip=(7, 8), seam=(0, 6), far=far, seam_op=0.3))
+    return piv(f"leg-{side}", f"{C}-leg", *F(HIP[0] + o[0], HIP[1] + o[1]), shin + part(m(THIGH, o), skip=tuple(range(9)), far=far))   # thigh lies inside the body outline: shading only
 
 # ------------------------------------------------------------------ forelimbs: upper arm > forearm > hand (five toes, inner two hoofed)
 UPPER_ARM = [(1.5, 1.5), (2.0, 1.5), (2.05, 1.1), (1.95, 0.75), (1.8, 0.68), (1.62, 0.78), (1.52, 1.15)]
@@ -75,7 +75,7 @@ def foreleg(side):
     digits = f'<g id="digits-{side}" class="{C}-digits">{toes(side, FRONT_TOES, far, o, kind="finger", hooved=(1, 2), h=0.09)}</g>'
     hand = piv(f"hand-{side}", f"{C}-hand", *F(WRIST[0] + o[0], WRIST[1] + o[1]), part(m(HAND, o), far=far, tex=False) + digits)
     forearm = piv(f"forearm-{side}", f"{C}-forearm", *F(ELBOW[0] + o[0], ELBOW[1] + o[1]), part(m(FOREARM, o), far=far) + hand)
-    return piv(f"foreleg-{side}", f"{C}-foreleg", *F(SHOULDER[0] + o[0], SHOULDER[1] + o[1]), forearm + part(m(UPPER_ARM, o), skip=(0,), seam=(1, 6), far=far, seam_op=0.3))
+    return piv(f"foreleg-{side}", f"{C}-foreleg", *F(SHOULDER[0] + o[0], SHOULDER[1] + o[1]), forearm + part(m(UPPER_ARM, o), skip=tuple(range(7)), far=far))
 
 # ------------------------------------------------------------------ plates: 19, staggered in two rows, set in the skin
 # (number, x along the back in metres, height, row): largest (13) over the hips; odd numbers near row, even far row
@@ -123,10 +123,10 @@ PELVIS = [(-0.6, 2.08), (-0.2, 2.25), (0.3, 2.28), (0.7, 2.2), (0.8, 1.6), (0.5,
 body_poly = m([(-0.5, 2.0), (0.8, 2.05), (2.2, 1.5), (2.2, 1.0), (1.0, 0.8), (-0.3, 1.3)])
 BODY = piv("body", f"{C}-body", *F(0.9, 0.9), (
     f'<g id="plates" class="{C}-plates">' + plates_where(lambda x: -0.2 < x < 2.25) + "</g>"
-    + f'<g id="abdomen" class="{C}-abdomen">' + part(m(BARREL), skip=(7, 8), belly=K.smooth(m(BELLY))[0],
+    + f'<g id="abdomen" class="{C}-abdomen">' + part(m(BARREL), skip=(0, 7, 8, 15, 16), belly=K.smooth(m(BELLY))[0],
                                                      layers=dots(body_poly, 60, 1.4, 2.4, 0.08, seed=17)) + "</g>"
-    + f'<g id="pelvis" class="{C}-pelvis">' + part(m(PELVIS), seam=(3, 4), seam_op=0.1) + "</g>"
-    + f'<g id="chest" class="{C}-chest">' + part(m(CHEST), skip=(3, 4), seam=(7, 8, 9), seam_op=0.1,
+    + f'<g id="pelvis" class="{C}-pelvis">' + part(m(PELVIS), skip=(0, 3, 4, 8, 9)) + "</g>"
+    + f'<g id="chest" class="{C}-chest">' + part(m(CHEST), skip=(3, 4, 7, 8, 9),
                                                   belly=K.smooth(m([(2.4, 1.01), (2.0, 0.8), (1.5, 0.7), (1.45, 0.95), (2.0, 1.05), (2.4, 1.2), (2.62, 1.2), (2.6, 1.08)]))[0]) + "</g>"))
 
 # ------------------------------------------------------------------ tail: base, middle, tip; four spikes on the tip
@@ -157,7 +157,7 @@ def tail_under(k, s0, s1):
     lo, hi = (a - F.x0) / S, (b - F.x0) / S
     return plates_where(lambda x: lo < x <= hi and x <= -0.2, TAIL_SPINE) + (SPIKES_FAR if k == 2 else "")
 
-TAIL = K.segmented(LOOK, TAIL_SPINE, TAIL_CUTS, TAIL_IDS, 0.3 * S, [3, 3, 2], tip_cap=0.5, end=SPIKES_NEAR, under=tail_under)
+TAIL = K.segmented(LOOK, TAIL_SPINE, TAIL_CUTS, TAIL_IDS, 0.3 * S, [3, 3, 2], tip_cap=0.5, end=SPIKES_NEAR, under=tail_under, joint_line=0)
 
 # ------------------------------------------------------------------ head: very small, long and low; toothless beak at the front
 HF = K.Frame(0, 0, S)

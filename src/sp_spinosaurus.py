@@ -50,7 +50,7 @@ def hind_leg(side):
                    for i, (b, ln, h) in enumerate(TOES))
     foot = piv(f"foot-{side}", f"{C}-foot", *F(ANKLE[0] + o[0], ANKLE[1] + o[1]), part(m(FOOT, o), far=far, tex=False) + toes)
     shin = piv(f"shin-{side}", f"{C}-shin", *F(KNEE[0] + o[0], KNEE[1] + o[1]), foot + part(m(SHIN, o), far=far))
-    return piv(f"leg-{side}", f"{C}-leg", *F(HIP[0] + o[0], HIP[1] + o[1]), shin + part(m(THIGH, o), skip=(7, 8), seam=(0, 6), far=far, seam_op=0.3))
+    return piv(f"leg-{side}", f"{C}-leg", *F(HIP[0] + o[0], HIP[1] + o[1]), shin + part(m(THIGH, o), skip=(0, 1, 6, 7, 8), far=far))
 
 # ------------------------------------------------------------------ arms: upper arm > forearm > hand > three fingers (digit I claw enlarged)
 UPPER_ARM = [(2.85, 3.05), (3.45, 3.05), (3.6, 2.55), (3.5, 2.05), (3.32, 1.92), (3.15, 2.1), (2.95, 2.6)]
@@ -75,7 +75,7 @@ def arm(side):
                        part(m(fb, o), far=far, tex=False) + path(K.smooth(m(cl, o))[0], CLAW, 0.85 if far else None))
     hand = piv(f"hand-{side}", f"{C}-hand", *F(WRIST[0] + o[0], WRIST[1] + o[1]), fingers + part(m(PALM, o), far=far, tex=False))
     forearm = piv(f"forearm-{side}", f"{C}-forearm", *F(ELBOW[0] + o[0], ELBOW[1] + o[1]), hand + part(m(FOREARM, o), far=far))
-    return piv(f"arm-{side}", f"{C}-arm", *F(SHOULDER[0] + o[0], SHOULDER[1] + o[1]), forearm + part(m(UPPER_ARM, o), skip=(0, 6), seam=(1, 5), far=far, seam_op=0.22))
+    return piv(f"arm-{side}", f"{C}-arm", *F(SHOULDER[0] + o[0], SHOULDER[1] + o[1]), forearm + part(m(UPPER_ARM, o), skip=(0, 1, 2, 5, 6), far=far))
 
 # ------------------------------------------------------------------ tail: five nested segments; deep paddle from tall spines and chevrons
 TAIL_SPINE = K.Spine([(*F(x, y), d * S) for x, y, d in
@@ -94,7 +94,7 @@ def tail_rays(k, s0, s1):
     return line(d, 0.16, 1.8)
 
 TAIL = K.segmented(LOOK, TAIL_SPINE, [0, 0.2, 0.4, 0.6, 0.8, 1.0], ["tail", "tail-2", "tail-3", "tail-4", "tail-5"], 0.35 * S,
-                   [3, 3, 3, 3, 2], tip_cap=0.35, layers=tail_rays)
+                   [3, 3, 3, 3, 2], tip_cap=0.35, layers=tail_rays, joint_line=0)
 
 # ------------------------------------------------------------------ head: long, low skull; lower jaw on its own hinge
 HF = K.Frame(0, 0, S)
@@ -139,7 +139,7 @@ NECK_SPINE = K.Spine([(*F(x, y), d * S) for x, y, d in [(2.85, 3.0, 1.1), (3.5, 
 hx, hy, htx, hty, _ = NECK_SPINE.at(NECK_SPINE.length)
 HEAD = (f'<g transform="translate({hx:.1f} {hy:.1f}) rotate({HEAD_ANGLE})">'
         + piv("head", f"{C}-head", 0, 0, SKULL_G + JAW + UPPER) + "</g>")
-NECK = K.segmented(LOOK, NECK_SPINE, [0, 0.5, 1.0], ["neck", "neck-2"], 0.3 * S, [2, 2], tip_cap=0.1, end=HEAD)
+NECK = K.segmented(LOOK, NECK_SPINE, [0, 0.5, 1.0], ["neck", "neck-2"], 0.3 * S, [2, 2], tip_cap=0.1, end=HEAD, joint_line=0)
 
 # ------------------------------------------------------------------ torso and sail
 BACK = [(-1.45, 2.95), (-1.3, 3.08), (-0.6, 3.25), (0.4, 3.3), (1.4, 3.32), (2.3, 3.37), (2.75, 3.56), (3.2, 3.8), (3.5, 3.95)]   # runs on into the neck top
@@ -165,10 +165,10 @@ def sail():
 body_poly = m([(-1.2, 3.0), (1.5, 3.2), (3.4, 3.3), (3.2, 2.2), (1.5, 1.95), (-0.8, 2.5)])
 BODY = piv("body", f"{C}-body", *F(1.4, 1.6), (
     sail()
-    + f'<g id="abdomen" class="{C}-abdomen">' + part(m(BARREL), skip=(7, 8), seam=(9,), seam_op=0.18, belly=K.smooth(m(BELLY))[0],
+    + f'<g id="abdomen" class="{C}-abdomen">' + part(m(BARREL), skip=(7, 8, 9, 17, 18), belly=K.smooth(m(BELLY))[0],
                                                      layers=dots(body_poly, 70, 1.4, 2.4, 0.08, seed=13)) + "</g>"
-    + f'<g id="pelvis" class="{C}-pelvis">' + part(m(PELVIS), seam=(3, 4), seam_op=0.1) + "</g>"
-    + f'<g id="chest" class="{C}-chest">' + part(m(CHEST), skip=(4, 5), seam=(6, 9, 10, 11), seam_op=0.1,
+    + f'<g id="pelvis" class="{C}-pelvis">' + part(m(PELVIS), skip=(3, 4, 8, 9)) + "</g>"
+    + f'<g id="chest" class="{C}-chest">' + part(m(CHEST), skip=(4, 5, 6, 9, 10, 11),
                                                   belly=K.smooth(m([(3.5, 2.45), (3.0, 2.05), (2.2, 1.82), (2.1, 2.18), (3.0, 2.35), (3.45, 2.75)]))[0]) + "</g>"))
 
 # ------------------------------------------------------------------ hidden skeletal guide (joint centres and spines, for editing)

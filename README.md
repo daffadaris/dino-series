@@ -179,7 +179,7 @@ Each poster's background comes from `src/scenery.py`, and its plants come from t
 
 The poster measures each drawing along its snout-to-tail midline where the species gives one (the titanosaur and Spinosaurus, whose raised necks make the straight-line span much shorter than the animal), and across its nose-to-tail span otherwise. Each animal is shown frozen at the height of its move; tapping one plays the move.
 
-T. rex 12 m (Natural History Museum; the most complete skeleton is 12.3–12.4 m). Triceratops 8–9 m, drawn at 8.5 m. *Stegosaurus stenops* about 6.5 m; the often-quoted 9 m belongs to the larger *S. ungulatus*. Patagotitan about 31 m: the 37 m estimate of 2017 was later revised down (Paul 2019, 2024). Ankylosaurus 6–8 m, drawn at 7 m. Spinosaurus about 14 m (Sereno and others 2022).
+T. rex 12 m (Natural History Museum; the most complete skeleton is 12.3–12.4 m). Triceratops 8–9 m, drawn at 8.5 m. *Stegosaurus stenops* about 6.5 m; the often-quoted 9 m belongs to the larger *S. ungulatus*. Patagotitan about 31 m: the 37 m estimate of 2017 was later revised down (Paul 2019, 2024). Ankylosaurus 6–8 m, drawn at 7 m. Spinosaurus about 14 m (Sereno and others 2022). Pachycephalosaurus drawn at 4.5 m, the top of the 4–4.5 m range in `RESEARCH_GUIDE.md` (decided 2026-11-29; the NHM gives 3 m).
 
 ## Design philosophy
 

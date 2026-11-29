@@ -1,154 +1,226 @@
 import os as _os
 HERE = _os.path.dirname(_os.path.abspath(__file__))  # src/
 ROOT = _os.path.dirname(HERE)                          # repository root
-"""Ankylosaurus for the dinosaur series. Building SPEC has no side effects; run as a script to write outputs.
-Anatomy follows Arbour & Mallon 2017 (FACETS 2: 764-794): stubby, widely spaced keeled osteoderms with no large
-flank spikes, two cervical half-rings, pyramidal squamosal and jugal horns, side-facing nostrils under a roofing
-scale, and a low, flat tail club (AMNH 5214: about 60 cm long, 49 cm wide, 19 cm tall) on a stiff handle."""
+"""Ankylosaurus magniventris for the dinosaur series (RESEARCH_GUIDE.md, references/ankylosaurus/blueprint.md).
+Building SPEC has no side effects; run as a script to write the SVG and GSAP page.
+
+Built skeleton first, in metres, as a composite 7 m adult (the guide's 6-7 m typical; Arbour and Mallon 2017 give
+6.02-7.95 m for AMNH 5214 with missing parts restored). No complete skeleton exists: AMNH 5895 informs the body and
+cervical half-rings, AMNH 5214 the skull and club, CMN 8880 the large skull. Guide targets: skull 0.8 m (12%),
+neck about 0.6 m (9%), torso 2.6 m (37%), tail 2.6 m with the club (37%), hip height 1.35 m (19%), forelimb about
+85% of the hindlimb. Low, very wide body on short columnar legs; broad low skull with pyramidal squamosal and jugal
+horns, a wide beak and side-facing nostrils; two cervical half-rings; low keeled osteoderms, sparse larger ones,
+no spike field; stiff tail handle and a low broad club (AMNH 5214 knob about 60 cm long, 49 cm wide, 19 cm high:
+bone PRESERVED, its soft-tissue outline RECONSTRUCTED). Feet: three visible blunt-hoofed toes per foot in this
+three-quarter view (the full digit count is UNVERIFIED for Ankylosaurus itself). Colour artistic."""
 import sys, math
 sys.path.insert(0, HERE)
 import dinokit as K
-import scenery
-from dinokit import SKIN, D, OL, path, stroke, line, piv, skin_part, stripes, spots, dots, eye
+from dinokit import SKIN, OL, D, CLAW, IVORY, path, stroke, line, piv, dots
+
 C = "ank"
-LOOK = K.Look(C, skin="#8C6F48", belly="#DED0AA", accent="#CDB98E")
-BONE, NAIL, BEAK = "#BFA674", "#3A2A2C", "#4A3A30"
+LOOK = K.Look(C, skin="#8C6F48", belly="#DED0AA", accent="#BFA674")   # earthy brown, bone-coloured osteoderms: artistic
+BONE = LOOK.accent
+S = 124                                  # drawing units per metre
+F = K.Frame(473, 514, S)                 # x 0 = hip socket, y 0 = ground
+FAR = (0.18, 0.06)                       # three-quarter view: far-side limbs sit forward and higher
 
-# ---------------- geometry (1000 x 560, ground at 514)
-BODY_D = ("M300 300 C340 250 430 222 520 222 C620 222 700 248 760 298 C782 318 792 344 788 366 "
-          "C782 396 752 416 700 424 C600 434 480 434 400 422 C350 414 316 382 304 342 Z")
-BODY_TOP = "M300 300 C340 250 430 222 520 222 C620 222 700 248 760 298"
-TAIL_D = "M330 280 C270 270 210 286 126 294 L126 314 C210 314 270 334 332 368 Z"
-TAIL_TOP = "M330 280 C270 270 210 286 126 294"
-CLUB_D = ("M138 296 C126 288 108 286 92 288 C78 286 62 288 52 294 C44 298 42 310 52 316 "
-          "C62 322 78 324 92 322 C108 324 126 322 138 314 C142 310 142 300 138 296 Z")
-HIND_D = ("M392 320 C432 300 502 308 518 352 C528 386 518 422 498 436 L502 486 C504 500 496 508 484 508 "
-          "L442 508 C430 506 426 496 430 486 L434 440 C410 426 392 396 388 366 C386 346 386 332 392 320 Z")
-HIND_FOOT = "M428 494 C440 486 486 486 504 494 C512 500 512 512 504 514 L434 514 C424 514 422 500 428 494 Z"
-FORE_D = ("M670 356 C696 346 726 358 728 388 C730 410 718 428 704 436 L706 488 C708 500 700 508 688 508 "
-          "L656 508 C644 506 642 496 646 486 L648 440 C642 424 644 400 650 380 C654 366 660 360 670 356 Z")
-FORE_FOOT = "M642 494 C654 486 692 486 706 494 C714 500 714 512 706 514 L648 514 C638 514 636 500 642 494 Z"
-NECK_D = "M736 290 C780 292 818 312 842 336 L848 402 C812 406 772 398 738 382 C728 352 728 314 736 290 Z"
-HEAD_D = ("M818 322 C852 304 906 308 940 330 C960 344 966 368 958 388 C942 406 902 412 866 410 "
-          "C836 408 816 390 812 366 C810 348 810 332 818 322 Z")
+def part(pts, **kw): return K.rig_part(LOOK, pts, **kw)
+def m(ps, off=(0, 0)): return F.pts([(x + off[0], y + off[1]) for x, y in ps])
+def rot(ps, deg):
+    a = math.radians(deg); c, s = math.cos(a), math.sin(a)
+    return [(x * c - y * s, x * s + y * c) for x, y in ps]
+def shift(ps, o): return [(x + o[0], y + o[1]) for x, y in ps]
+def margin(x, pts):
+    """y of a profile line at x, from (x, y) points"""
+    pts = sorted(pts)
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if x0 <= x <= x1: return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+    return pts[0][1] if x < pts[0][0] else pts[-1][1]
 
-def spine(t):
-    if t < 0.45:
-        return K.bez((300, 300), (340, 250), (430, 222), (520, 222), t / 0.45)
-    return K.bez((520, 222), (620, 222), (700, 248), (760, 298), (t - 0.45) / 0.55)
+# ------------------------------------------------------------------ skeleton (metres): joint centres
+HIP, KNEE, ANKLE = (0, 1.3), (0.1, 0.7), (0.06, 0.2)
+SHOULDER, ELBOW, WRIST = (1.95, 1.1), (2.01, 0.66), (2.01, 0.2)
 
-def tangent(f, t, e=0.004):
-    a, b = f(max(0, t - e)), f(min(1, t + e))
-    return math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+# ------------------------------------------------------------------ hind limbs: thigh > shin > foot > three hoofed toes (short, columnar)
+THIGH = [(0.3, 1.42), (0.36, 1.09), (0.29, 0.8), (0.18, 0.64), (-0.06, 0.62), (-0.22, 0.84), (-0.28, 1.12), (-0.25, 1.42), (0.04, 1.5)]
+SHIN = [(0.29, 0.77), (0.25, 0.42), (0.19, 0.18), (-0.07, 0.16), (-0.15, 0.35), (-0.13, 0.74), (0.08, 0.81)]
+FOOT = [(-0.12, 0.26), (0.12, 0.26), (0.23, 0.15), (0.29, 0.06), (0.25, 0.0), (-0.13, 0.0), (-0.18, 0.1)]
+HIND_TOES = [((0.13, 0.05), 0.14), ((0.16, 0.025), 0.17), ((0.19, 0.0), 0.19)]
+UPPER_ARM = [(1.7, 1.38), (2.2, 1.38), (2.25, 1.0), (2.16, 0.68), (2.0, 0.6), (1.82, 0.71), (1.73, 1.05)]
+FOREARM = [(2.19, 0.72), (2.17, 0.37), (2.15, 0.19), (1.88, 0.17), (1.86, 0.38), (1.84, 0.69), (2.01, 0.78)]
+HAND = [(1.87, 0.26), (2.16, 0.26), (2.22, 0.13), (2.24, 0.04), (2.2, 0.0), (1.84, 0.0), (1.85, 0.13)]
+FRONT_TOES = [((2.11, 0.06), 0.13), ((2.15, 0.03), 0.15), ((2.18, 0.0), 0.17)]
 
-def scute(x, y, w, h, ang, far=False):
-    """keeled oval osteoderm"""
-    t = f'transform="rotate({ang:.1f} {x:.1f} {y:.1f})"'
-    return (f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{w}" ry="{h}" fill="{BONE}" {t}></ellipse>'
-            f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{w}" ry="{h}" fill="{LOOK.url("shade")}" {t}></ellipse>'
-            f'<ellipse cx="{x:.1f}" cy="{y+h*0.35:.1f}" rx="{w*0.9:.1f}" ry="{h*0.55:.1f}" fill="{D}" opacity="0.18" {t}></ellipse>'
-            f'<path d="M{x-w*0.7:.1f} {y:.1f} L{x+w*0.7:.1f} {y:.1f}" stroke="#FFF2D6" stroke-width="1.6" opacity="0.55" stroke-linecap="round" {t}></path>'
-            f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{w}" ry="{h}" fill="none" stroke="{OL}" stroke-width="2" {t}></ellipse>'
-            + (f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{w}" ry="{h}" fill="{D}" opacity="0.3" {t}></ellipse>' if far else ""))
+def toes(side, specs, far, o, kind="toe", h=0.075):
+    """short toes, each its own group, with blunt hoof-like unguals"""
+    out = ""
+    for i, ((bx, by), ln) in enumerate(specs):
+        toe = [(bx, by + h), (bx + ln * 0.7, by + h * 0.92), (bx + ln, by + h * 0.4), (bx + ln * 0.96, by), (bx, by)]
+        hoof = [(bx + ln * 0.62, by + h * 0.95), (bx + ln * 0.92, by + h * 0.8), (bx + ln * 1.08, by + h * 0.3), (bx + ln * 1.04, by), (bx + ln * 0.62, by)]
+        out += piv(f"{kind}-{side}-{len(specs) - i}", f"{C}-{kind}", *F(bx + o[0], by + o[1]),
+                   part(m(toe, o), skip=(4,), far=far, tex=False) + path(K.smooth(m(hoof, o))[0], CLAW, 0.85 if far else None))
+    return out
 
-def nails(xf, y=500):
-    return "".join(path(f"M{xf-6} {y-6+k*8} C{xf+2} {y-8+k*8} {xf+8} {y-3+k*8} {xf+8} {y+2+k*8} C{xf+2} {y+3+k*8} {xf-4} {y+3+k*8} {xf-6} {y+1+k*8} Z", NAIL) for k in (0, 1, 2))
+def hind_leg(side):
+    far = side == "far"; o = FAR if far else (0, 0)
+    foot = piv(f"foot-{side}", f"{C}-foot", *F(ANKLE[0] + o[0], ANKLE[1] + o[1]), part(m(FOOT, o), far=far, tex=False) + toes(side, HIND_TOES, far, o, h=0.08))
+    shin = piv(f"shin-{side}", f"{C}-shin", *F(KNEE[0] + o[0], KNEE[1] + o[1]), foot + part(m(SHIN, o), far=far))
+    thigh = f'<g id="thigh-{side}" class="{C}-thigh">' + part(m(THIGH, o), skip=tuple(range(9)), far=far) + "</g>"   # inside the body outline
+    return piv(f"leg-{side}", f"{C}-leg", *F(HIP[0] + o[0], HIP[1] + o[1]), shin + thigh)
 
-# ---------------- osteoderm armour: four rows of stubby keeled osteoderms following the back line, spaced apart
-def armour():
-    out = []
-    rows = [(12, 14, 8, 0.08, 0.92, 7), (42, 13, 7, 0.12, 0.88, 6), (72, 11, 6, 0.16, 0.84, 6), (100, 8, 5, 0.2, 0.8, 5)]
-    for dy, w, h, t0, t1, n in rows:
-        for i in range(n):
-            t = t0 + (t1 - t0) * i / (n - 1)
-            x, y = spine(t)
-            ang = tangent(spine, t)
-            # push inward along the normal
-            a = math.radians(ang + 90)
-            out.append(scute(x + math.cos(a) * dy, y + math.sin(a) * dy, w, h, ang))
-    return "".join(out)
+def foreleg(side):
+    far = side == "far"; o = FAR if far else (0, 0)
+    digits = f'<g id="digits-{side}" class="{C}-digits">{toes(side, FRONT_TOES, far, o, kind="finger", h=0.085)}</g>'
+    hand = piv(f"hand-{side}", f"{C}-hand", *F(WRIST[0] + o[0], WRIST[1] + o[1]), part(m(HAND, o), far=far, tex=False) + digits)
+    forearm = piv(f"forearm-{side}", f"{C}-forearm", *F(ELBOW[0] + o[0], ELBOW[1] + o[1]), part(m(FOREARM, o), far=far) + hand)
+    upper = f'<g id="upper-arm-{side}" class="{C}-upper-arm">' + part(m(UPPER_ARM, o), skip=tuple(range(7)), far=far) + "</g>"
+    return piv(f"foreleg-{side}", f"{C}-foreleg", *F(SHOULDER[0] + o[0], SHOULDER[1] + o[1]), forearm + upper)
 
-# ---------------- parts
-far_hind = skin_part(LOOK, HIND_D, ao=True, far=True, tex=False) + skin_part(LOOK, HIND_FOOT, ao=True, far=True, tex=False) + nails(506)
-far_fore = skin_part(LOOK, FORE_D, ao=True, far=True, tex=False) + skin_part(LOOK, FORE_FOOT, ao=True, far=True, tex=False) + nails(708)
-LEG_FAR = f'<g id="leg-far" transform="translate(34 -4)">{far_hind}</g>'
-FORELEG_FAR = f'<g id="foreleg-far" transform="translate(30 -4)">{far_fore}</g>'
+# ------------------------------------------------------------------ osteoderms: low keeled ovals, the larger ones over shoulders and hips
+def osteoderm(c, w, h, ang=0, far=False):
+    """keeled oval osteoderm centred at c (drawing units), w x h metres, tilted ang degrees"""
+    pts = [(c[0] + p[0] * S, c[1] - p[1] * S) for p in rot([(w / 2 * math.cos(t), h / 2 * math.sin(t)) for t in [k * math.pi / 5 for k in range(10)]], ang)]
+    fill = K.smooth(pts)[0]
+    a, b = [(c[0] + p[0] * S, c[1] - p[1] * S) for p in rot([(-w * 0.32, h * 0.05), (w * 0.32, h * 0.12)], ang)]
+    return (path(fill, BONE) + path(fill, LOOK.url("shade")) + (path(fill, D, 0.3) if far else "")
+            + line(f"M{K._f(a)} L{K._f(b)}", 0.35, 2) + stroke(fill, 2.2))
 
-def tail_top(t):
-    return K.bez((330, 280), (270, 270), (210, 286), (126, 294), t)
-tail_scutes = "".join(scute(*tail_top(t), 9 - 4 * t, 5, tangent(tail_top, t)) for t in (0.1, 0.3, 0.5, 0.7, 0.88))
-tail_side = "".join(scute(*[a + b for a, b in zip(tail_top(t), (0, 30 - 18 * t))], 7 - 3 * t, 4, tangent(tail_top, t)) for t in (0.2, 0.42, 0.64))
-# two large paired osteoderms make the knob, small ones line the midline and tip
-club = (path(CLUB_D, BONE) + path(CLUB_D, LOOK.url("shade")) + path(CLUB_D, LOOK.url("light"))
-        + line("M92 288 C96 298 96 312 92 322", 0.35, 2.2)
-        + "".join(f'<ellipse cx="{x}" cy="{y}" rx="4" ry="2.6" fill="{D}" opacity="0.16"></ellipse>' for x, y in [(56, 300), (54, 310), (64, 296)])
-        + line("M62 304 C70 300 80 300 86 304 M100 302 C110 298 122 298 130 302", 0.2, 1.6)
-        + stroke(CLUB_D, 3))
-tail_inner = (skin_part(LOOK, TAIL_D,
-                        belly="M126 314 C210 314 270 334 332 368 L332 352 C270 322 210 308 128 308 Z",
-                        layers=stripes([(180, 284, 10, 8), (230, 278, 13, 9), (280, 274, 16, 11)])
-                        + spots([(140, 296), (330, 290), (330, 350), (140, 312)], 10, 2, 4, 0.12, 21),
-                        outline_d=TAIL_D.rstrip(" Z"), fade=True, rim_d=TAIL_TOP)
-              + tail_scutes + tail_side + club
-              + f'<g class="{C}-flush" opacity="0"><path d="{TAIL_D} {CLUB_D}" fill="{D}"></path></g>')
-TAIL = piv("tail", f"{C}-tail", 320, 316, tail_inner)
+# ------------------------------------------------------------------ torso: very wide, low barrel
+BACK = [(-0.6, 1.4), (-0.3, 1.58), (0.3, 1.72), (0.9, 1.75), (1.5, 1.68), (2.0, 1.52), (2.25, 1.38)]
+BARREL = BACK + [(2.42, 1.15), (2.35, 0.82), (2.0, 0.55), (1.3, 0.47), (0.6, 0.48), (0.0, 0.58), (-0.45, 0.82), (-0.7, 1.12)]
+BELLY = [(2.35, 0.82), (2.0, 0.55), (1.3, 0.47), (0.6, 0.48), (0.0, 0.58), (0.05, 0.7), (0.6, 0.62), (1.3, 0.62), (2.0, 0.7), (2.33, 0.95)]
+CHEST = [(1.3, 1.71), (1.7, 1.63), (2.0, 1.52), (2.25, 1.38), (2.42, 1.15), (2.35, 0.82), (2.0, 0.55), (1.4, 0.48), (1.25, 1.1)]
+PELVIS = [(-0.3, 1.58), (0.3, 1.72), (0.75, 1.74), (0.85, 1.1), (0.6, 0.48), (0.0, 0.58), (-0.45, 0.82), (-0.7, 1.12), (-0.6, 1.4)]
 
-body_inner = (skin_part(
-    LOOK, BODY_D,
-    belly="M788 356 C782 396 752 416 700 424 C600 434 480 434 400 422 C350 414 316 382 304 342 L318 338 C334 376 366 400 410 406 C490 416 600 416 690 406 C738 398 772 380 784 350 Z",
-    layers=(stripes([(380, 246, 30, 13), (450, 228, 34, 14), (530, 224, 36, 15), (604, 230, 34, 14), (668, 250, 30, 13)], 0.22)
-            + spots([(310, 300), (520, 236), (760, 300), (780, 380), (600, 424), (420, 414), (310, 350)], 22, 3, 6, 0.12, 7)
-            + armour()
-            + line("M560 404 C578 410 600 412 622 410 M574 416 C590 420 608 420 626 418", 0.18, 2)),
-    outline_d=BODY_D.rstrip(" Z"), rim_d=BODY_TOP))
-BODY = piv("body", f"{C}-body", 540, 420, body_inner)
+def inset(ps, c=(0.9, 1.1), d=0.04):
+    """pull a piece a hair inside the body outline so its curve never pokes past it"""
+    return [(x + (c[0] - x) * d / max(math.dist((x, y), c), 1e-6), y + (c[1] - y) * d / max(math.dist((x, y), c), 1e-6)) for x, y in ps]
 
-LEG_NEAR = ('<g id="leg-near">' + skin_part(LOOK, HIND_D, light=True, ao=True,
-            layers=line("M436 446 C448 452 464 454 478 452 M434 462 C446 468 464 470 478 468", 0.22, 1.8),
-            rim_d="M404 316 C440 300 504 310 520 350")
-            + skin_part(LOOK, HIND_FOOT, ao=True) + nails(506) + "</g>")
-FORELEG_NEAR = ('<g id="foreleg-near">' + skin_part(LOOK, FORE_D, ao=True,
-                layers=line("M656 448 C668 454 684 456 698 452 M654 462 C666 468 684 470 698 466", 0.22, 1.8))
-                + skin_part(LOOK, FORE_FOOT, ao=True) + nails(708) + "</g>")
+def armour(gid, xs, rows, size, seed):
+    """one armour region: rows of osteoderms below the back line at the given x positions (metres)"""
+    out = ""
+    for r, (drop, scale) in enumerate(rows):
+        for j, x in enumerate(xs):
+            xo = x + (0.11 if r % 2 else 0) + 0.03 * math.sin(seed + 3 * j + r)          # staggered, slightly irregular
+            y0, y1 = margin(xo - 0.05, BACK), margin(xo + 0.05, BACK)
+            tilt = math.degrees(math.atan2(y1 - y0, 0.1)) - r * 8
+            out += osteoderm(F(xo, (y0 + y1) / 2 - drop), size[0] * scale, size[1] * scale, tilt)
+    return f'<g id="{gid}" class="{C}-armour">{out}</g>'
 
-# neck with two half-rings of keeled osteoderms
-ring_band = lambda d: path(d, D, 0.22) + stroke(d, 1.6, OL, 0.6)
-neck_rings = (ring_band("M746 292 C758 290 772 293 782 298 C784 316 782 336 778 352 C768 350 758 346 750 340 C746 324 744 306 746 292 Z")
-              + "".join(scute(x, y, w, 6, a) for x, y, w, a in [(764, 296, 11, 6), (777, 318, 8, 84), (775, 338, 7, 92)])
-              + ring_band("M796 306 C808 310 818 318 826 326 C826 344 822 362 816 374 C806 370 798 364 792 358 C792 340 794 322 796 306 Z")
-              + "".join(scute(x, y, w, 6, a) for x, y, w, a in [(810, 312, 11, 30), (820, 336, 8, 86), (817, 356, 7, 96)]))
-horn_sq = "M846 318 L798 300 L830 342 Z"     # squamosal horn, top back of skull
-horn_qj = "M852 392 C844 402 834 410 822 416 C824 404 828 392 834 382 Z"      # quadratojugal horn, cheek
-skull_tiles = "".join(path(f"M{x} {y} l9 -4 l9 3 l-1 8 l-10 3 l-8 -4 Z", D, 0.14) + stroke(f"M{x} {y} l9 -4 l9 3 l-1 8 l-10 3 l-8 -4 Z", 1.2, OL, 0.5)
-                      for x, y in [(836, 324), (858, 316), (882, 316), (906, 322), (926, 334), (842, 340), (912, 346)])
-head_inner = (
-    skin_part(LOOK, NECK_D, belly="M848 402 C812 406 772 398 738 382 L744 368 C776 384 812 392 844 390 Z",
-              layers=dots([(740, 380), (790, 396), (840, 400), (840, 392), (790, 388), (740, 372)], 18, 1.2, 2.2, 0.22, 9),
-              outline_d="M736 290 C780 292 818 312 842 336 M848 402 C812 406 772 398 744 386",
-              rim_d="M738 292 C780 294 816 312 838 334")
-    + neck_rings
-    + path(horn_sq, BONE) + path(horn_sq, LOOK.url("shade")) + stroke(horn_sq, 2.2)
-    + skin_part(LOOK, HEAD_D, belly="M866 410 C902 412 942 406 958 388 L952 384 C936 398 900 402 866 402 Z",
-                layers=path("M818 322 C852 304 906 308 940 330 L934 336 C902 316 856 314 824 332 Z", D, 0.18)
-                + skull_tiles
-                + line("M860 398 C894 402 928 398 956 386", 0.45, 2.2),
-                rim_d="M820 320 C854 304 904 308 936 326", light=True)
-    + path(horn_qj, BONE) + path(horn_qj, LOOK.url("shade")) + stroke(horn_qj, 2.2)
-    + path("M942 348 C960 354 970 372 962 390 C954 396 942 396 932 392 Z", BEAK) + stroke("M942 348 C960 354 970 372 962 390 C954 396 942 396 932 392", 2.2)
-    + f'<ellipse cx="930" cy="374" rx="7" ry="4" fill="#1E1416" transform="rotate(28 930 374)"></ellipse>'
-    + path("M914 366 C922 356 938 356 946 364 C938 364 926 366 918 372 Z", D, 0.3) + stroke("M914 366 C922 356 938 356 946 364", 1.8)
-    + eye(880, 352, f"{C}-eyelid", 4.8)
-    + path("M864 346 C870 336 890 334 902 342 C902 344 900 346 898 346 C888 340 874 342 868 350 Z", D, 0.45)
-)
-HEAD = piv("head", f"{C}-head", 740, 330, head_inner)
+ARMOUR = (armour("armour-hip", [-0.35, -0.05, 0.25, 0.55], [(0.08, 1.0), (0.3, 0.9), (0.55, 0.75)], (0.24, 0.12), 1)
+          + armour("armour-back", [0.85, 1.12], [(0.07, 0.85), (0.28, 0.8), (0.5, 0.7)], (0.22, 0.11), 2)
+          + armour("armour-shoulder", [1.4, 1.7, 1.98], [(0.07, 1.0), (0.3, 0.9), (0.55, 0.8)], (0.26, 0.13), 3)
+          + armour("armour-flank", [-0.2, 0.3, 0.8, 1.3, 1.8], [(0.85, 0.55)], (0.24, 0.12), 4))   # low row along the flank
 
-SHADOW = '<ellipse cx="540" cy="514" rx="330" ry="12" fill="#000000" opacity="0.3"></ellipse>'
-ANIMAL = SHADOW + LEG_FAR + FORELEG_FAR + TAIL + BODY + LEG_NEAR + HEAD + FORELEG_NEAR
-FRAG = piv("act", f"{C}-act", 540, 514, ANIMAL)
+body_poly = m([(-0.4, 1.4), (0.9, 1.6), (2.1, 1.3), (2.1, 0.7), (0.9, 0.6), (-0.3, 0.9)])
+BODY = piv("body", f"{C}-body", *F(0.9, 0.5), (
+    f'<g id="abdomen" class="{C}-abdomen">' + part(m(BARREL), skip=(0, 6, 7, 14, 15), belly=K.smooth(m(BELLY))[0],
+                                                   layers=dots(body_poly, 90, 1.5, 2.6, 0.1, seed=29)) + "</g>"
+    + f'<g id="pelvis" class="{C}-pelvis">' + part(m(inset(PELVIS)), skip=tuple(range(len(PELVIS)))) + "</g>"
+    + f'<g id="chest" class="{C}-chest">' + part(m(inset(CHEST)), skip=tuple(range(len(CHEST)))) + "</g>"
+    + ARMOUR))
 
+# ------------------------------------------------------------------ tail: muscular base, stiff handle, rigid club
+TAIL_SPINE = K.Spine([(*F(x, y), d * S) for x, y, d in
+                      [(0.0, 1.32, 0.82), (-0.8, 1.26, 0.58), (-1.6, 1.12, 0.38), (-2.3, 1.0, 0.26), (-2.72, 0.95, 0.22)]])
+def tail_armour(k, s0, s1):
+    """paired keeled osteoderms along the top and side of each tail segment"""
+    out = ""
+    for q in range(3):
+        x, y, tx, ty, d = TAIL_SPINE.at(s0 + (s1 - s0) * (q + 0.5) / 3); nx, ny = -ty, tx
+        if ny > 0: nx, ny = -nx, -ny
+        ang = math.degrees(math.atan2(-ty, tx))
+        size = max(0.1, d / S * 0.32)
+        out += osteoderm((x + nx * d * 0.36, y + ny * d * 0.36), size * 1.5, size * 0.75, ang)
+        out += osteoderm((x - nx * d * 0.05, y - ny * d * 0.05), size * 1.3, size * 0.65, ang)
+    return out
+CLUB_AT = (-2.72, 0.95)
+CLUB = [(0.05, 0.08), (-0.12, 0.15), (-0.35, 0.16), (-0.55, 0.1), (-0.64, 0.0), (-0.56, -0.1), (-0.35, -0.15), (-0.12, -0.14), (0.05, -0.08)]
+def club():
+    cx, cy = F(*CLUB_AT)
+    pts = [(cx + x * S, cy - y * S) for x, y in CLUB]
+    fill, out = K.smooth(pts)
+    knob = lambda c, w, h: osteoderm((cx + c[0] * S, cy - c[1] * S), w, h)
+    return (f'<g transform="translate({cx:.1f} {cy:.1f})"><g id="club" class="{C}-club"><g transform="translate({-cx:.1f} {-cy:.1f})">'
+            + path(fill, BONE) + path(fill, LOOK.url("shade")) + path(fill, LOOK.url("light")) + stroke(out, 3)
+            + knob((-0.24, 0.02), 0.34, 0.2) + knob((-0.5, -0.01), 0.18, 0.14)                     # the big lateral knobs and the terminal one
+            + "</g></g></g>")
+TAIL = K.segmented(LOOK, TAIL_SPINE, [0, 0.33, 0.7, 1.0], ["tail", "tail-2", "tail-3"], 0.3 * S, [3, 3, 2],
+                   tip_cap=0.3, joint_cap=0.5, tight_joints=True, tuck_overlap=True, joint_line=0, layers=tail_armour, end=club())
 
-# ------------------------------------------------------------------ motion
-# the club swung side to side; seen from the side the tail foreshortens and darkens as it swings away, then whips back
+# ------------------------------------------------------------------ head: broad low skull, horns, wide beak, side-facing nostril
+HF = K.Frame(0, 0, S)
+SKULL = [(-0.08, 0.02), (-0.12, 0.15), (-0.08, 0.28), (0.2, 0.34), (0.5, 0.31), (0.68, 0.24), (0.78, 0.13), (0.8, 0.03),
+         (0.72, -0.02), (0.45, -0.02), (0.2, -0.02), (0.0, -0.01)]
+SQUAMOSAL_HORN = [(-0.06, 0.2), (-0.26, 0.29), (-0.04, 0.33)]
+JUGAL_HORN = [(0.0, 0.05), (-0.1, -0.13), (0.14, 0.02)]
+CAPUT = [(0.08, 0.31, 0.16, 0.07), (0.3, 0.32, 0.18, 0.07), (0.5, 0.29, 0.15, 0.06)]   # low cranial armour tiles (x, y, w, h)
+BEAK_UP = [(0.72, 0.06), (0.8, 0.04), (0.82, -0.02), (0.74, -0.04), (0.68, -0.01)]
+MANDIBLE = [(-0.07, 0.03), (0.3, 0.0), (0.68, -0.01), (0.75, -0.05), (0.6, -0.11), (0.2, -0.12), (-0.05, -0.08)]
+BEAK_LO = [(0.66, -0.02), (0.76, -0.04), (0.72, -0.09), (0.64, -0.08)]
+JAW_HINGE, HEAD_JOINT = (0.0, 0.0), (-0.06, 0.14)
+EYE_NEAR, EYE_FAR = (0.24, 0.17), (0.28, 0.13)
+
+def horn(gid, pts, far=False):
+    fill, out = K.smooth(HF.pts(pts))
+    return (f'<g id="{gid}" class="{C}-horn">' + path(fill, BONE) + path(fill, LOOK.url("shade")) + (path(fill, D, 0.3) if far else "")
+            + stroke(out, 2.4) + "</g>")
+
+ex, ey = HF(*EYE_NEAR)
+SKULL_G = (f'<g id="skull" class="{C}-skull">'
+           + horn("horn-squamosal-far", shift(SQUAMOSAL_HORN, (0.05, 0.03)), far=True)
+           + f'<g id="eye-far" class="{C}-eye-far">{K.eye(*HF(*EYE_FAR), f"{C}-eyelid", r=3.2)}</g>'
+           + part(HF.pts(SKULL), light=True, skip=(11,))
+           + f'<g id="upper-jaw" class="{C}-upper-jaw">'
+           + path(K.smooth(HF.pts([(0.6, 0.18), (0.7, 0.17), (0.72, 0.1), (0.64, 0.08), (0.58, 0.12)]))[0], D, 0.55)   # side-facing nostril
+           + path(K.smooth(HF.pts([(0.56, 0.21), (0.73, 0.2), (0.76, 0.14), (0.6, 0.15)]))[0], BONE)                   # roofing scale over it
+           + stroke(K.smooth(HF.pts([(0.56, 0.21), (0.73, 0.2), (0.76, 0.14), (0.6, 0.15)]))[0], 1.8)
+           + f'<g id="beak-upper" class="{C}-beak">' + part(HF.pts(BEAK_UP), skip=(4,), tex=False).replace(SKIN, "#4A3A30", 1) + "</g>"
+           + "</g>"
+           + f'<g id="cranial-armour" class="{C}-armour">' + "".join(osteoderm(HF(x, y), w, h, 0) for x, y, w, h in CAPUT) + "</g>"
+           + horn("horn-squamosal", SQUAMOSAL_HORN) + horn("horn-jugal", JUGAL_HORN)
+           + f'<g id="eye-near" class="{C}-eye">{K.eye(ex, ey, f"{C}-eyelid", r=4.4)}'
+           + stroke(f"M{K._f(HF(0.17, 0.215))} Q{K._f(HF(0.24, 0.24))} {K._f(HF(0.32, 0.21))}", 2.4) + "</g>"
+           + "</g>")
+JAW = piv("jaw", f"{C}-jaw", *HF(*JAW_HINGE),
+          path(K.smooth(HF.pts([(-0.04, 0.01), (0.2, 0.04), (0.5, 0.03), (0.66, 0.0), (0.1, -0.03)]))[0], "#4A2226")
+          + part(HF.pts(MANDIBLE), skip=(0, 1), belly=K.smooth(HF.pts([(0.05, -0.1), (0.3, -0.11), (0.55, -0.08), (0.3, -0.09)]))[0])
+          + f'<g id="beak-lower" class="{C}-beak">' + part(HF.pts(BEAK_LO), skip=(3,), tex=False).replace(SKIN, "#4A3A30", 1) + "</g>")
+MOUTH = path(K.smooth(HF.pts([(0.0, 0.02), (0.66, 0.02), (0.68, -0.03), (0.05, -0.04)]))[0], "#4A2226")
+HEAD_ANGLE = 8
+HEAD_AT = F(2.78, 0.98)
+HEAD = (f'<g transform="translate({HEAD_AT[0]:.1f} {HEAD_AT[1]:.1f}) rotate({HEAD_ANGLE})">'
+        + piv("head", f"{C}-head", *HF(*HEAD_JOINT), MOUTH + JAW + SKULL_G) + "</g>")
+
+# ------------------------------------------------------------------ neck: short and broad under two cervical half-rings
+NECK_SPINE = K.Spine([(*F(x, y), d * S) for x, y, d in [(1.9, 1.2, 0.8), (2.35, 1.17, 0.66), (2.7, 1.1, 0.56), (2.88, 1.05, 0.52)]])
+def half_rings(k, s0, s1):
+    out = ""
+    for q, f in enumerate((0.35, 0.75)):
+        x, y, tx, ty, d = NECK_SPINE.at(s0 + (s1 - s0) * f); nx, ny = -ty, tx
+        if ny > 0: nx, ny = -nx, -ny
+        ang = math.degrees(math.atan2(-ty, tx))
+        ring = ""
+        for j, (o, w) in enumerate(((0.26, 0.22), (0.02, 0.2), (-0.22, 0.16))):    # top, side, lower side of the half-ring
+            ring += osteoderm((x + nx * d * o, y + ny * d * o), w, w * 0.5, ang + 90 - j * 12)
+        out += f'<g id="armour-cervical-{q + 1}" class="{C}-armour">{ring}</g>'
+    return out
+NECK = K.segmented(LOOK, NECK_SPINE, [0, 1.0], ["neck"], 0, [2], tip_cap=0.1, end=HEAD, joint_line=0, layers=half_rings)
+
+# ------------------------------------------------------------------ hidden skeletal guide
+def _guide():
+    bones = f"M{K._f(F(*HIP))} L{K._f(F(*KNEE))} L{K._f(F(*ANKLE))} M{K._f(F(*SHOULDER))} L{K._f(F(*ELBOW))} L{K._f(F(*WRIST))}"
+    spines = "".join('<path d="M' + " L".join(K._f(sp.at(sp.length * k / 20)[:2]) for k in range(21)) + '" fill="none" stroke="#3A7BD5" stroke-width="2"></path>'
+                     for sp in (TAIL_SPINE, NECK_SPINE))
+    joints = "".join(f'<circle cx="{F(*p)[0]}" cy="{F(*p)[1]}" r="4" fill="#E5484D"></circle>' for p in (HIP, KNEE, ANKLE, SHOULDER, ELBOW, WRIST))
+    return (f'<g id="skeleton-guide" class="{C}-guide" display="none" pointer-events="none">'
+            f'<path d="{bones}" fill="none" stroke="#3A7BD5" stroke-width="3"></path>{spines}{joints}</g>')
+
+FLUSH = f'<g class="{C}-flush" opacity="0"></g>'      # kept for the GSAP selector; the old tail darkening is not drawn
+FRAG = piv("act", f"{C}-act", *F(0.9, 0), hind_leg("far") + foreleg("far") + TAIL + NECK + BODY + hind_leg("near") + foreleg("near") + FLUSH + _guide())
+
+# ------------------------------------------------------------------ move: club swing (handle flexes a little; the club is rigid)
 ACTION = {
     "tail": [(0, "rotate(0) scaleX(1)"), (0.24, "rotate(3deg) scaleX(0.78)"), (0.4, "rotate(3deg) scaleX(0.78)"),
              (0.5, "rotate(-2deg) scaleX(1.03)"), (0.6, "rotate(-1deg) scaleX(0.86)"), (0.74, "rotate(1deg) scaleX(1.01)"),
@@ -167,36 +239,24 @@ GSAP = """      .to(parts.tail, { rotation: 3, scaleX: 0.78, duration: 0.4, ease
       .to(parts.tail, { rotation: 0, scaleX: 1, duration: 0.8, ease: 'elastic.out(1, 0.5)' }, 0.82)
       .to(parts.head, { rotation: 0, duration: 0.5, ease: 'power2.inOut' }, 1.0)"""
 
-# ------------------------------------------------------------------ poster scene: Hell Creek floodplain (src/scenery.py)
-SCENE = scenery.set_hell_creek()
-
-# ------------------------------------------------------------------ rig sheet parts (viewBox crops in drawing units)
-RIG = [
-    ("Body and armour", "#body", BODY, (290, 206, 510, 236)),
-    ("Tail and club", "#tail", TAIL, (30, 256, 316, 124)),
-    ("Head and neck", "#head", HEAD, (722, 282, 256, 156)),
-    ("Hind legs", "#leg-near, #leg-far", LEG_NEAR + f'<g transform="translate(150 0)">{LEG_FAR}</g>', (378, 290, 330, 230)),
-    ("Forelegs", "#foreleg-near, #foreleg-far", FORELEG_NEAR + f'<g transform="translate(60 0)">{FORELEG_FAR}</g>', (630, 340, 200, 180)),
-]
+IDS = ["act", "body", "chest", "abdomen", "pelvis", "tail", "tail-2", "tail-3", "club", "neck", "head", "skull", "upper-jaw", "jaw",
+       "leg-near", "leg-far", "foreleg-near", "foreleg-far"]
+_tip = (HEAD_AT[0] + math.cos(math.radians(HEAD_ANGLE)) * 0.8 * S, HEAD_AT[1] + math.sin(math.radians(HEAD_ANGLE)) * 0.8 * S)
+MIDLINE = ([F(CLUB_AT[0] - 0.62, CLUB_AT[1])] + [TAIL_SPINE.at(TAIL_SPINE.length * (1 - k / 10))[:2] for k in range(11)] + [F(0.9, 1.1)]
+           + [NECK_SPINE.at(NECK_SPINE.length * k / 4)[:2] for k in range(5)] + [_tip])
 
 SPEC = dict(
     code=C, slug="ankylosaurus", board="Ankylosaurus", name="Ankylosaurus", short="Ankylosaurus", look=LOOK,
-    viewbox=(1000, 560), frag=FRAG,
-    ids=["act", "body", "tail", "head", "leg-near", "leg-far", "foreleg-near", "foreleg-far"],
-    action=ACTION, dur=1.6, gsap=GSAP,
+    viewbox=(1000, 560), frag=FRAG, ids=IDS, action=ACTION, dur=1.6, gsap=GSAP,
     action_label="Make the Ankylosaurus swing its tail club", action_verb="swing its tail club", page_bg="#DCD3BF",
-    scene=SCENE, title="Ankylosaurus", title_px=170, binomial="Ankylosaurus magniventris", subtitle="the fused lizard",
+    title="Ankylosaurus", title_px=170, binomial="Ankylosaurus magniventris", subtitle="the fused lizard",
     paragraph="A low, broad plant eater covered in bony armour, with horned corners on its skull and a heavy club of bone at the end of a stiff tail.",
     facts=[("6–8 m", "snout to tail tip"), ("70–66", "million years ago"), ("60 cm", "tail club length")],
     footer="The first skeleton was found in 1906 in the Hell Creek Formation of Montana; others come from Wyoming, Alberta and Saskatchewan.",
     hint="Tap the Ankylosaurus to swing its club", skin_swatches=["#8C6F48", "#7A8450", "#5E7E7A", "#9E6B7B"],
-    dino_top=262, rig_parts=RIG, rig_h=960,
+    dino_top=290, midline=MIDLINE, ground=F.g,
 )
 
 if __name__ == "__main__":
-    frag = K.write_all(SPEC)
-    K.poster_board(SPEC, frag)
-    K.rig_board(SPEC, frag)
-    print(K.shoot("ankylosaurus-animated.svg", 1000, 560))
-    print(K.shoot("ankylosaurus-poster", 1080, 1350))
-    print(K.shoot("ankylosaurus-rig", 1700, 960))
+    K.write_all(SPEC)          # this rework round: svg/ and gsap/ only; poster and rig board follow later
+    print("ok")

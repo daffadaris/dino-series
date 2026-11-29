@@ -1,168 +1,167 @@
 import os as _os
 HERE = _os.path.dirname(_os.path.abspath(__file__))  # src/
 ROOT = _os.path.dirname(HERE)                          # repository root
-"""Triceratops for the dinosaur series. Import builds SPEC only; run as a script to write outputs."""
+"""Triceratops horridus for the dinosaur series (RESEARCH_GUIDE.md, references/triceratops/blueprint.md).
+Building SPEC has no side effects; run as a script to write the SVG and GSAP page.
+
+Built skeleton first, in metres, as an 8.5 m adult (the guide's 7.5-9 m; NHM about 9 m). T. horridus, not T. prorsus.
+Proportions follow the adult Horridus mount (Melbourne Museum, P 256878): skull with frill about 2.35 m (28%),
+short neck mostly hidden by the frill, torso about 2.9 m (34%), tail about 2.8 m (33%), hip height 2.55 m (30%),
+forelimb about 75% of the hindlimb. Short deep snout, hooked beak, two long brow horns and a smaller nasal horn,
+large orbit, small epijugal at the back of each cheek, broad swept-back frill with understated marginal knobs.
+Heavy forequarters, deep barrel, semi-erect forelimbs with elbows tucked, columnar hindlimbs; three visible
+hoof-tipped toes per foot in this three-quarter view (hand five digits, foot four: the rest hidden). Short thick
+tail, not a weapon. Large polygonal scales (Horridus skin). Keratin horn sheaths and colour are reconstructed."""
 import sys, math
 sys.path.insert(0, HERE)
 import dinokit as K
-import scenery
-from dinokit import SKIN, D, L, OL, CLAW, piv, path, stroke, line, rim, stripes, spots, dots, skin_part
+from dinokit import SKIN, OL, D, CLAW, path, stroke, line, piv, dots
 
 C = "tri"
-LOOK = K.Look(C, skin="#7A8450", belly="#DCCFA6", accent="#C27A48")
+LOOK = K.Look(C, skin="#7A8450", belly="#DCCFA6", accent="#C27A48")   # olive with a rust frill band: artistic
 HORN, BEAK = "#E6D9BC", "#4A3A30"
+S = 102                                  # drawing units per metre
+F = K.Frame(427, 514, S)                 # x 0 = hip socket, y 0 = ground
+FAR = (0.2, 0.08)                        # three-quarter view: far-side limbs sit forward and higher
 
-# ------------------------------------------------------------------ legs
-# hind legs long and columnar under high hips; forelegs shorter, elbows flexed back (rhino-like stance)
-HIND = ("M350 262 C380 226 460 222 492 262 C512 290 510 336 496 364 C490 376 486 388 484 402 "
-        "C480 428 476 452 474 474 C474 486 478 492 484 496 L484 508 L410 508 C402 500 404 490 414 484 "
-        "C420 466 422 444 416 424 C410 406 398 394 384 382 C362 362 348 330 346 300 C344 284 346 272 350 262 Z")
-HIND_FOOT = "M398 494 C410 486 466 486 482 494 C490 500 490 512 482 514 L404 514 C394 514 392 500 398 494 Z"
-# hooves: three on each hand, four on each foot (three show on the near side)
-HIND_NAIL = "M474 492 C486 492 494 498 494 506 C494 512 488 514 480 514 Z M456 496 C464 496 470 501 470 507 C470 512 465 514 459 514 Z M438 498 C445 498 450 502 450 507 C450 512 446 514 440 514 Z"
-FRONT = ("M628 288 C664 276 706 292 708 328 C710 352 700 372 684 386 C674 396 666 404 664 416 "
-         "C664 440 668 462 672 480 C676 494 672 506 660 508 L616 508 C606 506 604 496 610 486 "
-         "C616 470 614 448 606 430 C594 424 586 412 584 396 C580 370 584 346 592 326 C598 306 610 294 628 288 Z")
-FRONT_FOOT = "M602 494 C614 486 658 486 672 494 C680 500 680 512 672 514 L608 514 C598 514 596 500 602 494 Z"
-FRONT_NAIL = "M664 492 C676 492 684 498 684 506 C684 512 678 514 670 514 Z M646 496 C654 496 660 501 660 507 C660 512 655 514 649 514 Z M628 498 C635 498 640 502 640 507 C640 512 636 514 630 514 Z"
+def part(pts, **kw): return K.rig_part(LOOK, pts, **kw)
+def m(ps, off=(0, 0)): return F.pts([(x + off[0], y + off[1]) for x, y in ps])
+def shift(ps, o): return [(x + o[0], y + o[1]) for x, y in ps]
+def inset(ps, c=(1.0, 1.9), d=0.05):
+    """pull a piece a hair inside the body outline so its curve never pokes past it"""
+    return [(x + (c[0] - x) * d / max(math.dist((x, y), c), 1e-6), y + (c[1] - y) * d / max(math.dist((x, y), c), 1e-6)) for x, y in ps]
 
-def open_top(d):
-    """outline for a limb: drops the first segment (the arc where it meets the body) and the closing Z"""
-    head, rest = d.split(" C", 1)
-    first_end = " ".join(rest.split(" ")[4:6])
-    return "M" + first_end + " C" + rest.split(" C", 1)[1].rstrip(" Z")
+# ------------------------------------------------------------------ skeleton (metres): joint centres
+HIP, KNEE, ANKLE = (0, 2.55), (0.21, 1.38), (0.11, 0.39)
+SHOULDER, ELBOW, WRIST = (2.05, 1.85), (2.1, 1.11), (2.16, 0.34)
 
-def leg(gid, d, foot, nails, px, py, far=False, dx=0, wrinkles=""):
-    t = f' transform="translate({dx} -2)"' if dx else ""
-    body = skin_part(LOOK, d, ao=True, far=far, tex=not far, outline_d=open_top(d),
-                     layers=(line(wrinkles, 0.2, 2) if wrinkles else ""))
-    ft = skin_part(LOOK, foot, ao=True, far=far, tex=False)
-    nl = path(nails, CLAW) + stroke(nails, 2)
-    inner = f'<g{t}>{body}{ft}{nl}</g>' if t else f'{body}{ft}{nl}'
-    return piv(gid, f"{C}-{gid}", px, py, inner)
+# ------------------------------------------------------------------ limbs (columnar hind legs, short powerful forelegs)
+THIGH = [(0.52, 2.62), (0.62, 2.14), (0.48, 1.59), (0.3, 1.31), (-0.07, 1.28), (-0.34, 1.65), (-0.45, 2.21), (-0.41, 2.62), (0.07, 2.72)]
+SHIN = [(0.48, 1.52), (0.41, 0.83), (0.3, 0.39), (-0.07, 0.34), (-0.21, 0.69), (-0.17, 1.45), (0.17, 1.59)]
+FOOT = [(-0.17, 0.5), (0.19, 0.5), (0.39, 0.28), (0.5, 0.11), (0.41, 0.0), (-0.19, 0.0), (-0.28, 0.19)]
+HIND_TOES = [((0.22, 0.1), 0.25), ((0.28, 0.05), 0.3), ((0.33, 0.0), 0.34)]
+UPPER_ARM = [(1.66, 2.31), (2.44, 2.31), (2.51, 1.7), (2.36, 1.16), (2.13, 1.05), (1.85, 1.2), (1.7, 1.77)]
+FOREARM = [(2.4, 1.2), (2.36, 0.62), (2.31, 0.34), (1.97, 0.31), (1.94, 0.65), (1.91, 1.16), (2.16, 1.31)]
+HAND = [(1.94, 0.43), (2.34, 0.43), (2.44, 0.22), (2.47, 0.06), (2.4, 0.0), (1.9, 0.0), (1.91, 0.22)]
+FRONT_TOES = [((2.28, 0.11), 0.2), ((2.34, 0.05), 0.23), ((2.39, 0.0), 0.26)]
 
-FAR_HIND = leg("leg-far", HIND, HIND_FOOT, HIND_NAIL, 469, 288, far=True, dx=44)
-FAR_FRONT = leg("foreleg-far", FRONT, FRONT_FOOT, FRONT_NAIL, 688, 324, far=True, dx=40)
-NEAR_HIND = leg("leg-near", HIND, HIND_FOOT, HIND_NAIL, 425, 290,
-                wrinkles="M420 448 C434 454 452 456 470 452 M420 462 C434 468 452 470 470 466 M360 296 C372 282 390 272 408 270 M478 380 C488 388 496 388 500 382")
-NEAR_FRONT = leg("foreleg-near", FRONT, FRONT_FOOT, FRONT_NAIL, 648, 326,
-                 wrinkles="M614 446 C626 452 642 454 662 450 M616 460 C628 466 644 468 664 464 M588 400 C604 410 632 412 662 404")
+def toes(side, specs, far, o, kind="toe", h=0.12):
+    """short toes, each its own group, tipped with hoof-like keratin"""
+    out = ""
+    for i, ((bx, by), ln) in enumerate(specs):
+        toe = [(bx, by + h), (bx + ln * 0.7, by + h * 0.92), (bx + ln, by + h * 0.4), (bx + ln * 0.96, by), (bx, by)]
+        hoof = [(bx + ln * 0.62, by + h * 0.95), (bx + ln * 0.92, by + h * 0.8), (bx + ln * 1.08, by + h * 0.3), (bx + ln * 1.04, by), (bx + ln * 0.62, by)]
+        out += piv(f"{kind}-{side}-{len(specs) - i}", f"{C}-{kind}", *F(bx + o[0], by + o[1]),
+                   part(m(toe, o), skip=(4,), far=far, tex=False) + path(K.smooth(m(hoof, o))[0], CLAW, 0.85 if far else None))
+    return out
 
-# ------------------------------------------------------------------ tail
-# a fairly short, thick tail that slopes down from the hips
-TAIL_D = "M356 214 C304 230 226 288 146 352 C130 364 136 378 152 372 C232 344 302 350 352 364 Z"
-TAIL_OPEN = "M356 214 C304 230 226 288 146 352 C130 364 136 378 152 372 C232 344 302 350 352 364"
-TAIL = piv("tail", f"{C}-tail", 340, 290, skin_part(
-    LOOK, TAIL_D,
-    belly="M152 372 C232 344 302 350 352 364 L352 346 C300 334 232 330 162 356 Z",
-    layers=stripes([(212, 306, 10, 9), (258, 270, 14, 11), (302, 238, 18, 12), (336, 222, 20, 13)], 0.3)
-           + line("M340 300 C290 306 220 326 170 352", 0.12, 2.2),
-    fade=True, outline_d=TAIL_OPEN, rim_d="M356 214 C304 230 226 288 146 352"))
+def hind_leg(side):
+    far = side == "far"; o = FAR if far else (0, 0)
+    foot = piv(f"foot-{side}", f"{C}-foot", *F(ANKLE[0] + o[0], ANKLE[1] + o[1]), part(m(FOOT, o), far=far, tex=False) + toes(side, HIND_TOES, far, o, h=0.13))
+    shin = piv(f"shin-{side}", f"{C}-shin", *F(KNEE[0] + o[0], KNEE[1] + o[1]), foot + part(m(SHIN, o), far=far))
+    thigh = f'<g id="thigh-{side}" class="{C}-thigh">' + part(m(THIGH, o), skip=tuple(range(9)), far=far) + "</g>"   # inside the body outline: shading only
+    return piv(f"leg-{side}", f"{C}-leg", *F(HIP[0] + o[0], HIP[1] + o[1]), shin + thigh)
 
-# ------------------------------------------------------------------ body
-# deep, barrel-shaped trunk; the back is highest over the hips and slopes down to the shoulders
-BODY_D = "M300 262 C318 226 352 206 392 204 C470 200 560 214 630 240 C676 258 708 284 718 320 C728 360 716 396 686 414 C640 436 560 438 490 430 C420 422 362 400 330 364 C306 336 294 298 300 262 Z"
-BODY_OPEN = "M392 204 C470 200 560 214 630 240 C676 258 708 284 718 320 C728 360 716 396 686 414 C640 436 560 438 490 430 C420 422 362 400 330 364"
-BODY_TOP = "M300 262 C318 226 352 206 392 204 C470 200 560 214 630 240 C676 258 708 284 718 320"
-BODY_POLY = [(320, 262), (392, 214), (560, 222), (690, 280), (712, 340), (680, 404), (540, 424), (380, 394), (320, 330)]
-BODY = piv("body", f"{C}-body", 520, 420, skin_part(
-    LOOK, BODY_D,
-    belly="M722 340 C728 370 712 398 686 414 C640 436 560 438 490 430 C420 422 362 400 330 364 L340 352 C372 384 424 402 490 410 C560 418 636 416 676 398 C702 384 716 362 722 340 Z",
-    layers=path(BODY_TOP + " L708 330 C700 296 670 272 626 258 C560 234 470 224 394 226 C356 228 326 246 310 272 Z", D, 0.24)
-           + stripes([(380, 216, 34, 15), (430, 212, 42, 17), (480, 214, 46, 18), (530, 220, 46, 18), (580, 232, 42, 17), (626, 250, 36, 15), (664, 272, 30, 13)], 0.3)
-           + spots(BODY_POLY, 22, 3, 6.5, 0.13, seed=8) + dots(BODY_POLY, 220, seed=9)
-           # feature scales: large, widely spaced, cone-tipped (Lane specimen)
-           + "".join(f'<path d="M{x-7} {y} l3.5 -6 h7 l3.5 6 l-3.5 6 h-7 Z" fill="#000" opacity="0.14"></path><circle cx="{x}" cy="{y-1}" r="2.2" fill="#FFF0D8" opacity="0.45"></circle>'
-                     for x, y in [(410, 250), (480, 236), (550, 244), (620, 266), (676, 300), (440, 300), (520, 292), (600, 310), (670, 346), (480, 352), (560, 360), (640, 376), (380, 330)])
-           + line("M610 268 C622 310 622 356 608 404 M560 254 C572 296 574 344 562 396", 0.06, 2.4)
-           + line("M540 416 C556 424 574 428 592 428 M552 428 C568 434 584 436 600 434", 0.16, 2),
-    outline_d=BODY_OPEN, rim_d=BODY_TOP))
+def foreleg(side):
+    far = side == "far"; o = FAR if far else (0, 0)
+    digits = f'<g id="digits-{side}" class="{C}-digits">{toes(side, FRONT_TOES, far, o, kind="finger", h=0.13)}</g>'
+    hand = piv(f"hand-{side}", f"{C}-hand", *F(WRIST[0] + o[0], WRIST[1] + o[1]), part(m(HAND, o), far=far, tex=False) + digits)
+    forearm = piv(f"forearm-{side}", f"{C}-forearm", *F(ELBOW[0] + o[0], ELBOW[1] + o[1]), part(m(FOREARM, o), far=far) + hand)
+    upper = f'<g id="upper-arm-{side}" class="{C}-upper-arm">' + part(m(UPPER_ARM, o), skip=tuple(range(7)), far=far) + "</g>"
+    return piv(f"foreleg-{side}", f"{C}-foreleg", *F(SHOULDER[0] + o[0], SHOULDER[1] + o[1]), forearm + upper)
 
-# ------------------------------------------------------------------ head
-# skull about a third of body length, carried low; a short, solid frill sweeps up and back over the neck,
-# ringed with low, worn epoccipitals as in adults
-FRILL_SEGS = [((776, 386), (736, 360), (680, 316), (656, 268)),
-              ((656, 268), (640, 232), (646, 198), (676, 188)),
-              ((676, 188), (712, 176), (760, 200), (792, 236))]
-FRILL_D = "M776 386 C736 360 680 316 656 268 C640 232 646 198 676 188 C712 176 760 200 792 236 C806 252 816 270 822 290 Z"
-FRILL_CENTRE = (740, 280)
+# ------------------------------------------------------------------ torso: deep barrel, heavy shoulders
+BACK = [(-0.75, 2.35), (-0.4, 2.7), (0.3, 2.88), (1.0, 2.86), (1.7, 2.7), (2.3, 2.5), (2.65, 2.32)]
+BARREL = BACK + [(2.8, 1.95), (2.65, 1.35), (2.15, 1.0), (1.3, 0.9), (0.5, 1.0), (0.0, 1.22), (-0.5, 1.62), (-0.8, 2.0)]
+BELLY = [(2.65, 1.35), (2.15, 1.0), (1.3, 0.9), (0.5, 1.0), (0.0, 1.22), (0.05, 1.4), (0.5, 1.2), (1.3, 1.1), (2.15, 1.18), (2.6, 1.5)]
+CHEST = [(1.3, 2.84), (1.9, 2.66), (2.3, 2.5), (2.65, 2.32), (2.8, 1.95), (2.65, 1.35), (2.15, 1.0), (1.45, 0.9), (1.3, 1.8)]
+PELVIS = [(-0.4, 2.7), (0.3, 2.88), (0.8, 2.87), (0.9, 1.9), (0.5, 1.0), (0.0, 1.22), (-0.5, 1.62), (-0.8, 2.0), (-0.75, 2.35)]
+BACK_SPINE = K.Spine([(*F(x, y - 0.3), 0.55 * S) for x, y in BACK[1:-1]])
+body_poly = m([(-0.5, 2.5), (1.0, 2.7), (2.5, 2.2), (2.5, 1.3), (1.0, 1.0), (-0.3, 1.5)])
+BODY = piv("body", f"{C}-body", *F(1.0, 0.9), (
+    f'<g id="abdomen" class="{C}-abdomen">' + part(m(BARREL), skip=(0, 6, 7, 14, 15), belly=K.smooth(m(BELLY))[0],
+                                                   layers=K.spine_stripes(BACK_SPINE, 0, BACK_SPINE.length, 6) + dots(body_poly, 80, 2.0, 3.4, 0.1, seed=31)) + "</g>"
+    + f'<g id="pelvis" class="{C}-pelvis">' + part(m(inset(PELVIS)), skip=tuple(range(len(PELVIS)))) + "</g>"
+    + f'<g id="chest" class="{C}-chest">' + part(m(inset(CHEST)), skip=tuple(range(len(CHEST)))) + "</g>"))
 
-def frill_bumps():
-    pts = []
-    for seg, (t0, t1), n in zip(FRILL_SEGS, [(0.3, 1.0), (0.0, 1.0), (0.0, 0.9)], [4, 3, 4]):
-        for k in range(n):
-            pts.append(K.bez(*seg, t0 + (t1 - t0) * (k + 0.5) / n))
-    out = []
-    for x, y in pts:
-        ang = math.atan2(y - FRILL_CENTRE[1], x - FRILL_CENTRE[0]); ox, oy = math.cos(ang), math.sin(ang)
-        tx, ty = -oy, ox
-        a = (x + tx * 7 - ox * 3, y + ty * 7 - oy * 3); b = (x - tx * 7 - ox * 3, y - ty * 7 - oy * 3); c = (x + ox * 6, y + oy * 6)
-        out.append(f"M{a[0]:.1f} {a[1]:.1f} Q{c[0] + tx * 5:.1f} {c[1] + ty * 5:.1f} {c[0]:.1f} {c[1]:.1f} Q{c[0] - tx * 5:.1f} {c[1] - ty * 5:.1f} {b[0]:.1f} {b[1]:.1f} Z")
-    d = " ".join(out)
-    return path(d, SKIN) + path(d, D, 0.2) + stroke(d, 2.2)
+# ------------------------------------------------------------------ tail: short, thick at the base, tapering (not a weapon)
+TAIL_SPINE = K.Spine([(*F(x, y), d * S) for x, y, d in
+                      [(0.0, 2.42, 1.1), (-1.0, 2.25, 0.78), (-2.0, 1.92, 0.48), (-2.9, 1.58, 0.24), (-3.5, 1.38, 0.04)]])
+TAIL = K.segmented(LOOK, TAIL_SPINE, [0, 0.4, 0.72, 1.0], ["tail", "tail-2", "tail-3"], 0.3 * S, [3, 3, 2],
+                   tip_cap=0.4, joint_cap=0.5, tight_joints=True, tuck_overlap=True, joint_line=0)
 
-FRILL_INNER = "M770 366 C734 342 690 306 672 266 C660 238 664 212 686 206 C716 198 754 220 780 250 C792 264 800 280 806 296 Z"
-RIBS = " ".join(f"M796 336 L{x:.0f} {y:.0f}" for x, y in [K.bez(*FRILL_SEGS[0], t) for t in (0.5, 0.85)] + [K.bez(*FRILL_SEGS[1], t) for t in (0.3, 0.8)] + [K.bez(*FRILL_SEGS[2], t) for t in (0.3, 0.7)])
-FRILL_VEINS = ("M744 274 Q716 250 688 238 M716 250 Q704 232 696 218 "
-               "M752 298 Q720 286 690 278 M724 288 Q712 300 700 308 "
-               "M766 254 Q748 232 732 214 M748 232 Q760 226 772 228")
-EPOC_RIMS = "M646 215 Q650 212 655 215 M660 191 Q665 188 670 192 M686 181 Q691 179 696 184 M714 182 Q719 181 723 188 M743 192 Q748 193 750 200"
-FRILL = (frill_bumps() + stroke(EPOC_RIMS, 2.0, "#FFE4C0", 0.65)
-         + path(FRILL_D, SKIN) + path(FRILL_D, D, 0.12) + path(FRILL_INNER, LOOK.accent, 0.45)
-         + path(FRILL_INNER, LOOK.url("light")) + stroke(RIBS, 2.2, D, 0.14) + stroke(FRILL_VEINS, 1.5, OL, 0.17)
-         + dots([(670, 250), (690, 200), (780, 236), (800, 300), (770, 370), (700, 310)], 60, 0.8, 1.6, 0.12, seed=12)
-         + path(FRILL_D, LOOK.url("shade")) + rim("M656 268 C640 232 646 198 676 188 C712 176 760 200 792 236", 3.2, 4, 0.55) + stroke(FRILL_D))
+# ------------------------------------------------------------------ head: face, frill, horns, beaks; everything rides on the skull
+HEAD_SCALE = 1.12                         # skull with frill about 2.65 m (31% of length)
+HF = K.Frame(0, 0, S * HEAD_SCALE)
+FACE = [(-0.15, 0.02), (-0.12, 0.42), (0.1, 0.68), (0.38, 0.8), (0.75, 0.66), (1.05, 0.5), (1.32, 0.36), (1.45, 0.2),
+        (1.42, 0.02), (1.0, -0.04), (0.5, -0.04), (0.1, -0.03)]
+FRILL = [(0.32, 0.82), (0.25, 1.08), (0.02, 1.32), (-0.3, 1.5), (-0.62, 1.48), (-0.82, 1.25), (-0.86, 0.9), (-0.7, 0.5), (-0.42, 0.18), (-0.15, 0.1)]
+BROW_HORN = [(0.28, 0.72), (0.48, 0.94), (0.82, 1.22), (1.18, 1.43), (1.04, 1.25), (0.72, 0.98), (0.54, 0.74)]
+NASAL_HORN = [(1.08, 0.48), (1.2, 0.66), (1.28, 0.42)]
+EPIJUGAL = [(-0.02, 0.06), (-0.12, -0.12), (0.14, 0.03)]
+BEAK_UP = [(1.3, 0.34), (1.5, 0.16), (1.57, -0.05), (1.47, -0.1), (1.36, -0.02)]
+MANDIBLE = [(-0.12, 0.03), (0.5, -0.02), (1.1, -0.05), (1.36, -0.08), (1.3, -0.2), (0.85, -0.3), (0.25, -0.3), (-0.08, -0.18)]
+BEAK_LO = [(1.32, -0.06), (1.46, -0.1), (1.38, -0.22), (1.28, -0.2)]
+JAW_HINGE, HEAD_JOINT = (0.0, 0.0), (-0.2, 0.32)
+EYE_NEAR, EYE_FAR = (0.38, 0.6), (0.44, 0.55)
 
-NECK_D = "M700 290 C712 302 718 312 720 326 C726 360 720 384 704 404 C730 420 752 424 772 420 L778 362 C764 330 736 304 700 290 Z"
-SKULL_D = "M778 298 C800 278 836 272 866 284 C892 296 914 316 930 340 C940 356 948 372 950 386 C944 394 932 394 922 390 C900 394 872 400 842 402 C806 404 780 400 764 388 C752 372 760 318 778 298 Z"
-JAW_D = "M796 392 C836 398 884 398 920 390 C932 390 938 398 932 410 C912 430 864 440 824 436 C800 434 786 420 788 406 Z"
-BEAK_D = "M908 330 C932 340 952 362 956 386 C956 400 946 406 934 402 L914 394 C924 378 920 350 908 330 Z"   # hooked rostral beak
-LBEAK_D = "M910 394 C928 392 940 394 942 400 C936 414 924 422 910 424 Z"
-NASAL_D = "M872 300 C876 282 886 266 898 256 C902 272 902 290 896 308 Z"     # short nasal horn above the nostril
-NOSTRIL_D = "M884 330 C896 324 910 330 912 342 C906 350 892 350 884 342 Z"
-# adult brow horns: about a metre long, sweeping up and gently curving forward toward the tip
-HORN_NEAR = "M806 290 C816 244 846 196 914 172 C906 184 878 214 858 250 C848 268 842 284 838 298 Z"
-HORN_FAR = "M790 284 C800 238 828 188 892 164 C884 176 856 206 838 242 C828 260 822 276 818 292 Z"
-JUGAL = "M772 386 C766 402 760 416 756 430 C770 422 780 410 788 396 Z"         # cheek (epijugal) point
+def horny(gid, pts, colour=HORN, far=False, cls="horn"):
+    fill, out = K.smooth(HF.pts(pts))
+    return (f'<g id="{gid}" class="{C}-{cls}">' + path(fill, colour) + path(fill, LOOK.url("shade")) + (path(fill, D, 0.32) if far else "")
+            + stroke(out, 2.6) + "</g>")
 
-def horn(d, far=False, rings="", hl=""):
-    return (path(d, HORN) + path(d, LOOK.url("ao")) + (path(d, D, 0.3) if far else "")
-            + (stroke(hl, 2.4, "#FFF6E6", 0.65) if hl else "")
-            + (stroke(rings, 1.6, OL, 0.25) if rings else "")
-            + stroke(d, 2.6))
+def frill():
+    fill, out = K.smooth(HF.pts(FRILL), skip=(9,))
+    band = K.smooth(HF.pts([(0.2, 1.06), (0.0, 1.24), (-0.3, 1.38), (-0.58, 1.36), (-0.74, 1.18), (-0.76, 0.9), (-0.62, 0.56),
+                             (-0.5, 0.62), (-0.6, 0.9), (-0.58, 1.12), (-0.46, 1.24), (-0.26, 1.24), (-0.02, 1.1), (0.14, 0.96)]))[0]
+    knobs = ""
+    for i in range(1, 8):                                   # understated marginal knobs (epoccipitals) along the rim
+        a, b = FRILL[i], FRILL[i + 1]; c = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+        cx, cy = HF(*c); knobs += f'<circle cx="{cx}" cy="{cy}" r="4.5" fill="{SKIN}"></circle><circle cx="{cx}" cy="{cy}" r="4.5" fill="none" stroke="{OL}" stroke-width="2"></circle>'
+    return (f'<g id="frill" class="{C}-frill">' + knobs + path(fill, SKIN) + path(band, LOOK.accent, 0.5)
+            + path(fill, LOOK.url("scales"), 0.2) + path(fill, LOOK.url("shade")) + path(fill, LOOK.url("light")) + stroke(out) + "</g>")
 
-JAW = piv("jaw", f"{C}-jaw", 804, 404,
-          skin_part(LOOK, JAW_D, belly="M806 424 C846 436 896 432 928 412 C918 408 892 420 846 422 C826 422 814 420 806 414 Z", tex=False)
-          + path(LBEAK_D, BEAK) + stroke(LBEAK_D, 2.4))
+ex, ey = HF(*EYE_NEAR)
+SKULL_G = (f'<g id="skull" class="{C}-skull">'
+           + frill()
+           + horny("horn-brow-far", shift(BROW_HORN, (0.08, 0.05)), far=True)
+           + f'<g id="eye-far" class="{C}-eye-far">{K.eye(*HF(*EYE_FAR), f"{C}-eyelid", r=3.6)}</g>'
+           + part(HF.pts(FACE), light=True, skip=(11,))
+           + f'<g id="upper-jaw" class="{C}-upper-jaw">'
+           + path(K.smooth(HF.pts([(1.12, 0.3), (1.25, 0.3), (1.28, 0.2), (1.15, 0.18)]))[0], OL, 0.55)   # nostril
+           + horny("beak-upper", BEAK_UP, BEAK, cls="beak") + "</g>"
+           + horny("horn-nasal", NASAL_HORN) + horny("epijugal", EPIJUGAL)
+           + line(f"M{K._f(HF(0.05, 0.3))} Q{K._f(HF(0.25, 0.2))} {K._f(HF(0.2, 0.02))}", 0.16, 2)   # cheek crease
+           + f'<g id="eye-near" class="{C}-eye">{K.eye(ex, ey, f"{C}-eyelid", r=5)}'
+           + stroke(f"M{K._f(HF(0.28, 0.66))} Q{K._f(HF(0.38, 0.7))} {K._f(HF(0.48, 0.64))}", 2.4) + "</g>"
+           + horny("horn-brow", BROW_HORN)
+           + "</g>")
+JAW = piv("jaw", f"{C}-jaw", *HF(*JAW_HINGE),
+          path(K.smooth(HF.pts([(-0.05, 0.0), (0.4, 0.06), (1.0, 0.04), (1.3, -0.04), (0.2, -0.06)]))[0], "#4A2226")
+          + part(HF.pts(MANDIBLE), skip=(0, 1), belly=K.smooth(HF.pts([(0.1, -0.27), (0.6, -0.28), (1.1, -0.18), (0.6, -0.22)]))[0])
+          + horny("beak-lower", BEAK_LO, BEAK, cls="beak"))
+MOUTH = path(K.smooth(HF.pts([(0.0, 0.02), (1.3, 0.0), (1.32, -0.06), (0.05, -0.05)]))[0], "#4A2226")
+HEAD_ANGLE = 8
+HEAD_AT = F(3.0, 1.62)
+HEAD = (f'<g transform="translate({HEAD_AT[0]:.1f} {HEAD_AT[1]:.1f}) rotate({HEAD_ANGLE})">'
+        + piv("head", f"{C}-head", *HF(*HEAD_JOINT), MOUTH + JAW + SKULL_G) + "</g>")
 
-HEAD_INNER = (
-    skin_part(LOOK, NECK_D, belly="M704 404 C730 420 752 424 772 420 L774 404 C752 410 730 404 712 392 Z", outline_d="M704 404 C730 420 752 424 772 420")
-    + horn(HORN_FAR, far=True)
-    + FRILL
-    + JAW
-    + skin_part(LOOK, SKULL_D,
-                layers=path("M778 298 C800 278 836 272 866 284 C892 296 914 316 930 340 L922 346 C906 324 886 306 862 296 C834 286 802 290 784 306 Z", D, 0.22)
-                       + path(NOSTRIL_D, D, 0.5)
-                       + line("M818 332 C832 346 852 354 874 356", 0.14, 2)
-                       + line("M800 398 C840 402 890 398 922 392", 0.4, 2.4)
-                       + dots([(780, 300), (860, 284), (930, 344), (900, 392), (790, 392)], 70, 0.8, 1.5, 0.12, seed=13),
-                light=True, rim_d="M778 298 C800 278 836 272 866 284 C892 296 914 316 930 340")
-    + path(BEAK_D, BEAK) + path(BEAK_D, LOOK.url("shade")) + stroke(BEAK_D, 2.6)
-    + horn(NASAL_D, rings="M875 296 Q886 294 895 299 M878 287 Q887 286 896 290")
-    + path(JUGAL, SKIN) + path(JUGAL, D, 0.18) + stroke(JUGAL, 2.4)
-    + K.eye(818, 316, f"{C}-eyelid", 5)
-    + path("M802 308 C810 298 828 296 840 302 C842 304 840 307 838 307 C828 303 814 304 806 312 C804 312 801 310 802 308 Z", D, 0.45)
-    + horn(HORN_NEAR,
-           rings="M810 282 Q825 278 838 288 M814 268 Q829 266 842 275 M820 254 Q834 253 847 262",
-           hl="M810 286 C820 246 846 204 902 179")
-)
-HEAD = piv("head", f"{C}-head", 706, 340, HEAD_INNER)
+# ------------------------------------------------------------------ neck: short, strong, mostly behind the frill
+NECK_SPINE = K.Spine([(*F(x, y), d * S) for x, y, d in [(2.2, 2.05, 1.2), (2.7, 2.0, 1.0), (3.0, 1.9, 0.9)]])
+NECK = K.segmented(LOOK, NECK_SPINE, [0, 1.0], ["neck"], 0, [2], tip_cap=0.1, end=HEAD, joint_line=0)
 
-SHADOW = '<ellipse cx="560" cy="516" rx="300" ry="11" fill="#000000" opacity="0.28"></ellipse>'
-INNER = SHADOW + FAR_HIND + FAR_FRONT + TAIL + BODY + NEAR_HIND + NEAR_FRONT + HEAD
-FRAG = piv("act", f"{C}-act", 520, 514, INNER)
+# ------------------------------------------------------------------ hidden skeletal guide
+def _guide():
+    bones = f"M{K._f(F(*HIP))} L{K._f(F(*KNEE))} L{K._f(F(*ANKLE))} M{K._f(F(*SHOULDER))} L{K._f(F(*ELBOW))} L{K._f(F(*WRIST))}"
+    spines = "".join('<path d="M' + " L".join(K._f(sp.at(sp.length * k / 20)[:2]) for k in range(21)) + '" fill="none" stroke="#3A7BD5" stroke-width="2"></path>'
+                     for sp in (TAIL_SPINE, NECK_SPINE))
+    joints = "".join(f'<circle cx="{F(*p)[0]}" cy="{F(*p)[1]}" r="4" fill="#E5484D"></circle>' for p in (HIP, KNEE, ANKLE, SHOULDER, ELBOW, WRIST))
+    return (f'<g id="skeleton-guide" class="{C}-guide" display="none" pointer-events="none">'
+            f'<path d="{bones}" fill="none" stroke="#3A7BD5" stroke-width="3"></path>{spines}{joints}</g>')
 
-# ------------------------------------------------------------------ motion
+FRAG = piv("act", f"{C}-act", *F(1.0, 0), hind_leg("far") + foreleg("far") + TAIL + NECK + BODY + hind_leg("near") + foreleg("near") + _guide())
+
+# ------------------------------------------------------------------ move: charge (crouch, lunge with the horns, settle)
 ACTION = {
     "act": [(0, "translate(0px, 0px)"), (0.2, "translate(-8px, 2px)"), (0.44, "translate(22px, 5px)"), (0.68, "translate(24px, 4px)"), (1, "translate(0px, 0px)")],
     "body": [(0, "rotate(0deg) scale(1, 1)"), (0.2, "rotate(-2.2deg) scale(0.99, 1.015)"), (0.44, "rotate(2.8deg) scale(1.015, 0.99)"), (0.68, "rotate(2.2deg) scale(1.01, 0.995)"), (1, "rotate(0deg) scale(1, 1)")],
@@ -199,37 +198,24 @@ GSAP = """      .to(parts.act, { x: -8, y: 2, duration: 0.32, ease: 'power2.out'
       .to(parts.tail, { rotation: 0, duration: 0.48, ease: 'power2.inOut' }, 1.1)
       .to([parts.foreleg_near, parts.foreleg_far, parts.leg_near, parts.leg_far], { rotation: 0, duration: 0.48, ease: 'power2.inOut' }, 1.1)"""
 
-# ------------------------------------------------------------------ poster scene: Hell Creek floodplain (src/scenery.py)
-SCENE = scenery.set_hell_creek()
-
-# ------------------------------------------------------------------ rig parts
-RIG = [
-    ("Head and frill", "#head, #jaw", HEAD, (630, 160, 340, 290)),
-    ("Body", "#body", BODY, (290, 196, 446, 250)),
-    ("Tail", "#tail", TAIL, (126, 206, 240, 176)),
-    ("Hind legs", "#leg-near, #leg-far", NEAR_HIND + f'<g transform="translate(150 0)">{FAR_HIND}</g>', (336, 218, 364, 302)),
-    ("Front legs", "#foreleg-near, #foreleg-far", NEAR_FRONT + f'<g transform="translate(70 0)">{FAR_FRONT}</g>', (576, 280, 250, 240)),
-]
+IDS = ["act", "body", "chest", "abdomen", "pelvis", "tail", "tail-2", "tail-3", "neck", "head", "skull", "frill", "upper-jaw", "jaw",
+       "leg-near", "leg-far", "foreleg-near", "foreleg-far"]
+_tip = (HEAD_AT[0] + math.cos(math.radians(HEAD_ANGLE)) * 1.55 * HEAD_SCALE * S, HEAD_AT[1] + math.sin(math.radians(HEAD_ANGLE)) * 1.55 * HEAD_SCALE * S)
+MIDLINE = ([TAIL_SPINE.at(TAIL_SPINE.length * (1 - k / 10))[:2] for k in range(11)] + [F(1.0, 1.9)]
+           + [NECK_SPINE.at(NECK_SPINE.length * k / 4)[:2] for k in range(5)] + [_tip])
 
 SPEC = dict(
     code=C, slug="triceratops", board="Triceratops", name="Triceratops", short="Triceratops", look=LOOK,
-    viewbox=(1000, 560), frag=FRAG,
-    ids=["act", "body", "tail", "head", "jaw", "leg-near", "leg-far", "foreleg-near", "foreleg-far"],
-    action=ACTION, dur=1.6, gsap=GSAP,
+    viewbox=(1000, 560), frag=FRAG, ids=IDS, action=ACTION, dur=1.6, gsap=GSAP,
     action_label="Make the Triceratops charge", action_verb="make it charge", page_bg="#CFD9C4",
-    scene=SCENE, title="Triceratops", title_px=190, binomial="Triceratops horridus", subtitle="the three-horned face",
+    title="Triceratops", title_px=190, binomial="Triceratops horridus", subtitle="the three-horned face",
     paragraph="A tank-built plant eater whose head could reach a third of its body length, with a bony frill and three horns. It shared its world with T. rex.",
     facts=[("8–9 m", "snout to tail tip"), ("68–66", "million years ago"), ("1 m", "brow horn length")],
     footer="Fossils are common in the Hell Creek Formation of Montana, Wyoming and the Dakotas, the same rocks that hold T. rex.",
     hint="Tap the Triceratops to make it charge",
-    skin_swatches=["#7A8450", "#9E6B7B", "#5E7E7A", "#8A6A3E"], dino_top=262,
-    rig_parts=RIG, rig_h=960,
+    skin_swatches=["#7A8450", "#9E6B7B", "#5E7E7A", "#8A6A3E"], dino_top=130, midline=MIDLINE, ground=F.g,
 )
 
 if __name__ == "__main__":
-    frag = K.write_all(SPEC)
-    K.poster_board(SPEC, frag)
-    K.rig_board(SPEC, frag)
-    print(K.shoot("triceratops-animated.svg", 1000, 560))
-    print(K.shoot("triceratops-poster", 1080, 1350))
-    print(K.shoot("triceratops-rig", 1700, 960))
+    K.write_all(SPEC)          # this rework round: svg/ and gsap/ only; poster and rig board follow later
+    print("ok")

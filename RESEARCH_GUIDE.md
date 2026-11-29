@@ -95,7 +95,7 @@ Proportion tables per species are drawing targets to check a reconstruction agai
 | *Spinosaurus aegyptiacus* | 13–14 m | 1.5–2 m (reconstruction-dependent) | Highly uncertain | ~99–93.5 Ma | North Africa | Mainly fish |
 | *Pachycephalosaurus wyomingensis* | 4–4.5 m (see note) | 1.3–1.6 m (reconstructed) | 0.3–0.4 t | ~70–66 Ma | Western North America | Herbivore, possibly omnivore |
 
-Open length conflicts (resolve against primaries before changing a drawing): the README draws *S. stenops* at about 6.5 m and says the 9 m figure belongs to *S. ungulatus*; the README draws Pachycephalosaurus at 3.0 m (NHM) against this table's 4–4.5 m.
+Open length conflicts (resolve against primaries before changing a drawing): the README draws *S. stenops* at about 6.5 m and says the 9 m figure belongs to *S. ungulatus*; Pachycephalosaurus is resolved: drawn at 4.5 m (decided 2026-11-29; the NHM gives 3.0 m).
 
 | Species | Design identity | Shape | Emphasis | Palette direction (artistic) |
 |---|---|---|---|---|

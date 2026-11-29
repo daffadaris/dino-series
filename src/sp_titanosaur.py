@@ -44,7 +44,7 @@ def hind_leg(side):
                    for i, (b, ln, h) in enumerate(TOES))
     foot = piv(f"foot-{side}", f"{C}-foot", *F(ANKLE[0] + o[0], ANKLE[1] + o[1]), toes + part(m(FOOT, o), far=far, tex=False))
     shin = piv(f"shin-{side}", f"{C}-shin", *F(KNEE[0] + o[0], KNEE[1] + o[1]), part(m(SHIN, o), far=far) + foot)
-    return piv(f"leg-{side}", f"{C}-leg", *F(HIP[0] + o[0], HIP[1] + o[1]), shin + part(m(THIGH, o), skip=(8, 9), seam=(0, 1, 2, 6, 7), far=far, seam_op=0.22))
+    return piv(f"leg-{side}", f"{C}-leg", *F(HIP[0] + o[0], HIP[1] + o[1]), shin + part(m(THIGH, o), skip=(0, 1, 2, 5, 6, 7, 8, 9), far=far))
 
 # ------------------------------------------------------------------ forelimbs: upper arm > forearm > hand (metacarpal column, no fingers)
 UPPER_ARM = [(3.0, 4.3), (3.95, 4.25), (4.1, 3.4), (3.95, 2.4), (3.82, 1.75), (3.5, 1.62), (3.22, 1.8), (3.12, 2.5), (2.95, 3.4), (2.8, 4.0)]
@@ -58,14 +58,14 @@ def foreleg(side):
     digits = f'<g id="digits-{side}" class="{C}-digits">{line(DIGITS.format(*(K._f(p) for p in g)), 0.4, 2)}</g>'
     hand = piv(f"hand-{side}", f"{C}-hand", *F(WRIST[0] + o[0], WRIST[1] + o[1]), part(m(HAND, o), far=far, tex=False) + digits)
     forearm = piv(f"forearm-{side}", f"{C}-forearm", *F(ELBOW[0] + o[0], ELBOW[1] + o[1]), part(m(FOREARM, o), far=far) + hand)
-    return piv(f"foreleg-{side}", f"{C}-foreleg", *F(SHOULDER[0] + o[0], SHOULDER[1] + o[1]), forearm + part(m(UPPER_ARM, o), skip=(9, 0), seam=(1, 6, 7, 8), far=far, seam_op=0.22))
+    return piv(f"foreleg-{side}", f"{C}-foreleg", *F(SHOULDER[0] + o[0], SHOULDER[1] + o[1]), forearm + part(m(UPPER_ARM, o), skip=(0, 1, 2, 3, 6, 7, 8, 9), far=far))
 
 # ------------------------------------------------------------------ tail: five nested segments on one centreline
 TAIL_SPINE = K.Spine([(*F(x, y), d * S) for x, y, d in
                       [(0.2, 3.5, 1.25), (-1.0, 3.5, 1.1), (-2.6, 3.27, 0.9), (-4.2, 2.88, 0.68), (-5.8, 2.38, 0.48), (-7.6, 1.78, 0.3), (-9.6, 1.15, 0.08)]])
 TAIL_CUTS = [0, 0.22, 0.42, 0.6, 0.8, 1.0]
 
-TAIL = K.segmented(LOOK, TAIL_SPINE, TAIL_CUTS, ["tail", "tail-2", "tail-3", "tail-4", "tail-5"], 0.4 * S, [3, 3, 3, 3, 2], tip_cap=0.5)
+TAIL = K.segmented(LOOK, TAIL_SPINE, TAIL_CUTS, ["tail", "tail-2", "tail-3", "tail-4", "tail-5"], 0.4 * S, [3, 3, 3, 3, 2], tip_cap=0.5, joint_line=0)
 
 # ------------------------------------------------------------------ head: skull with upper jaw, lower jaw on its own hinge (RECONSTRUCTED)
 # local frame in metres from the back of the skull, x along the skull; titanosaur comparison: long, low skull,
@@ -94,7 +94,7 @@ NECK_SPINE = K.Spine([(*F(x, y), d * S) for x, y, d in
 hx, hy, htx, hty, _ = NECK_SPINE.at(NECK_SPINE.length)
 HEAD = (f'<g transform="translate({hx:.1f} {hy:.1f}) rotate({HEAD_ANGLE})">'
         + piv("head", f"{C}-head", 0, 0, SKULL_G + UPPER + JAW) + "</g>")
-NECK = K.segmented(LOOK, NECK_SPINE, [0, 0.3, 0.53, 0.76, 1.0], ["neck", "neck-2", "neck-3", "neck-4"], 0.35 * S, [3, 3, 3, 2], tip_cap=0.1, end=HEAD)
+NECK = K.segmented(LOOK, NECK_SPINE, [0, 0.3, 0.53, 0.76, 1.0], ["neck", "neck-2", "neck-3", "neck-4"], 0.35 * S, [3, 3, 3, 2], tip_cap=0.1, end=HEAD, joint_line=0)
 # ------------------------------------------------------------------ torso: abdomen (whole barrel) under chest and pelvis
 BARREL = [(-1.45, 3.85), (-0.7, 4.1), (0.3, 4.2), (1.5, 4.26), (2.6, 4.45), (3.5, 4.78), (4.3, 5.06), (4.95, 4.95), (5.05, 3.9),
           (4.5, 2.85), (3.7, 1.95), (2.8, 1.58), (1.8, 1.5), (0.8, 1.62), (-0.2, 2.05), (-0.9, 2.55), (-1.4, 2.95), (-1.65, 3.45)]
@@ -105,9 +105,9 @@ PELVIS = [(-1.45, 3.85), (-0.7, 4.1), (0.3, 4.2), (1.2, 4.24), (1.35, 3.6), (1.1
 BACK = K.Spine([(*F(x, y + 0.0), 0.9 * S) for x, y in [(-1.2, 3.55), (0.3, 3.75), (1.9, 3.85), (3.4, 4.25), (4.6, 4.5)]])
 body_poly = m([(-1.2, 3.8), (1.5, 4.1), (4.4, 4.7), (4.3, 2.4), (2.0, 1.9), (-0.8, 2.7)])
 BODY = piv("body", f"{C}-body", *F(1.6, 2.0), (
-    f'<g id="abdomen" class="{C}-abdomen">' + part(m(BARREL), skip=(6, 7), seam=(8,), seam_op=0.18, belly=K.smooth(m(BELLY))[0], layers=dots(body_poly, 60, 1.2, 2.0, 0.08, seed=11)) + "</g>"
-    + f'<g id="pelvis" class="{C}-pelvis">' + part(m(PELVIS), seam=(3, 4, 5), seam_op=0.1, layers=K.spine_stripes(BACK, 0, BACK.length * 0.42, 3)) + "</g>"
-    + f'<g id="chest" class="{C}-chest">' + part(m(CHEST), skip=(3, 4), seam=(5, 9, 10, 11), seam_op=0.1, belly=K.smooth(m(CHEST_BELLY))[0],
+    f'<g id="abdomen" class="{C}-abdomen">' + part(m(BARREL), skip=(0, 6, 7, 8, 16, 17), belly=K.smooth(m(BELLY))[0], layers=dots(body_poly, 60, 1.2, 2.0, 0.08, seed=11)) + "</g>"
+    + f'<g id="pelvis" class="{C}-pelvis">' + part(m(PELVIS), skip=(0, 3, 4, 5, 9, 10), layers=K.spine_stripes(BACK, 0, BACK.length * 0.42, 3)) + "</g>"
+    + f'<g id="chest" class="{C}-chest">' + part(m(CHEST), skip=(3, 4, 5, 9, 10, 11), belly=K.smooth(m(CHEST_BELLY))[0],
                                                   layers=K.spine_stripes(BACK, BACK.length * 0.5, BACK.length, 3)) + "</g>"))
 
 # ------------------------------------------------------------------ hidden skeletal guide (joint centres and spines, for editing)

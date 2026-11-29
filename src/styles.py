@@ -13,7 +13,7 @@ OUT = ROOT / "svg" / "styles"
 INK, OL = "#1D1E30", "#2A1C22"          # lifted charcoal, never #000000
 PUPIL = "#15110D"                        # dinokit.eye pupil fill: marks the eye in every species
 LENGTH_M = {"trex": 12, "triceratops": 8.5, "stegosaurus": 6.5, "titanosaur": 31, "ankylosaurus": 7,
-            "spinosaurus": 14, "pachycephalosaurus": 3.0}  # README "Scientific accuracy" (checked adult lengths)
+            "spinosaurus": 14, "pachycephalosaurus": 4.5}  # README "Scientific accuracy" (checked adult lengths)
 NAMES = {"trex": "Tyrannosaurus rex", "triceratops": "Triceratops horridus", "stegosaurus": "Stegosaurus stenops",
          "titanosaur": "Patagotitan mayorum", "ankylosaurus": "Ankylosaurus magniventris",
          "spinosaurus": "Spinosaurus aegyptiacus", "pachycephalosaurus": "Pachycephalosaurus wyomingensis"}

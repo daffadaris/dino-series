@@ -104,8 +104,8 @@
       "parent": "right-foot",
       "svgGroup": "right-toe-3",
       "pivot": {
-        "x": 640.1,
-        "y": 495.3
+        "x": 630.0,
+        "y": 486.6
       },
       "localPivot": {
         "x": 0,
@@ -128,8 +128,8 @@
       "parent": "right-foot",
       "svgGroup": "right-toe-2",
       "pivot": {
-        "x": 645.8,
-        "y": 498.9
+        "x": 640.1,
+        "y": 495.3
       },
       "localPivot": {
         "x": 0,
@@ -152,7 +152,7 @@
       "parent": "right-foot",
       "svgGroup": "right-toe-1",
       "pivot": {
-        "x": 650.2,
+        "x": 648.7,
         "y": 502.5
       },
       "localPivot": {
@@ -512,8 +512,8 @@
       "parent": "left-foot",
       "svgGroup": "left-toe-3",
       "pivot": {
-        "x": 601.9,
-        "y": 506.8
+        "x": 591.8,
+        "y": 498.2
       },
       "localPivot": {
         "x": 0,
@@ -536,8 +536,8 @@
       "parent": "left-foot",
       "svgGroup": "left-toe-2",
       "pivot": {
-        "x": 607.7,
-        "y": 510.4
+        "x": 601.9,
+        "y": 506.8
       },
       "localPivot": {
         "x": 0,
@@ -560,7 +560,7 @@
       "parent": "left-foot",
       "svgGroup": "left-toe-1",
       "pivot": {
-        "x": 612.0,
+        "x": 610.6,
         "y": 514.0
       },
       "localPivot": {

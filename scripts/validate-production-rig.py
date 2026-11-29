@@ -114,8 +114,8 @@ def render_comparison(asset, browser, work, previews):
     panels = []
     for pose_name, rotations in (("Neutral", {}), ("Raised head and open jaw", POSES["Open jaw and raised head"])):
         for key, heading, root in (
-            ("existing", "Claude · existing series model", legacy),
-            ("prototype", "Codex · production prototype", production),
+            ("existing", "Series SVG (svg/trex-animated.svg)", legacy),
+            ("prototype", "Production export (svg/tyrannosaurus-rex.svg)", production),
         ):
             drawing = ET.fromstring(ET.tostring(root))
             drawing.set("viewBox", "0 145 1000 400")

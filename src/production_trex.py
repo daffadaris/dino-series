@@ -1,4 +1,4 @@
-"""Export the Relics Revelation T. rex from the series drawing."""
+"""Export the Relics Revelation T. rex from the series drawing (src/sp_trex.py is the single source of geometry)."""
 import json
 import math
 from pathlib import Path
@@ -43,47 +43,6 @@ for side, anatomical_side in (("far", "right"), ("near", "left")):
         CONTROLS[f"toe-{side}-{index}"] = (name, (-10, 12), "Weight-bearing digit.", foot, name, 2)
 
 
-def production_drawing():
-    """Make the skull and maxilla selectable and move the head on its own joint."""
-    above = trex.HF.pts
-    # The shapes share the cheek region. The maxilla contributes the complete
-    # snout outline while the cranium contributes the brow and rear skull.
-    maxilla = trex.SKULL[5:17] + [(0.21, 0.0), (0.26, 0.49), (0.42, 0.74)]
-    skull = trex.SKULL[:7] + [(0.76, 0.59), (0.63, 0.15), (0.32, 0.03)] + trex.SKULL[16:]
-    skull_art = trex.part(above(skull), light=True, skip=(0, 5, 6, 7, 8, 9, 10, 11))
-    jaw_art = trex.part(above(maxilla), light=True, skip=(11, 12, 13, 14))
-    head = trex.SKULL_G.replace(
-        trex.part(above(trex.SKULL), light=True, skip=(0, 17), seam=(1,), seam_op=0.3),
-        skull_art,
-        1,
-    ).replace('class="tr-upper-jaw">', 'class="tr-upper-jaw">' + jaw_art, 1)
-    joint = trex.HF(-0.1, 0.46)
-    # Extend the rear mandible inside the cheek so the hinge sits in shared
-    # flesh. The dark lining tapers into the lower gum and stays in the gape.
-    mandible = [(-0.21, 0.12), (0.025, 0.095)] + trex.LOWER_JAW[1:]
-    jaw_lining = [(-0.13, 0.005), (0.12, 0.115), (0.47, 0.105),
-                  (0.88, 0.072), (1.32, 0.065), (1.38, 0.016), (0.2, -0.025)]
-    lower = kit.piv(
-        "jaw", "tr-jaw", *trex.HF(*trex.JAW_HINGE),
-        kit.path(kit.smooth(above(jaw_lining))[0], "#4A2226")
-        + trex.tooth_row("teeth-lower", trex.LOWER_TEETH, 0.03, down=False)
-        + trex.part(above(mandible), skip=(0, 1, 11, 12),
-                    belly=kit.smooth(above([(0.06, -0.37), (0.6, -0.3), (1.18, -0.15),
-                                           (1.31, -0.135), (1.02, -0.225), (0.31, -0.415)]))[0]),
-    )
-    head = kit.piv("head", "tr-head", *joint, trex.MOUTH
-                   + trex.tooth_row("teeth-upper", trex.UPPER_TEETH, 0.03, down=True) + lower + head)
-    placement = trex.HEAD.split(">", 1)[0] + ">"
-    neck = trex.NECK.replace(trex.HEAD, placement + head + "</g>", 1)
-    tail = kit.segmented(trex.LOOK, trex.TAIL_SPINE, [0, 0.33, 0.66, 1.0],
-                         ["tail", "tail-2", "tail-3"], 0.35 * trex.S, [4, 4, 3],
-                         tip_cap=0.4, joint_cap=0.5, tight_joints=True, tuck_overlap=True)
-    drawing = (trex.hind_leg("far", offset=(0.53, 0.16))
-               + trex.arm("far", offset=(0.035, 0.11)) + tail + neck + trex.BODY
-               + trex.hind_leg("near") + trex.arm("near") + trex._guide())
-    return kit.piv("act", "tr-act", *trex.F(*trex.HIP), drawing)
-
-
 def svg_tag(name):
     return f"{{{SVG_NS}}}{name}"
 
@@ -99,7 +58,7 @@ def export():
     w, h = trex.SPEC["viewbox"]
     svg = ET.fromstring(f'<svg xmlns="{SVG_NS}" viewBox="0 0 {w} {h}" width="{w}" height="{h}"'
                         f' role="img"><title>Tyrannosaurus rex · Crushing Wedge</title>'
-                        f'{trex.LOOK.defs()}{production_drawing()}</svg>')
+                        f'{trex.LOOK.defs()}{trex.FRAG}</svg>')
     bones = []
     definitions = svg.find(svg_tag("defs"))
     renamed = {"body": "trunk", "eye-near": "eye-left", "eye-far": "eye-right"}

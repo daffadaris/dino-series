@@ -199,7 +199,7 @@ def band_belly(spine, s0, s1, n=6, share=0.3):
         lo.append((x - nx * d * 0.48, y - ny * d * 0.48)); hi.append((x - nx * d * (0.5 - share), y - ny * d * (0.5 - share)))
     return smooth(lo + hi[::-1])[0]
 
-def segmented(look, spine, cuts, ids, overlap, stripe_n, tip_cap=0.14, end="", layers=None, under=None, joint_cap=0.14, tight_joints=False, tuck_overlap=False):
+def segmented(look, spine, cuts, ids, overlap, stripe_n, tip_cap=0.14, end="", layers=None, under=None, joint_cap=0.14, tight_joints=False, tuck_overlap=False, joint_line=0.22):
     """nested chain of neck or tail segments cut from one spine; each pivots at its own proximal joint and carries
     the segments beyond it. end: markup riding on the last segment (a head). layers(k, s0, s1): extra marks on a
     segment; under(k, s0, s1): parts behind it that move with it (plates, far-side spikes)."""
@@ -209,12 +209,12 @@ def segmented(look, spine, cuts, ids, overlap, stripe_n, tip_cap=0.14, end="", l
         last = k == len(cuts) - 2
         pts, dcap, pcap = spine.band(max(0, s0 - overlap), s1, cap1=tip_cap if last else joint_cap, tight=tight_joints, tuck_start=tuck_overlap and k > 0)
         extra = layers(k, s0, s1) if layers else ""
-        if tight_joints and not last:          # seam drawn as an arc starting inside the edges, so nothing pokes out
+        if tight_joints and not last and joint_line:          # seam drawn as an arc starting inside the edges, so nothing pokes out
             x, y, tx, ty, d = spine.at(s1); nx, ny = -ty, tx
             if ny > 0: nx, ny = -nx, -ny
             a_, b_ = (x + nx * d * 0.38, y + ny * d * 0.38), (x - nx * d * 0.38, y - ny * d * 0.38)
             c_ = (x + tx * d * joint_cap * 0.9, y + ty * d * joint_cap * 0.9)
-            extra += line(f"M{_f(a_)} Q{_f(c_)} {_f(b_)}", 0.22, 2)
+            extra += line(f"M{_f(a_)} Q{_f(c_)} {_f(b_)}", joint_line, 2)
         hidden = (0, pcap[0] - 1) if tight_joints else ()     # first stretch of each edge lies under the segment (or body) in front
         shape = rig_part(look, pts, skip=pcap + hidden + (dcap if tight_joints and not last else ()), seam=() if last or tight_joints else dcap, seam_op=0.22,
                          belly=band_belly(spine, max(0, s0 - overlap), s1), layers=spine_stripes(spine, s0, s1, stripe_n[k]) + extra)

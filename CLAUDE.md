@@ -2,6 +2,16 @@
 
 An illustrated dinosaur series of seven species (T. rex, Triceratops, Stegosaurus, Dreadnoughtus, Ankylosaurus, Spinosaurus, Pachycephalosaurus) as animated SVG, GSAP pages, poster and rig-sheet boards, and Three.js models. See README.md for the file map and rebuild commands.
 
+## Relics Revelation production handoff
+
+Use [the production design system](design-system.md), [the anatomical blueprints](references/) and the [T. rex rig](rigging/tyrannosaurus-rex-rig.json) to update the character designs. Start by comparing the existing series drawing and the production prototype at identical scale in [the neutral comparison](previews/tyrannosaurus-rex-comparison.png). Review the [open-jaw pose](previews/tyrannosaurus-rex-open-jaw-and-raised-head.png) and [stride pose](previews/tyrannosaurus-rex-stride-and-tail-counter-swing.png) for changes visible in motion.
+
+- Keep the established cel shading and species-specific silhouette. The prototype separates the far hind leg in the neutral pose and gives the skull, maxilla and mandible their own geometry. Head pitch uses the back of the skull and jaw opening uses the rear mandibular hinge.
+- Use the series builders as the source, preserving the existing animated SVG IDs and GSAP selectors. The production SVG and its rig JSON use the semantic control names documented in the production design system.
+- Preserve actual joint fill overlap through rotation. Translate the wrapper to the joint, rotate the child group at its local origin, and nest distal anatomy under its controlling segment. Put near and far parts in the required draw order. Bind rigid horns, plates, sails, domes and armour to the anatomy supporting them.
+- Run `python -B src/production_trex.py` and `python -B scripts/validate-production-rig.py --render` after changing the prototype. Inspect rendered neutral and posed images and make sure the browser reports zero failures.
+- Review the T. rex prototype with the user before propagating the design to the other six. Extend the contact and pose checks for each species' anatomy. Use `references/<genus>/blueprint.md` for its reconstruction decisions.
+
 ## Decisions that must hold
 
 - T. rex: `src/sp_trex.py` (dinokit pattern) is the definitive build since 2026-11-24; the boxy-head pipeline (`trex_drawing.py`, `trex_svg.py`, `trex_gsap.py`, `trex_poster.py`, `trex_rig.py`) and its baseline are removed. Head per `RESEARCH_GUIDE.md`: skull about 13% of length, lips over the teeth.

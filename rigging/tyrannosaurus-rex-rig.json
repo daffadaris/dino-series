@@ -1,0 +1,703 @@
+{
+  "schemaVersion": 1,
+  "character": "tyrannosaurus-rex",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    560
+  ],
+  "bones": [
+    {
+      "name": "torso",
+      "parent": null,
+      "svgGroup": "torso",
+      "pivot": {
+        "x": 576.0,
+        "y": 290.8
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -6,
+        6
+      ],
+      "axis": "z",
+      "notes": "Whole animal rotates over the pelvis."
+    },
+    {
+      "name": "right-thigh",
+      "parent": "torso",
+      "svgGroup": "right-thigh",
+      "pivot": {
+        "x": 614.2,
+        "y": 279.3
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -18,
+        18
+      ],
+      "axis": "z",
+      "notes": "Femur swings from the hip.",
+      "contact": {
+        "proximal": "pelvis",
+        "distal": "right-thigh",
+        "radius": 8
+      }
+    },
+    {
+      "name": "right-lower-leg",
+      "parent": "right-thigh",
+      "svgGroup": "right-lower-leg",
+      "pivot": {
+        "x": 646.6,
+        "y": 371.4
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -20,
+        23
+      ],
+      "axis": "z",
+      "notes": "Knee flexion.",
+      "contact": {
+        "proximal": "right-thigh",
+        "distal": "right-lower-leg",
+        "radius": 6
+      }
+    },
+    {
+      "name": "right-foot",
+      "parent": "right-lower-leg",
+      "svgGroup": "right-foot",
+      "pivot": {
+        "x": 617.8,
+        "y": 450.6
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -20,
+        17
+      ],
+      "axis": "z",
+      "notes": "Elevated ankle above the weight-bearing digits.",
+      "contact": {
+        "proximal": "right-lower-leg",
+        "distal": "right-foot",
+        "radius": 4
+      }
+    },
+    {
+      "name": "right-toe-3",
+      "parent": "right-foot",
+      "svgGroup": "right-toe-3",
+      "pivot": {
+        "x": 640.1,
+        "y": 495.3
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -10,
+        12
+      ],
+      "axis": "z",
+      "notes": "Weight-bearing digit.",
+      "contact": {
+        "proximal": "right-foot",
+        "distal": "right-toe-3",
+        "radius": 2
+      }
+    },
+    {
+      "name": "right-toe-2",
+      "parent": "right-foot",
+      "svgGroup": "right-toe-2",
+      "pivot": {
+        "x": 645.8,
+        "y": 498.9
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -10,
+        12
+      ],
+      "axis": "z",
+      "notes": "Weight-bearing digit.",
+      "contact": {
+        "proximal": "right-foot",
+        "distal": "right-toe-2",
+        "radius": 2
+      }
+    },
+    {
+      "name": "right-toe-1",
+      "parent": "right-foot",
+      "svgGroup": "right-toe-1",
+      "pivot": {
+        "x": 650.2,
+        "y": 502.5
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -10,
+        12
+      ],
+      "axis": "z",
+      "notes": "Weight-bearing digit.",
+      "contact": {
+        "proximal": "right-foot",
+        "distal": "right-toe-1",
+        "radius": 2
+      }
+    },
+    {
+      "name": "right-upper-arm",
+      "parent": "torso",
+      "svgGroup": "right-upper-arm",
+      "pivot": {
+        "x": 751.3,
+        "y": 315.3
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -16,
+        22
+      ],
+      "axis": "z",
+      "notes": "Short shoulder excursion.",
+      "contact": {
+        "proximal": "chest",
+        "distal": "right-upper-arm",
+        "radius": 4
+      }
+    },
+    {
+      "name": "right-forearm",
+      "parent": "right-upper-arm",
+      "svgGroup": "right-forearm",
+      "pivot": {
+        "x": 759.2,
+        "y": 340.5
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -18,
+        20
+      ],
+      "axis": "z",
+      "notes": "Elbow flexes in screen plane.",
+      "contact": {
+        "proximal": "right-upper-arm",
+        "distal": "right-forearm",
+        "radius": 3
+      }
+    },
+    {
+      "name": "right-hand",
+      "parent": "right-forearm",
+      "svgGroup": "right-hand",
+      "pivot": {
+        "x": 776.5,
+        "y": 352.0
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -10,
+        12
+      ],
+      "axis": "z",
+      "notes": "Palm faces inward.",
+      "contact": {
+        "proximal": "right-forearm",
+        "distal": "right-hand",
+        "radius": 2
+      }
+    },
+    {
+      "name": "right-finger-1",
+      "parent": "right-hand",
+      "svgGroup": "right-finger-1",
+      "pivot": {
+        "x": 782.3,
+        "y": 350.6
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -10,
+        10
+      ],
+      "axis": "z",
+      "notes": "One of two functional manual digits.",
+      "contact": {
+        "proximal": "right-hand",
+        "distal": "right-finger-1",
+        "radius": 1
+      }
+    },
+    {
+      "name": "right-finger-2",
+      "parent": "right-hand",
+      "svgGroup": "right-finger-2",
+      "pivot": {
+        "x": 779.4,
+        "y": 354.9
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -10,
+        10
+      ],
+      "axis": "z",
+      "notes": "One of two functional manual digits.",
+      "contact": {
+        "proximal": "right-hand",
+        "distal": "right-finger-2",
+        "radius": 1
+      }
+    },
+    {
+      "name": "tail-base",
+      "parent": "torso",
+      "svgGroup": "tail-base",
+      "pivot": {
+        "x": 576.0,
+        "y": 290.8
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -9,
+        9
+      ],
+      "axis": "z",
+      "notes": "Muscular base at the pelvis.",
+      "contact": {
+        "proximal": "pelvis",
+        "distal": "tail-base",
+        "radius": 8
+      }
+    },
+    {
+      "name": "tail-middle",
+      "parent": "tail-base",
+      "svgGroup": "tail-middle",
+      "pivot": {
+        "x": 401.7,
+        "y": 300.9
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -11,
+        11
+      ],
+      "axis": "z",
+      "notes": "Bends with the base.",
+      "contact": {
+        "proximal": "tail-base",
+        "distal": "tail-middle",
+        "radius": 6
+      }
+    },
+    {
+      "name": "tail-tip",
+      "parent": "tail-middle",
+      "svgGroup": "tail-tip",
+      "pivot": {
+        "x": 229.6,
+        "y": 331.9
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -13,
+        13
+      ],
+      "axis": "z",
+      "notes": "Distal follow-through.",
+      "contact": {
+        "proximal": "tail-middle",
+        "distal": "tail-tip",
+        "radius": 4
+      }
+    },
+    {
+      "name": "neck",
+      "parent": "torso",
+      "svgGroup": "neck",
+      "pivot": {
+        "x": 691.2,
+        "y": 294.4
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -8,
+        8
+      ],
+      "axis": "z",
+      "notes": "Pitch at the cervicothoracic joint.",
+      "contact": {
+        "proximal": "chest",
+        "distal": "neck",
+        "radius": 8
+      }
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "svgGroup": "head",
+      "pivot": {
+        "x": 784.741,
+        "y": 221.181
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -10,
+        10
+      ],
+      "axis": "z",
+      "notes": "Pitch at the back of the cranium.",
+      "contact": {
+        "proximal": "neck",
+        "distal": "skull",
+        "radius": 6
+      }
+    },
+    {
+      "name": "lower-jaw",
+      "parent": "head",
+      "svgGroup": "lower-jaw",
+      "pivot": {
+        "x": 786.2,
+        "y": 258.4
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        0,
+        32
+      ],
+      "axis": "z",
+      "notes": "Clockwise opening about the rear jaw hinge.",
+      "contact": {
+        "proximal": "skull",
+        "distal": "lower-jaw",
+        "radius": 5
+      }
+    },
+    {
+      "name": "left-thigh",
+      "parent": "torso",
+      "svgGroup": "left-thigh",
+      "pivot": {
+        "x": 576.0,
+        "y": 290.8
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -18,
+        18
+      ],
+      "axis": "z",
+      "notes": "Femur swings from the hip.",
+      "contact": {
+        "proximal": "pelvis",
+        "distal": "left-thigh",
+        "radius": 8
+      }
+    },
+    {
+      "name": "left-lower-leg",
+      "parent": "left-thigh",
+      "svgGroup": "left-lower-leg",
+      "pivot": {
+        "x": 608.4,
+        "y": 383.0
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -20,
+        23
+      ],
+      "axis": "z",
+      "notes": "Knee flexion.",
+      "contact": {
+        "proximal": "left-thigh",
+        "distal": "left-lower-leg",
+        "radius": 6
+      }
+    },
+    {
+      "name": "left-foot",
+      "parent": "left-lower-leg",
+      "svgGroup": "left-foot",
+      "pivot": {
+        "x": 579.6,
+        "y": 462.2
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -20,
+        17
+      ],
+      "axis": "z",
+      "notes": "Elevated ankle above the weight-bearing digits.",
+      "contact": {
+        "proximal": "left-lower-leg",
+        "distal": "left-foot",
+        "radius": 4
+      }
+    },
+    {
+      "name": "left-toe-3",
+      "parent": "left-foot",
+      "svgGroup": "left-toe-3",
+      "pivot": {
+        "x": 601.9,
+        "y": 506.8
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -10,
+        12
+      ],
+      "axis": "z",
+      "notes": "Weight-bearing digit.",
+      "contact": {
+        "proximal": "left-foot",
+        "distal": "left-toe-3",
+        "radius": 2
+      }
+    },
+    {
+      "name": "left-toe-2",
+      "parent": "left-foot",
+      "svgGroup": "left-toe-2",
+      "pivot": {
+        "x": 607.7,
+        "y": 510.4
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -10,
+        12
+      ],
+      "axis": "z",
+      "notes": "Weight-bearing digit.",
+      "contact": {
+        "proximal": "left-foot",
+        "distal": "left-toe-2",
+        "radius": 2
+      }
+    },
+    {
+      "name": "left-toe-1",
+      "parent": "left-foot",
+      "svgGroup": "left-toe-1",
+      "pivot": {
+        "x": 612.0,
+        "y": 514.0
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -10,
+        12
+      ],
+      "axis": "z",
+      "notes": "Weight-bearing digit.",
+      "contact": {
+        "proximal": "left-foot",
+        "distal": "left-toe-1",
+        "radius": 2
+      }
+    },
+    {
+      "name": "left-upper-arm",
+      "parent": "torso",
+      "svgGroup": "left-upper-arm",
+      "pivot": {
+        "x": 748.8,
+        "y": 323.2
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -16,
+        22
+      ],
+      "axis": "z",
+      "notes": "Short shoulder excursion.",
+      "contact": {
+        "proximal": "chest",
+        "distal": "left-upper-arm",
+        "radius": 4
+      }
+    },
+    {
+      "name": "left-forearm",
+      "parent": "left-upper-arm",
+      "svgGroup": "left-forearm",
+      "pivot": {
+        "x": 756.7,
+        "y": 348.4
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -18,
+        20
+      ],
+      "axis": "z",
+      "notes": "Elbow flexes in screen plane.",
+      "contact": {
+        "proximal": "left-upper-arm",
+        "distal": "left-forearm",
+        "radius": 3
+      }
+    },
+    {
+      "name": "left-hand",
+      "parent": "left-forearm",
+      "svgGroup": "left-hand",
+      "pivot": {
+        "x": 774.0,
+        "y": 359.9
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -10,
+        12
+      ],
+      "axis": "z",
+      "notes": "Palm faces inward.",
+      "contact": {
+        "proximal": "left-forearm",
+        "distal": "left-hand",
+        "radius": 2
+      }
+    },
+    {
+      "name": "left-finger-1",
+      "parent": "left-hand",
+      "svgGroup": "left-finger-1",
+      "pivot": {
+        "x": 779.8,
+        "y": 358.5
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -10,
+        10
+      ],
+      "axis": "z",
+      "notes": "One of two functional manual digits.",
+      "contact": {
+        "proximal": "left-hand",
+        "distal": "left-finger-1",
+        "radius": 1
+      }
+    },
+    {
+      "name": "left-finger-2",
+      "parent": "left-hand",
+      "svgGroup": "left-finger-2",
+      "pivot": {
+        "x": 776.9,
+        "y": 362.8
+      },
+      "localPivot": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -10,
+        10
+      ],
+      "axis": "z",
+      "notes": "One of two functional manual digits.",
+      "contact": {
+        "proximal": "left-hand",
+        "distal": "left-finger-2",
+        "radius": 1
+      }
+    }
+  ]
+}

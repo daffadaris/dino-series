@@ -158,16 +158,18 @@ class Spine:
         a, b = self.dense[i - 1], self.dense[i]; seg = (self.cum[i] - self.cum[i - 1]) or 1; t = (s - self.cum[i - 1]) / seg
         tx, ty = (b[0] - a[0]) / seg, (b[1] - a[1]) / seg
         return a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, tx, ty, a[2] + (b[2] - a[2]) * t
-    def band(self, s0, s1, n=6, cap0=0.12, cap1=0.14, tight=False):
+    def band(self, s0, s1, n=6, cap0=0.12, cap1=0.14, tight=False, tuck_start=False):
         """closed outline of the body between arc lengths s0 and s1 with rounded ends; returns (points,
         distal-cap segment indices, proximal-cap segment indices). tight: an extra sample just after the proximal
         end keeps that corner from bulging out past the segment in front at a joint."""
         top, bot = [], []
         ss = [s0 + (s1 - s0) * k / n for k in range(n + 1)]
         if tight: ss[1:1] = [s0 + (s1 - s0) / (5 * n)]
-        for sk in ss:
+        for i, sk in enumerate(ss):
             x, y, tx, ty, d = self.at(sk); nx, ny = -ty, tx
             if ny > 0: nx, ny = -nx, -ny          # the normal that points up on the page
+            if tuck_start and i < 2:
+                d *= (0.3, 0.65)[i]
             top.append((x + nx * d / 2, y + ny * d / 2)); bot.append((x - nx * d / 2, y - ny * d / 2))
         x, y, tx, ty, d = self.at(s1); end = (x + tx * d * cap1, y + ty * d * cap1)
         x, y, tx, ty, d = self.at(s0); start = (x - tx * d * cap0, y - ty * d * cap0)
@@ -197,7 +199,7 @@ def band_belly(spine, s0, s1, n=6, share=0.3):
         lo.append((x - nx * d * 0.48, y - ny * d * 0.48)); hi.append((x - nx * d * (0.5 - share), y - ny * d * (0.5 - share)))
     return smooth(lo + hi[::-1])[0]
 
-def segmented(look, spine, cuts, ids, overlap, stripe_n, tip_cap=0.14, end="", layers=None, under=None, joint_cap=0.14, tight_joints=False):
+def segmented(look, spine, cuts, ids, overlap, stripe_n, tip_cap=0.14, end="", layers=None, under=None, joint_cap=0.14, tight_joints=False, tuck_overlap=False):
     """nested chain of neck or tail segments cut from one spine; each pivots at its own proximal joint and carries
     the segments beyond it. end: markup riding on the last segment (a head). layers(k, s0, s1): extra marks on a
     segment; under(k, s0, s1): parts behind it that move with it (plates, far-side spikes)."""
@@ -205,7 +207,7 @@ def segmented(look, spine, cuts, ids, overlap, stripe_n, tip_cap=0.14, end="", l
     for k in reversed(range(len(cuts) - 1)):
         s0, s1 = cuts[k] * L, cuts[k + 1] * L
         last = k == len(cuts) - 2
-        pts, dcap, pcap = spine.band(max(0, s0 - overlap), s1, cap1=tip_cap if last else joint_cap, tight=tight_joints)
+        pts, dcap, pcap = spine.band(max(0, s0 - overlap), s1, cap1=tip_cap if last else joint_cap, tight=tight_joints, tuck_start=tuck_overlap and k > 0)
         extra = layers(k, s0, s1) if layers else ""
         if tight_joints and not last:          # seam drawn as an arc starting inside the edges, so nothing pokes out
             x, y, tx, ty, d = spine.at(s1); nx, ny = -ty, tx

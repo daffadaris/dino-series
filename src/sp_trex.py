@@ -57,8 +57,8 @@ def toes(side, far, o):
 
 def rot_about(ps, c, deg): return shift(rot(shift(ps, (-c[0], -c[1])), deg), c)
 
-def hind_leg(side):
-    far = side == "far"; o = FAR if far else (0, 0)
+def hind_leg(side, offset=None):
+    far = side == "far"; o = offset if offset is not None else (FAR if far else (0, 0))
     hallux = piv(f"toe-{side}-0", f"{C}-toe", *F(-0.12 + o[0], 0.55 + o[1]), path(K.smooth(m(HALLUX, o))[0], CLAW, 0.85 if far else None))
     foot = piv(f"foot-{side}", f"{C}-foot", *F(ANKLE[0] + o[0], ANKLE[1] + o[1]), hallux + part(m(FOOT, o), far=far, tex=False) + toes(side, far, o))
     shin = piv(f"shin-{side}", f"{C}-shin", *F(KNEE[0] + o[0], KNEE[1] + o[1]), foot + part(m(SHIN, o), far=far))
@@ -78,8 +78,8 @@ def finger(base, ang, flen, clen, ch):
     tip = rot([(flen, 0)], ang)[0]
     return shift(body, base), shift(rot(K.claw((0, 0), clen, ch), ang - 15), (base[0] + tip[0], base[1] + tip[1]))
 
-def arm(side):
-    far = side == "far"; o = FAR if far else (0, 0)
+def arm(side, offset=None):
+    far = side == "far"; o = offset if offset is not None else (FAR if far else (0, 0))
     fingers = ""
     for i, spec in enumerate(FINGERS):
         fb, cl = finger(*spec)

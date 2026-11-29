@@ -4,3 +4,5 @@ shots/*
 *.fonts.html
 assets/
 out/
+node_modules
+.whisper-cpp/

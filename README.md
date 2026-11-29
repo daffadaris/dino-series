@@ -11,6 +11,12 @@ An illustrated dinosaur series in one shared style: cel-shaded vector drawings w
 - [Roadmap](#roadmap)
 - [Sources](#sources)
 
+## Relics Revelation production models
+
+The first review asset is the [T. rex production SVG](svg/tyrannosaurus-rex.svg) with its [rig definition](rigging/tyrannosaurus-rex-rig.json). See the [same-pose comparison](previews/tyrannosaurus-rex-comparison.png), [scientific notes](scientific-notes.md), [design system](design-system.md) and [rig validation results](validation/rig-validation.md).
+
+Rebuild with `python -B src/production_trex.py`. Run `python -B scripts/validate-production-rig.py --render` to rerun the browser checks and regenerate the previews. Use `--browser <path>` to point to a local Chromium executable.
+
 ## The dinosaurs
 
 | Species | Signature move | Animated SVG | GSAP page | 3D model |

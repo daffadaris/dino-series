@@ -1,0 +1,1610 @@
+{
+  "sourceFile": "voice.wav",
+  "audioWav": "audio/voiceover.wav",
+  "audioMp3": "audio/voiceover.mp3",
+  "fps": 30,
+  "rawDurationSec": 64.951,
+  "durationSec": 56.662,
+  "durationInFrames": 1700,
+  "silencesRemovedCount": 21,
+  "wordCount": 225,
+  "wordsPerSecond": 3.97,
+  "alignmentMethod": "whisper.cpp (base.en)",
+  "isEstimated": false,
+  "trimConfig": {
+    "maxPauseSec": 0.15,
+    "keepGapSec": 0.06,
+    "silenceThreshold": "-38dB",
+    "highPassHz": 80,
+    "loudnormTargetLufs": -14,
+    "truePeakDb": -1.5
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "label": "1. Paradox Hook (Daylight)",
+      "mood": "daylight",
+      "startSec": 0.14,
+      "startFrame": 4,
+      "endFrame": 1700,
+      "anchorWord": "In"
+    }
+  ],
+  "words": [
+    {
+      "word": "In",
+      "start": 0.14,
+      "end": 0.14,
+      "startFrame": 4,
+      "endFrame": 4
+    },
+    {
+      "word": "allosaurus",
+      "start": 0.14,
+      "end": 0.79,
+      "startFrame": 4,
+      "endFrame": 24
+    },
+    {
+      "word": "got",
+      "start": 0.83,
+      "end": 1.02,
+      "startFrame": 25,
+      "endFrame": 31
+    },
+    {
+      "word": "so",
+      "start": 1.1,
+      "end": 1.19,
+      "startFrame": 33,
+      "endFrame": 36
+    },
+    {
+      "word": "hungry,",
+      "start": 1.19,
+      "end": 1.76,
+      "startFrame": 36,
+      "endFrame": 53
+    },
+    {
+      "word": "it",
+      "start": 1.76,
+      "end": 1.85,
+      "startFrame": 53,
+      "endFrame": 56
+    },
+    {
+      "word": "chewed",
+      "start": 1.92,
+      "end": 2.16,
+      "startFrame": 58,
+      "endFrame": 65
+    },
+    {
+      "word": "on",
+      "start": 2.16,
+      "end": 2.28,
+      "startFrame": 65,
+      "endFrame": 68
+    },
+    {
+      "word": "another",
+      "start": 2.28,
+      "end": 2.72,
+      "startFrame": 68,
+      "endFrame": 82
+    },
+    {
+      "word": "allosaurus's",
+      "start": 2.72,
+      "end": 3.47,
+      "startFrame": 82,
+      "endFrame": 104
+    },
+    {
+      "word": "toes.",
+      "start": 3.47,
+      "end": 3.78,
+      "startFrame": 104,
+      "endFrame": 113
+    },
+    {
+      "word": "This",
+      "start": 3.88,
+      "end": 3.92,
+      "startFrame": 116,
+      "endFrame": 118
+    },
+    {
+      "word": "was",
+      "start": 3.92,
+      "end": 4.08,
+      "startFrame": 118,
+      "endFrame": 122
+    },
+    {
+      "word": "about",
+      "start": 4.08,
+      "end": 4.32,
+      "startFrame": 122,
+      "endFrame": 130
+    },
+    {
+      "word": "152",
+      "start": 4.32,
+      "end": 5.12,
+      "startFrame": 130,
+      "endFrame": 154
+    },
+    {
+      "word": "million",
+      "start": 5.24,
+      "end": 5.52,
+      "startFrame": 157,
+      "endFrame": 166
+    },
+    {
+      "word": "years",
+      "start": 5.52,
+      "end": 5.8,
+      "startFrame": 166,
+      "endFrame": 174
+    },
+    {
+      "word": "ago",
+      "start": 5.8,
+      "end": 5.95,
+      "startFrame": 174,
+      "endFrame": 179
+    },
+    {
+      "word": "in",
+      "start": 5.97,
+      "end": 6.08,
+      "startFrame": 179,
+      "endFrame": 182
+    },
+    {
+      "word": "the",
+      "start": 6.08,
+      "end": 6.25,
+      "startFrame": 182,
+      "endFrame": 188
+    },
+    {
+      "word": "late",
+      "start": 6.25,
+      "end": 6.47,
+      "startFrame": 188,
+      "endFrame": 194
+    },
+    {
+      "word": "Jurassic,",
+      "start": 6.47,
+      "end": 6.99,
+      "startFrame": 194,
+      "endFrame": 210
+    },
+    {
+      "word": "in",
+      "start": 7.14,
+      "end": 7.14,
+      "startFrame": 214,
+      "endFrame": 214
+    },
+    {
+      "word": "what",
+      "start": 7.14,
+      "end": 7.36,
+      "startFrame": 214,
+      "endFrame": 221
+    },
+    {
+      "word": "is",
+      "start": 7.36,
+      "end": 7.47,
+      "startFrame": 221,
+      "endFrame": 224
+    },
+    {
+      "word": "now",
+      "start": 7.47,
+      "end": 7.64,
+      "startFrame": 224,
+      "endFrame": 229
+    },
+    {
+      "word": "western",
+      "start": 7.64,
+      "end": 8.01,
+      "startFrame": 229,
+      "endFrame": 240
+    },
+    {
+      "word": "Colorado.",
+      "start": 8.04,
+      "end": 8.66,
+      "startFrame": 241,
+      "endFrame": 260
+    },
+    {
+      "word": "The",
+      "start": 8.88,
+      "end": 8.9,
+      "startFrame": 266,
+      "endFrame": 267
+    },
+    {
+      "word": "river",
+      "start": 8.9,
+      "end": 9.21,
+      "startFrame": 267,
+      "endFrame": 276
+    },
+    {
+      "word": "was",
+      "start": 9.21,
+      "end": 9.39,
+      "startFrame": 276,
+      "endFrame": 282
+    },
+    {
+      "word": "low",
+      "start": 9.41,
+      "end": 9.6,
+      "startFrame": 282,
+      "endFrame": 288
+    },
+    {
+      "word": "and",
+      "start": 9.6,
+      "end": 9.68,
+      "startFrame": 288,
+      "endFrame": 290
+    },
+    {
+      "word": "a",
+      "start": 9.68,
+      "end": 9.75,
+      "startFrame": 290,
+      "endFrame": 293
+    },
+    {
+      "word": "few",
+      "start": 9.76,
+      "end": 9.92,
+      "startFrame": 293,
+      "endFrame": 298
+    },
+    {
+      "word": "carcasses",
+      "start": 9.92,
+      "end": 10.33,
+      "startFrame": 298,
+      "endFrame": 310
+    },
+    {
+      "word": "lay",
+      "start": 10.33,
+      "end": 10.47,
+      "startFrame": 310,
+      "endFrame": 314
+    },
+    {
+      "word": "out",
+      "start": 10.47,
+      "end": 10.61,
+      "startFrame": 314,
+      "endFrame": 318
+    },
+    {
+      "word": "on",
+      "start": 10.61,
+      "end": 10.7,
+      "startFrame": 318,
+      "endFrame": 321
+    },
+    {
+      "word": "the",
+      "start": 10.7,
+      "end": 10.84,
+      "startFrame": 321,
+      "endFrame": 325
+    },
+    {
+      "word": "floodplain.",
+      "start": 10.84,
+      "end": 11.44,
+      "startFrame": 325,
+      "endFrame": 343
+    },
+    {
+      "word": "The",
+      "start": 11.44,
+      "end": 11.58,
+      "startFrame": 343,
+      "endFrame": 347
+    },
+    {
+      "word": "allosaurus",
+      "start": 11.58,
+      "end": 12.04,
+      "startFrame": 347,
+      "endFrame": 361
+    },
+    {
+      "word": "lowered",
+      "start": 12.04,
+      "end": 12.37,
+      "startFrame": 361,
+      "endFrame": 371
+    },
+    {
+      "word": "its",
+      "start": 12.37,
+      "end": 12.51,
+      "startFrame": 371,
+      "endFrame": 375
+    },
+    {
+      "word": "head",
+      "start": 12.51,
+      "end": 12.69,
+      "startFrame": 375,
+      "endFrame": 381
+    },
+    {
+      "word": "through",
+      "start": 12.69,
+      "end": 13.02,
+      "startFrame": 381,
+      "endFrame": 391
+    },
+    {
+      "word": "the",
+      "start": 13.02,
+      "end": 13.14,
+      "startFrame": 391,
+      "endFrame": 394
+    },
+    {
+      "word": "ferns.",
+      "start": 13.2,
+      "end": 13.6,
+      "startFrame": 396,
+      "endFrame": 408
+    },
+    {
+      "word": "Most",
+      "start": 13.6,
+      "end": 13.79,
+      "startFrame": 408,
+      "endFrame": 414
+    },
+    {
+      "word": "of",
+      "start": 13.79,
+      "end": 13.87,
+      "startFrame": 414,
+      "endFrame": 416
+    },
+    {
+      "word": "the",
+      "start": 13.89,
+      "end": 14.01,
+      "startFrame": 417,
+      "endFrame": 420
+    },
+    {
+      "word": "meat",
+      "start": 14.07,
+      "end": 14.21,
+      "startFrame": 422,
+      "endFrame": 426
+    },
+    {
+      "word": "on",
+      "start": 14.21,
+      "end": 14.3,
+      "startFrame": 426,
+      "endFrame": 429
+    },
+    {
+      "word": "the",
+      "start": 14.3,
+      "end": 14.44,
+      "startFrame": 429,
+      "endFrame": 433
+    },
+    {
+      "word": "carcass",
+      "start": 14.44,
+      "end": 14.71,
+      "startFrame": 433,
+      "endFrame": 441
+    },
+    {
+      "word": "was",
+      "start": 14.77,
+      "end": 14.87,
+      "startFrame": 443,
+      "endFrame": 446
+    },
+    {
+      "word": "already",
+      "start": 14.93,
+      "end": 15.23,
+      "startFrame": 448,
+      "endFrame": 457
+    },
+    {
+      "word": "gone.",
+      "start": 15.24,
+      "end": 15.6,
+      "startFrame": 457,
+      "endFrame": 468
+    },
+    {
+      "word": "It",
+      "start": 15.6,
+      "end": 15.61,
+      "startFrame": 468,
+      "endFrame": 468
+    },
+    {
+      "word": "tugged",
+      "start": 15.73,
+      "end": 16,
+      "startFrame": 472,
+      "endFrame": 480
+    },
+    {
+      "word": "at",
+      "start": 16,
+      "end": 16.1,
+      "startFrame": 480,
+      "endFrame": 483
+    },
+    {
+      "word": "the",
+      "start": 16.1,
+      "end": 16.24,
+      "startFrame": 483,
+      "endFrame": 487
+    },
+    {
+      "word": "foot",
+      "start": 16.36,
+      "end": 16.47,
+      "startFrame": 491,
+      "endFrame": 494
+    },
+    {
+      "word": "until",
+      "start": 16.64,
+      "end": 16.69,
+      "startFrame": 499,
+      "endFrame": 501
+    },
+    {
+      "word": "its",
+      "start": 16.77,
+      "end": 16.95,
+      "startFrame": 503,
+      "endFrame": 509
+    },
+    {
+      "word": "teeth",
+      "start": 16.95,
+      "end": 17.2,
+      "startFrame": 509,
+      "endFrame": 516
+    },
+    {
+      "word": "scraped",
+      "start": 17.2,
+      "end": 17.48,
+      "startFrame": 516,
+      "endFrame": 524
+    },
+    {
+      "word": "bone.",
+      "start": 17.65,
+      "end": 17.86,
+      "startFrame": 530,
+      "endFrame": 536
+    },
+    {
+      "word": "At",
+      "start": 17.87,
+      "end": 17.89,
+      "startFrame": 536,
+      "endFrame": 537
+    },
+    {
+      "word": "two",
+      "start": 18.02,
+      "end": 18.09,
+      "startFrame": 541,
+      "endFrame": 543
+    },
+    {
+      "word": "in",
+      "start": 18.18,
+      "end": 18.2,
+      "startFrame": 545,
+      "endFrame": 546
+    },
+    {
+      "word": "the",
+      "start": 18.22,
+      "end": 18.37,
+      "startFrame": 547,
+      "endFrame": 551
+    },
+    {
+      "word": "morning,",
+      "start": 18.37,
+      "end": 18.82,
+      "startFrame": 551,
+      "endFrame": 565
+    },
+    {
+      "word": "you",
+      "start": 18.82,
+      "end": 18.97,
+      "startFrame": 565,
+      "endFrame": 569
+    },
+    {
+      "word": "open",
+      "start": 18.97,
+      "end": 19.17,
+      "startFrame": 569,
+      "endFrame": 575
+    },
+    {
+      "word": "the",
+      "start": 19.17,
+      "end": 19.26,
+      "startFrame": 575,
+      "endFrame": 578
+    },
+    {
+      "word": "fridge",
+      "start": 19.38,
+      "end": 19.62,
+      "startFrame": 581,
+      "endFrame": 589
+    },
+    {
+      "word": "and",
+      "start": 19.62,
+      "end": 19.77,
+      "startFrame": 589,
+      "endFrame": 593
+    },
+    {
+      "word": "find",
+      "start": 19.77,
+      "end": 19.96,
+      "startFrame": 593,
+      "endFrame": 599
+    },
+    {
+      "word": "one",
+      "start": 19.97,
+      "end": 20.12,
+      "startFrame": 599,
+      "endFrame": 604
+    },
+    {
+      "word": "last",
+      "start": 20.12,
+      "end": 20.32,
+      "startFrame": 604,
+      "endFrame": 610
+    },
+    {
+      "word": "cold",
+      "start": 20.32,
+      "end": 20.51,
+      "startFrame": 610,
+      "endFrame": 615
+    },
+    {
+      "word": "chicken",
+      "start": 20.54,
+      "end": 20.96,
+      "startFrame": 616,
+      "endFrame": 629
+    },
+    {
+      "word": "wing",
+      "start": 20.96,
+      "end": 21.03,
+      "startFrame": 629,
+      "endFrame": 631
+    },
+    {
+      "word": "behind",
+      "start": 21.04,
+      "end": 21.28,
+      "startFrame": 631,
+      "endFrame": 638
+    },
+    {
+      "word": "the",
+      "start": 21.28,
+      "end": 21.35,
+      "startFrame": 638,
+      "endFrame": 641
+    },
+    {
+      "word": "mustard.",
+      "start": 21.36,
+      "end": 21.85,
+      "startFrame": 641,
+      "endFrame": 656
+    },
+    {
+      "word": "You",
+      "start": 21.86,
+      "end": 21.87,
+      "startFrame": 656,
+      "endFrame": 656
+    },
+    {
+      "word": "knot",
+      "start": 22.11,
+      "end": 22.21,
+      "startFrame": 663,
+      "endFrame": 666
+    },
+    {
+      "word": "down",
+      "start": 22.21,
+      "end": 22.4,
+      "startFrame": 666,
+      "endFrame": 672
+    },
+    {
+      "word": "to",
+      "start": 22.4,
+      "end": 22.42,
+      "startFrame": 672,
+      "endFrame": 673
+    },
+    {
+      "word": "the",
+      "start": 22.52,
+      "end": 22.66,
+      "startFrame": 676,
+      "endFrame": 680
+    },
+    {
+      "word": "cartilage.",
+      "start": 22.66,
+      "end": 23.23,
+      "startFrame": 680,
+      "endFrame": 697
+    },
+    {
+      "word": "There's",
+      "start": 23.26,
+      "end": 23.61,
+      "startFrame": 698,
+      "endFrame": 708
+    },
+    {
+      "word": "little",
+      "start": 23.61,
+      "end": 23.91,
+      "startFrame": 708,
+      "endFrame": 717
+    },
+    {
+      "word": "meat",
+      "start": 23.91,
+      "end": 24.09,
+      "startFrame": 717,
+      "endFrame": 723
+    },
+    {
+      "word": "on",
+      "start": 24.1,
+      "end": 24.21,
+      "startFrame": 723,
+      "endFrame": 726
+    },
+    {
+      "word": "a",
+      "start": 24.21,
+      "end": 24.26,
+      "startFrame": 726,
+      "endFrame": 728
+    },
+    {
+      "word": "toe,",
+      "start": 24.26,
+      "end": 24.56,
+      "startFrame": 728,
+      "endFrame": 737
+    },
+    {
+      "word": "so",
+      "start": 24.56,
+      "end": 24.64,
+      "startFrame": 737,
+      "endFrame": 739
+    },
+    {
+      "word": "tooth",
+      "start": 24.72,
+      "end": 25.04,
+      "startFrame": 742,
+      "endFrame": 751
+    },
+    {
+      "word": "marks",
+      "start": 25.04,
+      "end": 25.28,
+      "startFrame": 751,
+      "endFrame": 758
+    },
+    {
+      "word": "there",
+      "start": 25.28,
+      "end": 25.6,
+      "startFrame": 758,
+      "endFrame": 768
+    },
+    {
+      "word": "suggest",
+      "start": 25.6,
+      "end": 25.98,
+      "startFrame": 768,
+      "endFrame": 779
+    },
+    {
+      "word": "the",
+      "start": 26.01,
+      "end": 26.13,
+      "startFrame": 780,
+      "endFrame": 784
+    },
+    {
+      "word": "better",
+      "start": 26.14,
+      "end": 26.39,
+      "startFrame": 784,
+      "endFrame": 792
+    },
+    {
+      "word": "cuts",
+      "start": 26.45,
+      "end": 26.6,
+      "startFrame": 794,
+      "endFrame": 798
+    },
+    {
+      "word": "were",
+      "start": 26.72,
+      "end": 26.8,
+      "startFrame": 802,
+      "endFrame": 804
+    },
+    {
+      "word": "already",
+      "start": 26.8,
+      "end": 27.12,
+      "startFrame": 804,
+      "endFrame": 814
+    },
+    {
+      "word": "gone.",
+      "start": 27.13,
+      "end": 27.4,
+      "startFrame": 814,
+      "endFrame": 822
+    },
+    {
+      "word": "About",
+      "start": 27.5,
+      "end": 27.7,
+      "startFrame": 825,
+      "endFrame": 831
+    },
+    {
+      "word": "three",
+      "start": 27.84,
+      "end": 27.94,
+      "startFrame": 835,
+      "endFrame": 838
+    },
+    {
+      "word": "in",
+      "start": 27.94,
+      "end": 28.03,
+      "startFrame": 838,
+      "endFrame": 841
+    },
+    {
+      "word": "ten",
+      "start": 28.03,
+      "end": 28.17,
+      "startFrame": 841,
+      "endFrame": 845
+    },
+    {
+      "word": "of",
+      "start": 28.17,
+      "end": 28.19,
+      "startFrame": 845,
+      "endFrame": 846
+    },
+    {
+      "word": "the",
+      "start": 28.27,
+      "end": 28.4,
+      "startFrame": 848,
+      "endFrame": 852
+    },
+    {
+      "word": "more",
+      "start": 28.4,
+      "end": 28.59,
+      "startFrame": 852,
+      "endFrame": 858
+    },
+    {
+      "word": "than",
+      "start": 28.59,
+      "end": 28.78,
+      "startFrame": 858,
+      "endFrame": 863
+    },
+    {
+      "word": "2,000",
+      "start": 28.78,
+      "end": 29.39,
+      "startFrame": 863,
+      "endFrame": 882
+    },
+    {
+      "word": "fossils",
+      "start": 29.51,
+      "end": 29.77,
+      "startFrame": 885,
+      "endFrame": 893
+    },
+    {
+      "word": "surveyed",
+      "start": 29.77,
+      "end": 30.24,
+      "startFrame": 893,
+      "endFrame": 907
+    },
+    {
+      "word": "at",
+      "start": 30.24,
+      "end": 30.35,
+      "startFrame": 907,
+      "endFrame": 911
+    },
+    {
+      "word": "mygatmore",
+      "start": 30.35,
+      "end": 30.83,
+      "startFrame": 911,
+      "endFrame": 925
+    },
+    {
+      "word": "quarry",
+      "start": 30.85,
+      "end": 31.1,
+      "startFrame": 926,
+      "endFrame": 933
+    },
+    {
+      "word": "had",
+      "start": 31.17,
+      "end": 31.33,
+      "startFrame": 935,
+      "endFrame": 940
+    },
+    {
+      "word": "bite",
+      "start": 31.33,
+      "end": 31.48,
+      "startFrame": 940,
+      "endFrame": 944
+    },
+    {
+      "word": "marks",
+      "start": 31.62,
+      "end": 31.83,
+      "startFrame": 949,
+      "endFrame": 955
+    },
+    {
+      "word": "from",
+      "start": 31.83,
+      "end": 32.05,
+      "startFrame": 955,
+      "endFrame": 961
+    },
+    {
+      "word": "carnivorous",
+      "start": 32.05,
+      "end": 32.64,
+      "startFrame": 961,
+      "endFrame": 979
+    },
+    {
+      "word": "dinosaurs.",
+      "start": 32.67,
+      "end": 33.32,
+      "startFrame": 980,
+      "endFrame": 1000
+    },
+    {
+      "word": "Other",
+      "start": 33.34,
+      "end": 33.6,
+      "startFrame": 1000,
+      "endFrame": 1008
+    },
+    {
+      "word": "dinosaur",
+      "start": 33.6,
+      "end": 34.04,
+      "startFrame": 1008,
+      "endFrame": 1021
+    },
+    {
+      "word": "sites",
+      "start": 34.04,
+      "end": 34.39,
+      "startFrame": 1021,
+      "endFrame": 1032
+    },
+    {
+      "word": "in",
+      "start": 34.44,
+      "end": 34.48,
+      "startFrame": 1033,
+      "endFrame": 1034
+    },
+    {
+      "word": "the",
+      "start": 34.48,
+      "end": 34.56,
+      "startFrame": 1034,
+      "endFrame": 1037
+    },
+    {
+      "word": "comparison",
+      "start": 34.56,
+      "end": 35.12,
+      "startFrame": 1037,
+      "endFrame": 1054
+    },
+    {
+      "word": "had",
+      "start": 35.12,
+      "end": 35.28,
+      "startFrame": 1054,
+      "endFrame": 1058
+    },
+    {
+      "word": "zero",
+      "start": 35.28,
+      "end": 35.5,
+      "startFrame": 1058,
+      "endFrame": 1065
+    },
+    {
+      "word": "to",
+      "start": 35.5,
+      "end": 35.61,
+      "startFrame": 1065,
+      "endFrame": 1068
+    },
+    {
+      "word": "four",
+      "start": 35.61,
+      "end": 35.83,
+      "startFrame": 1068,
+      "endFrame": 1075
+    },
+    {
+      "word": "percent.",
+      "start": 35.83,
+      "end": 36.37,
+      "startFrame": 1075,
+      "endFrame": 1091
+    },
+    {
+      "word": "One",
+      "start": 36.37,
+      "end": 36.48,
+      "startFrame": 1091,
+      "endFrame": 1094
+    },
+    {
+      "word": "of",
+      "start": 36.6,
+      "end": 36.64,
+      "startFrame": 1098,
+      "endFrame": 1099
+    },
+    {
+      "word": "the",
+      "start": 36.64,
+      "end": 36.74,
+      "startFrame": 1099,
+      "endFrame": 1102
+    },
+    {
+      "word": "marked",
+      "start": 36.82,
+      "end": 37.02,
+      "startFrame": 1105,
+      "endFrame": 1111
+    },
+    {
+      "word": "fossils",
+      "start": 37.19,
+      "end": 37.51,
+      "startFrame": 1116,
+      "endFrame": 1125
+    },
+    {
+      "word": "is",
+      "start": 37.51,
+      "end": 37.58,
+      "startFrame": 1125,
+      "endFrame": 1127
+    },
+    {
+      "word": "an",
+      "start": 37.62,
+      "end": 37.73,
+      "startFrame": 1129,
+      "endFrame": 1132
+    },
+    {
+      "word": "allosaurus",
+      "start": 37.73,
+      "end": 38.27,
+      "startFrame": 1132,
+      "endFrame": 1148
+    },
+    {
+      "word": "toe",
+      "start": 38.27,
+      "end": 38.33,
+      "startFrame": 1148,
+      "endFrame": 1150
+    },
+    {
+      "word": "claw.",
+      "start": 38.44,
+      "end": 38.87,
+      "startFrame": 1153,
+      "endFrame": 1166
+    },
+    {
+      "word": "Bites",
+      "start": 38.91,
+      "end": 39.15,
+      "startFrame": 1167,
+      "endFrame": 1175
+    },
+    {
+      "word": "on",
+      "start": 39.2,
+      "end": 39.28,
+      "startFrame": 1176,
+      "endFrame": 1178
+    },
+    {
+      "word": "scraps",
+      "start": 39.28,
+      "end": 39.6,
+      "startFrame": 1178,
+      "endFrame": 1188
+    },
+    {
+      "word": "like",
+      "start": 39.6,
+      "end": 39.76,
+      "startFrame": 1188,
+      "endFrame": 1193
+    },
+    {
+      "word": "that",
+      "start": 39.76,
+      "end": 39.96,
+      "startFrame": 1193,
+      "endFrame": 1199
+    },
+    {
+      "word": "point",
+      "start": 39.96,
+      "end": 40.21,
+      "startFrame": 1199,
+      "endFrame": 1206
+    },
+    {
+      "word": "to",
+      "start": 40.21,
+      "end": 40.27,
+      "startFrame": 1206,
+      "endFrame": 1208
+    },
+    {
+      "word": "scavenging.",
+      "start": 40.35,
+      "end": 40.9,
+      "startFrame": 1211,
+      "endFrame": 1227
+    },
+    {
+      "word": "How",
+      "start": 41.01,
+      "end": 41.11,
+      "startFrame": 1230,
+      "endFrame": 1233
+    },
+    {
+      "word": "the",
+      "start": 41.11,
+      "end": 41.26,
+      "startFrame": 1233,
+      "endFrame": 1238
+    },
+    {
+      "word": "animal",
+      "start": 41.26,
+      "end": 41.56,
+      "startFrame": 1238,
+      "endFrame": 1247
+    },
+    {
+      "word": "died",
+      "start": 41.56,
+      "end": 41.73,
+      "startFrame": 1247,
+      "endFrame": 1252
+    },
+    {
+      "word": "is",
+      "start": 41.76,
+      "end": 41.85,
+      "startFrame": 1253,
+      "endFrame": 1256
+    },
+    {
+      "word": "still",
+      "start": 41.86,
+      "end": 42.11,
+      "startFrame": 1256,
+      "endFrame": 1263
+    },
+    {
+      "word": "an",
+      "start": 42.11,
+      "end": 42.21,
+      "startFrame": 1263,
+      "endFrame": 1266
+    },
+    {
+      "word": "open",
+      "start": 42.21,
+      "end": 42.41,
+      "startFrame": 1266,
+      "endFrame": 1272
+    },
+    {
+      "word": "question.",
+      "start": 42.41,
+      "end": 42.95,
+      "startFrame": 1272,
+      "endFrame": 1289
+    },
+    {
+      "word": "Seratosaurus",
+      "start": 42.96,
+      "end": 43.59,
+      "startFrame": 1289,
+      "endFrame": 1308
+    },
+    {
+      "word": "or",
+      "start": 43.71,
+      "end": 43.76,
+      "startFrame": 1311,
+      "endFrame": 1313
+    },
+    {
+      "word": "an",
+      "start": 43.76,
+      "end": 43.84,
+      "startFrame": 1313,
+      "endFrame": 1315
+    },
+    {
+      "word": "even",
+      "start": 43.84,
+      "end": 44,
+      "startFrame": 1315,
+      "endFrame": 1320
+    },
+    {
+      "word": "bigger",
+      "start": 44,
+      "end": 44.24,
+      "startFrame": 1320,
+      "endFrame": 1327
+    },
+    {
+      "word": "meat",
+      "start": 44.28,
+      "end": 44.45,
+      "startFrame": 1328,
+      "endFrame": 1334
+    },
+    {
+      "word": "eater",
+      "start": 44.45,
+      "end": 44.67,
+      "startFrame": 1334,
+      "endFrame": 1340
+    },
+    {
+      "word": "could",
+      "start": 44.67,
+      "end": 44.89,
+      "startFrame": 1340,
+      "endFrame": 1347
+    },
+    {
+      "word": "have",
+      "start": 44.89,
+      "end": 45.06,
+      "startFrame": 1347,
+      "endFrame": 1352
+    },
+    {
+      "word": "left",
+      "start": 45.07,
+      "end": 45.25,
+      "startFrame": 1352,
+      "endFrame": 1358
+    },
+    {
+      "word": "some",
+      "start": 45.25,
+      "end": 45.27,
+      "startFrame": 1358,
+      "endFrame": 1358
+    },
+    {
+      "word": "of",
+      "start": 45.44,
+      "end": 45.52,
+      "startFrame": 1363,
+      "endFrame": 1366
+    },
+    {
+      "word": "the",
+      "start": 45.52,
+      "end": 45.65,
+      "startFrame": 1366,
+      "endFrame": 1370
+    },
+    {
+      "word": "marks.",
+      "start": 45.65,
+      "end": 45.93,
+      "startFrame": 1370,
+      "endFrame": 1378
+    },
+    {
+      "word": "If",
+      "start": 46,
+      "end": 46.09,
+      "startFrame": 1380,
+      "endFrame": 1383
+    },
+    {
+      "word": "an",
+      "start": 46.09,
+      "end": 46.18,
+      "startFrame": 1383,
+      "endFrame": 1385
+    },
+    {
+      "word": "allosaurus",
+      "start": 46.18,
+      "end": 46.61,
+      "startFrame": 1385,
+      "endFrame": 1398
+    },
+    {
+      "word": "did",
+      "start": 46.66,
+      "end": 46.75,
+      "startFrame": 1400,
+      "endFrame": 1403
+    },
+    {
+      "word": "the",
+      "start": 46.75,
+      "end": 46.82,
+      "startFrame": 1403,
+      "endFrame": 1405
+    },
+    {
+      "word": "chewing,",
+      "start": 46.93,
+      "end": 47.36,
+      "startFrame": 1408,
+      "endFrame": 1421
+    },
+    {
+      "word": "that's",
+      "start": 47.36,
+      "end": 47.65,
+      "startFrame": 1421,
+      "endFrame": 1430
+    },
+    {
+      "word": "cannibalism.",
+      "start": 47.68,
+      "end": 48.33,
+      "startFrame": 1430,
+      "endFrame": 1450
+    },
+    {
+      "word": "Food",
+      "start": 48.48,
+      "end": 48.6,
+      "startFrame": 1454,
+      "endFrame": 1458
+    },
+    {
+      "word": "may",
+      "start": 48.63,
+      "end": 48.76,
+      "startFrame": 1459,
+      "endFrame": 1463
+    },
+    {
+      "word": "have",
+      "start": 48.76,
+      "end": 48.97,
+      "startFrame": 1463,
+      "endFrame": 1469
+    },
+    {
+      "word": "been",
+      "start": 48.97,
+      "end": 49.12,
+      "startFrame": 1469,
+      "endFrame": 1474
+    },
+    {
+      "word": "scarce",
+      "start": 49.18,
+      "end": 49.49,
+      "startFrame": 1475,
+      "endFrame": 1485
+    },
+    {
+      "word": "in",
+      "start": 49.49,
+      "end": 49.56,
+      "startFrame": 1485,
+      "endFrame": 1487
+    },
+    {
+      "word": "a",
+      "start": 49.63,
+      "end": 49.64,
+      "startFrame": 1489,
+      "endFrame": 1489
+    },
+    {
+      "word": "dry",
+      "start": 49.64,
+      "end": 49.78,
+      "startFrame": 1489,
+      "endFrame": 1493
+    },
+    {
+      "word": "season.",
+      "start": 49.78,
+      "end": 50.18,
+      "startFrame": 1493,
+      "endFrame": 1505
+    },
+    {
+      "word": "Slow",
+      "start": 50.32,
+      "end": 50.46,
+      "startFrame": 1510,
+      "endFrame": 1514
+    },
+    {
+      "word": "burial",
+      "start": 50.46,
+      "end": 50.77,
+      "startFrame": 1514,
+      "endFrame": 1523
+    },
+    {
+      "word": "could",
+      "start": 50.77,
+      "end": 51.02,
+      "startFrame": 1523,
+      "endFrame": 1531
+    },
+    {
+      "word": "also",
+      "start": 51.04,
+      "end": 51.16,
+      "startFrame": 1531,
+      "endFrame": 1535
+    },
+    {
+      "word": "help",
+      "start": 51.25,
+      "end": 51.49,
+      "startFrame": 1538,
+      "endFrame": 1545
+    },
+    {
+      "word": "explain",
+      "start": 51.55,
+      "end": 51.84,
+      "startFrame": 1547,
+      "endFrame": 1555
+    },
+    {
+      "word": "all",
+      "start": 51.84,
+      "end": 52,
+      "startFrame": 1555,
+      "endFrame": 1560
+    },
+    {
+      "word": "those",
+      "start": 52,
+      "end": 52.38,
+      "startFrame": 1560,
+      "endFrame": 1571
+    },
+    {
+      "word": "marks.",
+      "start": 52.38,
+      "end": 52.95,
+      "startFrame": 1571,
+      "endFrame": 1589
+    },
+    {
+      "word": "A",
+      "start": 53.02,
+      "end": 53.04,
+      "startFrame": 1591,
+      "endFrame": 1591
+    },
+    {
+      "word": "carcass",
+      "start": 53.04,
+      "end": 53.31,
+      "startFrame": 1591,
+      "endFrame": 1599
+    },
+    {
+      "word": "lying",
+      "start": 53.31,
+      "end": 53.5,
+      "startFrame": 1599,
+      "endFrame": 1605
+    },
+    {
+      "word": "out",
+      "start": 53.5,
+      "end": 53.62,
+      "startFrame": 1605,
+      "endFrame": 1609
+    },
+    {
+      "word": "on",
+      "start": 53.62,
+      "end": 53.7,
+      "startFrame": 1609,
+      "endFrame": 1611
+    },
+    {
+      "word": "the",
+      "start": 53.7,
+      "end": 53.72,
+      "startFrame": 1611,
+      "endFrame": 1612
+    },
+    {
+      "word": "floodplain",
+      "start": 53.84,
+      "end": 54.24,
+      "startFrame": 1615,
+      "endFrame": 1627
+    },
+    {
+      "word": "gives",
+      "start": 54.24,
+      "end": 54.38,
+      "startFrame": 1627,
+      "endFrame": 1631
+    },
+    {
+      "word": "passing",
+      "start": 54.39,
+      "end": 54.8,
+      "startFrame": 1632,
+      "endFrame": 1644
+    },
+    {
+      "word": "dinosaurs",
+      "start": 54.8,
+      "end": 55.32,
+      "startFrame": 1644,
+      "endFrame": 1660
+    },
+    {
+      "word": "time",
+      "start": 55.32,
+      "end": 55.56,
+      "startFrame": 1660,
+      "endFrame": 1667
+    },
+    {
+      "word": "to",
+      "start": 55.56,
+      "end": 55.68,
+      "startFrame": 1667,
+      "endFrame": 1670
+    },
+    {
+      "word": "keep",
+      "start": 55.68,
+      "end": 55.87,
+      "startFrame": 1670,
+      "endFrame": 1676
+    },
+    {
+      "word": "picking",
+      "start": 55.96,
+      "end": 56.16,
+      "startFrame": 1679,
+      "endFrame": 1685
+    },
+    {
+      "word": "at",
+      "start": 56.16,
+      "end": 56.31,
+      "startFrame": 1685,
+      "endFrame": 1689
+    },
+    {
+      "word": "it.",
+      "start": 56.32,
+      "end": 56.4,
+      "startFrame": 1690,
+      "endFrame": 1692
+    }
+  ]
+}

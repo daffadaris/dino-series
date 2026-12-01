@@ -1,0 +1,5 @@
+# Fact-check (Antigravity, 2026-11-30)
+Narration: all claims OK. Mygatt-Moore Quarry, Brushy Basin Member of the Morrison Formation, ~152.2 Ma. The abstract and Results report 684 of 2,368 specimens with theropod bite marks (28.9%), versus 0 to 4% at other dinosaur sites in the comparison (Drumheller et al. 2020, https://doi.org/10.1371/journal.pone.0233115).
+Fixed: Allosaurus toe claw MWC 7263 carries the widest striations measured. The paper considers an unusually large Allosaurus or a larger predator such as Torvosaurus or Saurophaganax. Ceratosaurus is documented at the quarry and could have made some of the other marks.
+Hedged: the bite locations favor scavenging. Cannibalism depends on Allosaurus having made the marks on its own kind. Food scarcity in a dry season could have encouraged scavenging, and slow burial could have kept carcasses exposed longer.
+Note: Table 2 lists 685 marked specimens. Both tallies round to 28.9%, so the narration uses "about three in ten." The low river and the opening encounter are dramatized.

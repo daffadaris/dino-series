@@ -6,3 +6,6 @@ assets/
 out/
 node_modules
 .whisper-cpp/
+.env
+_cache/
+__pycache__/

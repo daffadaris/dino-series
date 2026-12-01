@@ -15,9 +15,12 @@
   "private": true,
   "dependencies": {
     "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.0.4",
+    "@react-three/rapier": "2.2.0",
     "@remotion/cli": "4.0.546",
     "@remotion/media-utils": "4.0.546",
     "@remotion/three": "4.0.546",
+    "postprocessing": "6.39.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.546",

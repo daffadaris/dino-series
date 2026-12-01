@@ -43,6 +43,7 @@ function parseArgs(argv) {
     silenceThreshold: '-38dB',
     align: 'auto',           // auto | whisper-cpp | whisper | estimate
     whisperModel: 'base.en',
+    language: 'en',          // Whisper language code (e.g. id); needs a multilingual model
     keepTemp: false,
     noHighpass: false,
     help: false,
@@ -61,6 +62,7 @@ function parseArgs(argv) {
     else if (a === '--silence-threshold') args.silenceThreshold = argv[++i];
     else if (a === '--align') args.align = argv[++i];
     else if (a === '--whisper-model') args.whisperModel = argv[++i];
+    else if (a === '--language') args.language = argv[++i];
     else if (a === '--keep-temp') args.keepTemp = true;
     else if (a === '--no-highpass') args.noHighpass = true;
     else if (!a.startsWith('-') && !args.input) args.input = a;
@@ -85,6 +87,7 @@ Options:
       --silence-threshold <dB>  Silence detector threshold (default: -38dB)
       --align <mode>            auto | whisper-cpp | whisper | estimate (default: auto)
       --whisper-model <name>    Whisper model name (default: base.en)
+      --language <code>         Whisper language (default: en; use a multilingual model for others)
       --no-highpass             Disable 80 Hz high-pass filter
       --keep-temp               Keep 16kHz mono Whisper scratch WAV
 `);
@@ -319,7 +322,7 @@ function estimateSyllables(word) {
   return Math.max(1, groups ? groups.length : 1);
 }
 
-function alignWithWhisperCpp(wav16k, fps, modelName) {
+function alignWithWhisperCpp(wav16k, fps, modelName, lang = 'en') {
   const dir = path.join(ROOT, '.whisper-cpp');
   const binNames = process.platform === 'win32'
     ? ['whisper-cli.exe', 'main.exe']
@@ -331,7 +334,7 @@ function alignWithWhisperCpp(wav16k, fps, modelName) {
   const outPrefix = path.join(os.tmpdir(), `dino-whisper-${Date.now()}`);
   const res = spawnSync(
     bin,
-    ['-m', model, '-f', wav16k, '-ojf', '-of', outPrefix, '--max-len', '1', '--split-on-word'],
+    ['-m', model, '-f', wav16k, '-ojf', '-of', outPrefix, '--max-len', '1', '--split-on-word', '-l', lang],
     { encoding: 'utf8' }
   );
   if (res.status !== 0) {
@@ -387,7 +390,7 @@ function alignWithWhisperCpp(wav16k, fps, modelName) {
   };
 }
 
-function alignWithWhisperCli(wav16k, fps, modelName) {
+function alignWithWhisperCli(wav16k, fps, modelName, lang = 'en') {
   const whichCmd = process.platform === 'win32' ? 'where' : 'which';
   const check = spawnSync(whichCmd, ['whisper'], { encoding: 'utf8' });
   if (check.status !== 0) return null;
@@ -398,7 +401,7 @@ function alignWithWhisperCli(wav16k, fps, modelName) {
     [
       wav16k,
       '--model', modelName,
-      '--language', 'en',
+      '--language', lang,
       '--word_timestamps', 'True',
       '--output_format', 'json',
       '--output_dir', outDir,
@@ -597,10 +600,10 @@ function main() {
   console.log(`[3/4] Generating word-level timestamps (mode: ${args.align})...`);
   let aligned = null;
   if (args.align === 'auto' || args.align === 'whisper-cpp') {
-    aligned = alignWithWhisperCpp(wav16k, args.fps, args.whisperModel);
+    aligned = alignWithWhisperCpp(wav16k, args.fps, args.whisperModel, args.language);
   }
   if (!aligned && (args.align === 'auto' || args.align === 'whisper')) {
-    aligned = alignWithWhisperCli(wav16k, args.fps, args.whisperModel);
+    aligned = alignWithWhisperCli(wav16k, args.fps, args.whisperModel, args.language);
   }
   if (!aligned && (args.align === 'auto' || args.align === 'estimate')) {
     if (!scriptText) {

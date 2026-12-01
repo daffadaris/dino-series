@@ -1,0 +1,1661 @@
+[
+{
+"word": "An",
+"start": 0,
+"end": 0.12,
+"startFrame": 0,
+"endFrame": 4
+},
+{
+"word": "allosaurus",
+"start": 0.12,
+"end": 0.71,
+"startFrame": 4,
+"endFrame": 21
+},
+{
+"word": "went",
+"start": 0.71,
+"end": 0.96,
+"startFrame": 21,
+"endFrame": 29
+},
+{
+"word": "after",
+"start": 0.96,
+"end": 1.26,
+"startFrame": 29,
+"endFrame": 38
+},
+{
+"word": "lunch",
+"start": 1.26,
+"end": 1.59,
+"startFrame": 38,
+"endFrame": 48
+},
+{
+"word": "and",
+"start": 1.6,
+"end": 1.76,
+"startFrame": 48,
+"endFrame": 53
+},
+{
+"word": "got",
+"start": 1.78,
+"end": 1.96,
+"startFrame": 53,
+"endFrame": 59
+},
+{
+"word": "a",
+"start": 1.96,
+"end": 1.97,
+"startFrame": 59,
+"endFrame": 59
+},
+{
+"word": "hole",
+"start": 2.09,
+"end": 2.28,
+"startFrame": 63,
+"endFrame": 68
+},
+{
+"word": "in",
+"start": 2.28,
+"end": 2.4,
+"startFrame": 68,
+"endFrame": 72
+},
+{
+"word": "its",
+"start": 2.4,
+"end": 2.58,
+"startFrame": 72,
+"endFrame": 77
+},
+{
+"word": "own",
+"start": 2.58,
+"end": 2.72,
+"startFrame": 77,
+"endFrame": 82
+},
+{
+"word": "tail.",
+"start": 2.76,
+"end": 3.22,
+"startFrame": 83,
+"endFrame": 97
+},
+{
+"word": "About",
+"start": 3.22,
+"end": 3.46,
+"startFrame": 97,
+"endFrame": 104
+},
+{
+"word": "150",
+"start": 3.47,
+"end": 3.93,
+"startFrame": 104,
+"endFrame": 118
+},
+{
+"word": "million",
+"start": 3.93,
+"end": 4.28,
+"startFrame": 118,
+"endFrame": 128
+},
+{
+"word": "years",
+"start": 4.28,
+"end": 4.53,
+"startFrame": 128,
+"endFrame": 136
+},
+{
+"word": "ago",
+"start": 4.53,
+"end": 4.68,
+"startFrame": 136,
+"endFrame": 140
+},
+{
+"word": "in",
+"start": 4.68,
+"end": 4.78,
+"startFrame": 140,
+"endFrame": 143
+},
+{
+"word": "the",
+"start": 4.78,
+"end": 4.9,
+"startFrame": 143,
+"endFrame": 147
+},
+{
+"word": "Late",
+"start": 4.96,
+"end": 5.13,
+"startFrame": 149,
+"endFrame": 154
+},
+{
+"word": "Jurassic,",
+"start": 5.13,
+"end": 5.66,
+"startFrame": 154,
+"endFrame": 170
+},
+{
+"word": "an",
+"start": 5.77,
+"end": 5.8,
+"startFrame": 173,
+"endFrame": 174
+},
+{
+"word": "allosaurus",
+"start": 5.8,
+"end": 6.39,
+"startFrame": 174,
+"endFrame": 192
+},
+{
+"word": "found",
+"start": 6.39,
+"end": 6.7,
+"startFrame": 192,
+"endFrame": 201
+},
+{
+"word": "a",
+"start": 6.7,
+"end": 6.76,
+"startFrame": 201,
+"endFrame": 203
+},
+{
+"word": "stegosaurus",
+"start": 6.76,
+"end": 7.44,
+"startFrame": 203,
+"endFrame": 223
+},
+{
+"word": "feeding",
+"start": 7.44,
+"end": 7.74,
+"startFrame": 223,
+"endFrame": 232
+},
+{
+"word": "on",
+"start": 7.74,
+"end": 7.84,
+"startFrame": 232,
+"endFrame": 235
+},
+{
+"word": "a",
+"start": 7.85,
+"end": 7.9,
+"startFrame": 236,
+"endFrame": 237
+},
+{
+"word": "floodplain",
+"start": 7.9,
+"end": 8.46,
+"startFrame": 237,
+"endFrame": 254
+},
+{
+"word": "in",
+"start": 8.46,
+"end": 8.57,
+"startFrame": 254,
+"endFrame": 257
+},
+{
+"word": "western",
+"start": 8.57,
+"end": 8.95,
+"startFrame": 257,
+"endFrame": 268
+},
+{
+"word": "North",
+"start": 8.95,
+"end": 9.19,
+"startFrame": 268,
+"endFrame": 276
+},
+{
+"word": "America.",
+"start": 9.26,
+"end": 9.82,
+"startFrame": 278,
+"endFrame": 295
+},
+{
+"word": "The",
+"start": 9.82,
+"end": 9.97,
+"startFrame": 295,
+"endFrame": 299
+},
+{
+"word": "allosaurus",
+"start": 9.97,
+"end": 10.48,
+"startFrame": 299,
+"endFrame": 314
+},
+{
+"word": "came",
+"start": 10.48,
+"end": 10.68,
+"startFrame": 314,
+"endFrame": 320
+},
+{
+"word": "in",
+"start": 10.68,
+"end": 10.78,
+"startFrame": 320,
+"endFrame": 323
+},
+{
+"word": "along",
+"start": 10.78,
+"end": 11.04,
+"startFrame": 323,
+"endFrame": 331
+},
+{
+"word": "the",
+"start": 11.04,
+"end": 11.19,
+"startFrame": 331,
+"endFrame": 336
+},
+{
+"word": "riverbank.",
+"start": 11.19,
+"end": 11.86,
+"startFrame": 336,
+"endFrame": 356
+},
+{
+"word": "With",
+"start": 11.86,
+"end": 11.99,
+"startFrame": 356,
+"endFrame": 360
+},
+{
+"word": "its",
+"start": 12.06,
+"end": 12.16,
+"startFrame": 362,
+"endFrame": 365
+},
+{
+"word": "feet",
+"start": 12.17,
+"end": 12.35,
+"startFrame": 365,
+"endFrame": 370
+},
+{
+"word": "in",
+"start": 12.35,
+"end": 12.44,
+"startFrame": 370,
+"endFrame": 373
+},
+{
+"word": "the",
+"start": 12.44,
+"end": 12.57,
+"startFrame": 373,
+"endFrame": 377
+},
+{
+"word": "shallows,",
+"start": 12.57,
+"end": 13,
+"startFrame": 377,
+"endFrame": 390
+},
+{
+"word": "it",
+"start": 13.01,
+"end": 13.120000000000001,
+"startFrame": 390,
+"endFrame": 394
+},
+{
+"word": "could",
+"start": 13.120000000000001,
+"end": 13.22,
+"startFrame": 394,
+"endFrame": 397
+},
+{
+"word": "get",
+"start": 13.32,
+"end": 13.45,
+"startFrame": 400,
+"endFrame": 404
+},
+{
+"word": "close",
+"start": 13.45,
+"end": 13.67,
+"startFrame": 404,
+"endFrame": 410
+},
+{
+"word": "before",
+"start": 13.67,
+"end": 13.94,
+"startFrame": 410,
+"endFrame": 418
+},
+{
+"word": "its",
+"start": 13.94,
+"end": 14.07,
+"startFrame": 418,
+"endFrame": 422
+},
+{
+"word": "shadow",
+"start": 14.07,
+"end": 14.34,
+"startFrame": 422,
+"endFrame": 430
+},
+{
+"word": "fell",
+"start": 14.34,
+"end": 14.52,
+"startFrame": 430,
+"endFrame": 436
+},
+{
+"word": "across",
+"start": 14.52,
+"end": 14.79,
+"startFrame": 436,
+"endFrame": 444
+},
+{
+"word": "the",
+"start": 14.79,
+"end": 15.02,
+"startFrame": 444,
+"endFrame": 451
+},
+{
+"word": "ferns.",
+"start": 15.02,
+"end": 15.7,
+"startFrame": 451,
+"endFrame": 471
+},
+{
+"word": "It",
+"start": 15.76,
+"end": 15.79,
+"startFrame": 473,
+"endFrame": 474
+},
+{
+"word": "lunged",
+"start": 15.79,
+"end": 16.07,
+"startFrame": 474,
+"endFrame": 482
+},
+{
+"word": "for",
+"start": 16.07,
+"end": 16.21,
+"startFrame": 482,
+"endFrame": 486
+},
+{
+"word": "the",
+"start": 16.21,
+"end": 16.34,
+"startFrame": 486,
+"endFrame": 490
+},
+{
+"word": "neck.",
+"start": 16.35,
+"end": 16.65,
+"startFrame": 491,
+"endFrame": 499
+},
+{
+"word": "A",
+"start": 16.65,
+"end": 16.75,
+"startFrame": 499,
+"endFrame": 502
+},
+{
+"word": "mouthful",
+"start": 16.76,
+"end": 17.16,
+"startFrame": 503,
+"endFrame": 515
+},
+{
+"word": "of",
+"start": 17.16,
+"end": 17.21,
+"startFrame": 515,
+"endFrame": 516
+},
+{
+"word": "fern",
+"start": 17.31,
+"end": 17.46,
+"startFrame": 519,
+"endFrame": 524
+},
+{
+"word": "was",
+"start": 17.46,
+"end": 17.61,
+"startFrame": 524,
+"endFrame": 528
+},
+{
+"word": "about",
+"start": 17.61,
+"end": 17.87,
+"startFrame": 528,
+"endFrame": 536
+},
+{
+"word": "as",
+"start": 17.87,
+"end": 17.92,
+"startFrame": 536,
+"endFrame": 538
+},
+{
+"word": "close",
+"start": 18,
+"end": 18.23,
+"startFrame": 540,
+"endFrame": 547
+},
+{
+"word": "as",
+"start": 18.23,
+"end": 18.32,
+"startFrame": 547,
+"endFrame": 550
+},
+{
+"word": "it",
+"start": 18.32,
+"end": 18.4,
+"startFrame": 550,
+"endFrame": 552
+},
+{
+"word": "got.",
+"start": 18.46,
+"end": 18.82,
+"startFrame": 554,
+"endFrame": 565
+},
+{
+"word": "The",
+"start": 18.82,
+"end": 18.94,
+"startFrame": 565,
+"endFrame": 568
+},
+{
+"word": "next",
+"start": 18.99,
+"end": 19.18,
+"startFrame": 570,
+"endFrame": 575
+},
+{
+"word": "lunge",
+"start": 19.18,
+"end": 19.44,
+"startFrame": 575,
+"endFrame": 583
+},
+{
+"word": "carried",
+"start": 19.44,
+"end": 19.81,
+"startFrame": 583,
+"endFrame": 594
+},
+{
+"word": "it",
+"start": 19.81,
+"end": 19.84,
+"startFrame": 594,
+"endFrame": 595
+},
+{
+"word": "past",
+"start": 19.94,
+"end": 20.07,
+"startFrame": 598,
+"endFrame": 602
+},
+{
+"word": "the",
+"start": 20.13,
+"end": 20.27,
+"startFrame": 604,
+"endFrame": 608
+},
+{
+"word": "stegosaurus's",
+"start": 20.27,
+"end": 20.94,
+"startFrame": 608,
+"endFrame": 628
+},
+{
+"word": "shoulder.",
+"start": 20.94,
+"end": 21.58,
+"startFrame": 628,
+"endFrame": 647
+},
+{
+"word": "It",
+"start": 21.58,
+"end": 21.69,
+"startFrame": 647,
+"endFrame": 651
+},
+{
+"word": "swung",
+"start": 21.75,
+"end": 22,
+"startFrame": 652,
+"endFrame": 660
+},
+{
+"word": "its",
+"start": 22,
+"end": 22.18,
+"startFrame": 660,
+"endFrame": 665
+},
+{
+"word": "tail",
+"start": 22.18,
+"end": 22.42,
+"startFrame": 665,
+"endFrame": 673
+},
+{
+"word": "wide",
+"start": 22.42,
+"end": 22.64,
+"startFrame": 673,
+"endFrame": 679
+},
+{
+"word": "to",
+"start": 22.68,
+"end": 22.78,
+"startFrame": 680,
+"endFrame": 683
+},
+{
+"word": "make",
+"start": 22.78,
+"end": 23.02,
+"startFrame": 683,
+"endFrame": 691
+},
+{
+"word": "the",
+"start": 23.02,
+"end": 23.2,
+"startFrame": 691,
+"endFrame": 696
+},
+{
+"word": "turn.",
+"start": 23.2,
+"end": 23.66,
+"startFrame": 696,
+"endFrame": 710
+},
+{
+"word": "The",
+"start": 23.66,
+"end": 23.82,
+"startFrame": 710,
+"endFrame": 715
+},
+{
+"word": "stegosaurus",
+"start": 23.82,
+"end": 24.43,
+"startFrame": 715,
+"endFrame": 733
+},
+{
+"word": "swung",
+"start": 24.43,
+"end": 24.71,
+"startFrame": 733,
+"endFrame": 741
+},
+{
+"word": "its",
+"start": 24.71,
+"end": 24.8,
+"startFrame": 741,
+"endFrame": 744
+},
+{
+"word": "own",
+"start": 24.9,
+"end": 25.03,
+"startFrame": 747,
+"endFrame": 751
+},
+{
+"word": "tail,",
+"start": 25.03,
+"end": 25.36,
+"startFrame": 751,
+"endFrame": 761
+},
+{
+"word": "bringing",
+"start": 25.4,
+"end": 25.74,
+"startFrame": 762,
+"endFrame": 772
+},
+{
+"word": "the",
+"start": 25.82,
+"end": 25.96,
+"startFrame": 775,
+"endFrame": 779
+},
+{
+"word": "spikes",
+"start": 26.02,
+"end": 26.21,
+"startFrame": 781,
+"endFrame": 786
+},
+{
+"word": "of",
+"start": 26.33,
+"end": 26.41,
+"startFrame": 790,
+"endFrame": 792
+},
+{
+"word": "the",
+"start": 26.41,
+"end": 26.57,
+"startFrame": 792,
+"endFrame": 797
+},
+{
+"word": "thagomizer",
+"start": 26.57,
+"end": 27.06,
+"startFrame": 797,
+"endFrame": 812
+},
+{
+"word": "around.",
+"start": 27.06,
+"end": 27.45,
+"startFrame": 812,
+"endFrame": 824
+},
+{
+"word": "A",
+"start": 27.68,
+"end": 27.7,
+"startFrame": 830,
+"endFrame": 831
+},
+{
+"word": "spike",
+"start": 27.7,
+"end": 27.94,
+"startFrame": 831,
+"endFrame": 838
+},
+{
+"word": "caught",
+"start": 27.94,
+"end": 28.21,
+"startFrame": 838,
+"endFrame": 846
+},
+{
+"word": "the",
+"start": 28.3,
+"end": 28.37,
+"startFrame": 849,
+"endFrame": 851
+},
+{
+"word": "allosaurus",
+"start": 28.37,
+"end": 28.79,
+"startFrame": 851,
+"endFrame": 864
+},
+{
+"word": "from",
+"start": 28.92,
+"end": 29.02,
+"startFrame": 868,
+"endFrame": 871
+},
+{
+"word": "below",
+"start": 29.03,
+"end": 29.27,
+"startFrame": 871,
+"endFrame": 878
+},
+{
+"word": "and",
+"start": 29.27,
+"end": 29.41,
+"startFrame": 878,
+"endFrame": 882
+},
+{
+"word": "punched",
+"start": 29.41,
+"end": 29.75,
+"startFrame": 882,
+"endFrame": 892
+},
+{
+"word": "through",
+"start": 29.75,
+"end": 30.09,
+"startFrame": 892,
+"endFrame": 903
+},
+{
+"word": "a",
+"start": 30.09,
+"end": 30.13,
+"startFrame": 903,
+"endFrame": 904
+},
+{
+"word": "piece",
+"start": 30.13,
+"end": 30.35,
+"startFrame": 904,
+"endFrame": 910
+},
+{
+"word": "of",
+"start": 30.36,
+"end": 30.46,
+"startFrame": 911,
+"endFrame": 914
+},
+{
+"word": "bone",
+"start": 30.46,
+"end": 30.65,
+"startFrame": 914,
+"endFrame": 920
+},
+{
+"word": "near",
+"start": 30.65,
+"end": 30.84,
+"startFrame": 920,
+"endFrame": 925
+},
+{
+"word": "the",
+"start": 30.84,
+"end": 30.97,
+"startFrame": 925,
+"endFrame": 929
+},
+{
+"word": "base",
+"start": 30.97,
+"end": 31.24,
+"startFrame": 929,
+"endFrame": 937
+},
+{
+"word": "of",
+"start": 31.26,
+"end": 31.42,
+"startFrame": 938,
+"endFrame": 943
+},
+{
+"word": "its",
+"start": 31.42,
+"end": 31.66,
+"startFrame": 943,
+"endFrame": 950
+},
+{
+"word": "tail.",
+"start": 31.66,
+"end": 32.24,
+"startFrame": 950,
+"endFrame": 967
+},
+{
+"word": "Luckily,",
+"start": 32.32,
+"end": 32.68,
+"startFrame": 970,
+"endFrame": 980
+},
+{
+"word": "the",
+"start": 32.68,
+"end": 32.78,
+"startFrame": 980,
+"endFrame": 983
+},
+{
+"word": "allosaurus",
+"start": 32.82,
+"end": 33.27,
+"startFrame": 985,
+"endFrame": 998
+},
+{
+"word": "could",
+"start": 33.32,
+"end": 33.52,
+"startFrame": 1000,
+"endFrame": 1006
+},
+{
+"word": "still",
+"start": 33.52,
+"end": 33.73,
+"startFrame": 1006,
+"endFrame": 1012
+},
+{
+"word": "walk",
+"start": 33.74,
+"end": 33.92,
+"startFrame": 1012,
+"endFrame": 1018
+},
+{
+"word": "away.",
+"start": 34.06,
+"end": 34.29,
+"startFrame": 1022,
+"endFrame": 1029
+},
+{
+"word": "Unluckily,",
+"start": 34.35,
+"end": 34.87,
+"startFrame": 1030,
+"endFrame": 1046
+},
+{
+"word": "it",
+"start": 34.91,
+"end": 34.96,
+"startFrame": 1047,
+"endFrame": 1049
+},
+{
+"word": "had",
+"start": 34.98,
+"end": 35.11,
+"startFrame": 1049,
+"endFrame": 1053
+},
+{
+"word": "to",
+"start": 35.16,
+"end": 35.22,
+"startFrame": 1055,
+"endFrame": 1057
+},
+{
+"word": "take",
+"start": 35.22,
+"end": 35.38,
+"startFrame": 1057,
+"endFrame": 1061
+},
+{
+"word": "the",
+"start": 35.46,
+"end": 35.6,
+"startFrame": 1064,
+"endFrame": 1068
+},
+{
+"word": "tail",
+"start": 35.6,
+"end": 35.81,
+"startFrame": 1068,
+"endFrame": 1074
+},
+{
+"word": "with",
+"start": 35.81,
+"end": 35.99,
+"startFrame": 1074,
+"endFrame": 1080
+},
+{
+"word": "it.",
+"start": 36.11,
+"end": 36.37,
+"startFrame": 1083,
+"endFrame": 1091
+},
+{
+"word": "Press",
+"start": 36.38,
+"end": 36.5,
+"startFrame": 1091,
+"endFrame": 1095
+},
+{
+"word": "your",
+"start": 36.61,
+"end": 36.79,
+"startFrame": 1098,
+"endFrame": 1104
+},
+{
+"word": "thumb",
+"start": 36.79,
+"end": 36.99,
+"startFrame": 1104,
+"endFrame": 1110
+},
+{
+"word": "into",
+"start": 37.07,
+"end": 37.2,
+"startFrame": 1112,
+"endFrame": 1116
+},
+{
+"word": "cork",
+"start": 37.2,
+"end": 37.28,
+"startFrame": 1116,
+"endFrame": 1118
+},
+{
+"word": "and",
+"start": 37.38,
+"end": 37.52,
+"startFrame": 1121,
+"endFrame": 1126
+},
+{
+"word": "you",
+"start": 37.52,
+"end": 37.66,
+"startFrame": 1126,
+"endFrame": 1130
+},
+{
+"word": "might",
+"start": 37.66,
+"end": 37.89,
+"startFrame": 1130,
+"endFrame": 1137
+},
+{
+"word": "leave",
+"start": 37.89,
+"end": 38.07,
+"startFrame": 1137,
+"endFrame": 1142
+},
+{
+"word": "a",
+"start": 38.13,
+"end": 38.16,
+"startFrame": 1144,
+"endFrame": 1145
+},
+{
+"word": "dent.",
+"start": 38.16,
+"end": 38.56,
+"startFrame": 1145,
+"endFrame": 1157
+},
+{
+"word": "Use",
+"start": 38.56,
+"end": 38.72,
+"startFrame": 1157,
+"endFrame": 1162
+},
+{
+"word": "the",
+"start": 38.72,
+"end": 38.88,
+"startFrame": 1162,
+"endFrame": 1166
+},
+{
+"word": "same",
+"start": 38.88,
+"end": 39.09,
+"startFrame": 1166,
+"endFrame": 1173
+},
+{
+"word": "force",
+"start": 39.18,
+"end": 39.32,
+"startFrame": 1175,
+"endFrame": 1180
+},
+{
+"word": "on",
+"start": 39.42,
+"end": 39.48,
+"startFrame": 1183,
+"endFrame": 1184
+},
+{
+"word": "a",
+"start": 39.48,
+"end": 39.53,
+"startFrame": 1184,
+"endFrame": 1186
+},
+{
+"word": "thumbtack",
+"start": 39.53,
+"end": 40.01,
+"startFrame": 1186,
+"endFrame": 1200
+},
+{
+"word": "and",
+"start": 40.01,
+"end": 40.17,
+"startFrame": 1200,
+"endFrame": 1205
+},
+{
+"word": "it",
+"start": 40.17,
+"end": 40.28,
+"startFrame": 1205,
+"endFrame": 1208
+},
+{
+"word": "goes",
+"start": 40.28,
+"end": 40.5,
+"startFrame": 1208,
+"endFrame": 1215
+},
+{
+"word": "in.",
+"start": 40.5,
+"end": 40.74,
+"startFrame": 1215,
+"endFrame": 1222
+},
+{
+"word": "The",
+"start": 40.83,
+"end": 40.99,
+"startFrame": 1225,
+"endFrame": 1230
+},
+{
+"word": "tiny",
+"start": 40.99,
+"end": 41.2,
+"startFrame": 1230,
+"endFrame": 1236
+},
+{
+"word": "point",
+"start": 41.32,
+"end": 41.47,
+"startFrame": 1240,
+"endFrame": 1244
+},
+{
+"word": "puts",
+"start": 41.55,
+"end": 41.68,
+"startFrame": 1246,
+"endFrame": 1250
+},
+{
+"word": "all",
+"start": 41.76,
+"end": 41.9,
+"startFrame": 1253,
+"endFrame": 1257
+},
+{
+"word": "that",
+"start": 41.9,
+"end": 42.03,
+"startFrame": 1257,
+"endFrame": 1261
+},
+{
+"word": "force",
+"start": 42.16,
+"end": 42.4,
+"startFrame": 1265,
+"endFrame": 1272
+},
+{
+"word": "on",
+"start": 42.41,
+"end": 42.52,
+"startFrame": 1272,
+"endFrame": 1276
+},
+{
+"word": "a",
+"start": 42.52,
+"end": 42.57,
+"startFrame": 1276,
+"endFrame": 1277
+},
+{
+"word": "much",
+"start": 42.57,
+"end": 42.79,
+"startFrame": 1277,
+"endFrame": 1284
+},
+{
+"word": "smaller",
+"start": 42.79,
+"end": 43.19,
+"startFrame": 1284,
+"endFrame": 1296
+},
+{
+"word": "spot,",
+"start": 43.19,
+"end": 43.5,
+"startFrame": 1296,
+"endFrame": 1305
+},
+{
+"word": "raising",
+"start": 43.84,
+"end": 43.94,
+"startFrame": 1315,
+"endFrame": 1318
+},
+{
+"word": "the",
+"start": 43.94,
+"end": 44.11,
+"startFrame": 1318,
+"endFrame": 1323
+},
+{
+"word": "pressure.",
+"start": 44.11,
+"end": 44.81,
+"startFrame": 1323,
+"endFrame": 1344
+},
+{
+"word": "The",
+"start": 44.82,
+"end": 44.97,
+"startFrame": 1345,
+"endFrame": 1349
+},
+{
+"word": "tail",
+"start": 44.97,
+"end": 45.07,
+"startFrame": 1349,
+"endFrame": 1352
+},
+{
+"word": "spike",
+"start": 45.2,
+"end": 45.31,
+"startFrame": 1356,
+"endFrame": 1359
+},
+{
+"word": "focused",
+"start": 45.47,
+"end": 45.79,
+"startFrame": 1364,
+"endFrame": 1374
+},
+{
+"word": "the",
+"start": 45.79,
+"end": 45.94,
+"startFrame": 1374,
+"endFrame": 1378
+},
+{
+"word": "force",
+"start": 45.94,
+"end": 46.2,
+"startFrame": 1378,
+"endFrame": 1386
+},
+{
+"word": "of",
+"start": 46.2,
+"end": 46.28,
+"startFrame": 1386,
+"endFrame": 1388
+},
+{
+"word": "a",
+"start": 46.28,
+"end": 46.3,
+"startFrame": 1388,
+"endFrame": 1389
+},
+{
+"word": "swinging",
+"start": 46.37,
+"end": 46.76,
+"startFrame": 1391,
+"endFrame": 1403
+},
+{
+"word": "tail",
+"start": 46.76,
+"end": 46.94,
+"startFrame": 1403,
+"endFrame": 1408
+},
+{
+"word": "the",
+"start": 46.95,
+"end": 47.11,
+"startFrame": 1408,
+"endFrame": 1413
+},
+{
+"word": "same",
+"start": 47.11,
+"end": 47.3,
+"startFrame": 1413,
+"endFrame": 1419
+},
+{
+"word": "way.",
+"start": 47.31,
+"end": 47.7,
+"startFrame": 1419,
+"endFrame": 1431
+},
+{
+"word": "The",
+"start": 47.7,
+"end": 47.83,
+"startFrame": 1431,
+"endFrame": 1435
+},
+{
+"word": "allosaurus",
+"start": 47.83,
+"end": 48.26,
+"startFrame": 1435,
+"endFrame": 1448
+},
+{
+"word": "lived",
+"start": 48.27,
+"end": 48.49,
+"startFrame": 1448,
+"endFrame": 1455
+},
+{
+"word": "long",
+"start": 48.49,
+"end": 48.67,
+"startFrame": 1455,
+"endFrame": 1460
+},
+{
+"word": "enough",
+"start": 48.67,
+"end": 48.94,
+"startFrame": 1460,
+"endFrame": 1468
+},
+{
+"word": "for",
+"start": 48.94,
+"end": 49.07,
+"startFrame": 1468,
+"endFrame": 1472
+},
+{
+"word": "the",
+"start": 49.07,
+"end": 49.19,
+"startFrame": 1472,
+"endFrame": 1476
+},
+{
+"word": "new",
+"start": 49.25,
+"end": 49.33,
+"startFrame": 1478,
+"endFrame": 1480
+},
+{
+"word": "bone",
+"start": 49.33,
+"end": 49.51,
+"startFrame": 1480,
+"endFrame": 1485
+},
+{
+"word": "to",
+"start": 49.51,
+"end": 49.57,
+"startFrame": 1485,
+"endFrame": 1487
+},
+{
+"word": "grow",
+"start": 49.61,
+"end": 49.78,
+"startFrame": 1488,
+"endFrame": 1493
+},
+{
+"word": "around",
+"start": 49.78,
+"end": 50.05,
+"startFrame": 1493,
+"endFrame": 1502
+},
+{
+"word": "the",
+"start": 50.05,
+"end": 50.18,
+"startFrame": 1502,
+"endFrame": 1505
+},
+{
+"word": "wound,",
+"start": 50.18,
+"end": 50.42,
+"startFrame": 1505,
+"endFrame": 1513
+},
+{
+"word": "which",
+"start": 50.7,
+"end": 50.77,
+"startFrame": 1521,
+"endFrame": 1523
+},
+{
+"word": "showed",
+"start": 50.81,
+"end": 51.02,
+"startFrame": 1524,
+"endFrame": 1531
+},
+{
+"word": "signs",
+"start": 51.02,
+"end": 51.32,
+"startFrame": 1531,
+"endFrame": 1540
+},
+{
+"word": "of",
+"start": 51.37,
+"end": 51.45,
+"startFrame": 1541,
+"endFrame": 1544
+},
+{
+"word": "infection.",
+"start": 51.45,
+"end": 52.22,
+"startFrame": 1544,
+"endFrame": 1567
+},
+{
+"word": "One",
+"start": 52.22,
+"end": 52.38,
+"startFrame": 1567,
+"endFrame": 1571
+},
+{
+"word": "fossil",
+"start": 52.38,
+"end": 52.7,
+"startFrame": 1571,
+"endFrame": 1581
+},
+{
+"word": "tail",
+"start": 52.7,
+"end": 52.91,
+"startFrame": 1581,
+"endFrame": 1587
+},
+{
+"word": "bone",
+"start": 52.91,
+"end": 53.12,
+"startFrame": 1587,
+"endFrame": 1594
+},
+{
+"word": "has",
+"start": 53.12,
+"end": 53.23,
+"startFrame": 1594,
+"endFrame": 1597
+},
+{
+"word": "a",
+"start": 53.23,
+"end": 53.33,
+"startFrame": 1597,
+"endFrame": 1600
+},
+{
+"word": "hole",
+"start": 53.37,
+"end": 53.54,
+"startFrame": 1601,
+"endFrame": 1606
+},
+{
+"word": "that",
+"start": 53.54,
+"end": 53.75,
+"startFrame": 1606,
+"endFrame": 1612
+},
+{
+"word": "fits",
+"start": 53.75,
+"end": 53.96,
+"startFrame": 1612,
+"endFrame": 1619
+},
+{
+"word": "a",
+"start": 53.96,
+"end": 54.01,
+"startFrame": 1619,
+"endFrame": 1620
+},
+{
+"word": "stegosaurus",
+"start": 54.01,
+"end": 54.58,
+"startFrame": 1620,
+"endFrame": 1637
+},
+{
+"word": "spike.",
+"start": 54.58,
+"end": 55.06,
+"startFrame": 1637,
+"endFrame": 1652
+},
+{
+"word": "The",
+"start": 55.06,
+"end": 55.17,
+"startFrame": 1652,
+"endFrame": 1655
+},
+{
+"word": "next",
+"start": 55.31,
+"end": 55.36,
+"startFrame": 1659,
+"endFrame": 1661
+},
+{
+"word": "time",
+"start": 55.36,
+"end": 55.53,
+"startFrame": 1661,
+"endFrame": 1666
+},
+{
+"word": "lunch",
+"start": 55.53,
+"end": 55.62,
+"startFrame": 1666,
+"endFrame": 1669
+},
+{
+"word": "turned",
+"start": 55.74,
+"end": 55.96,
+"startFrame": 1672,
+"endFrame": 1679
+},
+{
+"word": "its",
+"start": 56.01,
+"end": 56.13,
+"startFrame": 1680,
+"endFrame": 1684
+},
+{
+"word": "back,",
+"start": 56.13,
+"end": 56.42,
+"startFrame": 1684,
+"endFrame": 1693
+},
+{
+"word": "the",
+"start": 56.42,
+"end": 56.53,
+"startFrame": 1693,
+"endFrame": 1696
+},
+{
+"word": "Allosaurus",
+"start": 56.53,
+"end": 56.88,
+"startFrame": 1696,
+"endFrame": 1706
+},
+{
+"word": "gave",
+"start": 56.95,
+"end": 57.06,
+"startFrame": 1708,
+"endFrame": 1712
+},
+{
+"word": "it",
+"start": 57.07,
+"end": 57.12,
+"startFrame": 1712,
+"endFrame": 1714
+},
+{
+"word": "the",
+"start": 57.18,
+"end": 57.25,
+"startFrame": 1715,
+"endFrame": 1718
+},
+{
+"word": "whole",
+"start": 57.29,
+"end": 57.5,
+"startFrame": 1719,
+"endFrame": 1725
+},
+{
+"word": "riverbank.",
+"start": 57.5,
+"end": 58,
+"startFrame": 1725,
+"endFrame": 1740
+}
+]

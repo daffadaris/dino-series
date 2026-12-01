@@ -1,7 +1,7 @@
 // Episode 01: T. rex vs. Triceratops (Skeptic + Paleontologist, 13 turns). Every shot shows what its line says.
 // Two places: the face-off clearing (x ~0) and the fossil spot (x 12-17). All cues come from public/audio/transcript.json.
 import { Easing } from 'remotion';
-import transcript from '../../../public/audio/transcript.json';
+import transcript from '../../../episodes/ep01-trex-vs-triceratops/transcript.json';
 import type { CameraKey, CameraShake } from './camera';
 import type { ActorSpec } from '../scene/CutoutActor';
 import type { PropSpec } from '../scene/Prop';

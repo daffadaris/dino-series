@@ -1,0 +1,1309 @@
+{
+  "sourceFile": "raw-vo.wav",
+  "audioWav": "audio/voiceover.wav",
+  "audioMp3": "audio/voiceover.mp3",
+  "fps": 30,
+  "rawDurationSec": 84.65,
+  "durationSec": 69.48,
+  "durationInFrames": 2085,
+  "silencesRemovedCount": 29,
+  "wordCount": 182,
+  "wordsPerSecond": 2.62,
+  "alignmentMethod": "whisper.cpp (base.en)",
+  "isEstimated": false,
+  "trimConfig": {
+    "maxPauseSec": 0.4,
+    "keepGapSec": 0.24,
+    "silenceThreshold": "-38dB",
+    "highPassHz": 80,
+    "loudnormTargetLufs": -14,
+    "truePeakDb": -1.5
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "label": "1. Paradox Hook (Daylight)",
+      "mood": "daylight",
+      "startSec": 0.1,
+      "startFrame": 3,
+      "endFrame": 2085,
+      "anchorWord": "Spinosaurus?"
+    }
+  ],
+  "words": [
+    {
+      "word": "Spinosaurus?",
+      "start": 0.1,
+      "end": 0.98,
+      "startFrame": 3,
+      "endFrame": 29
+    },
+    {
+      "word": "Easy.",
+      "start": 1.29,
+      "end": 2.05,
+      "startFrame": 39,
+      "endFrame": 61
+    },
+    {
+      "word": "Just",
+      "start": 2.35,
+      "end": 2.5,
+      "startFrame": 71,
+      "endFrame": 75
+    },
+    {
+      "word": "a",
+      "start": 2.5,
+      "end": 2.55,
+      "startFrame": 75,
+      "endFrame": 77
+    },
+    {
+      "word": "bigger",
+      "start": 2.56,
+      "end": 2.89,
+      "startFrame": 77,
+      "endFrame": 87
+    },
+    {
+      "word": "T. rex",
+      "start": 2.94,
+      "end": 3.23,
+      "startFrame": 88,
+      "endFrame": 97
+    },
+    {
+      "word": "with",
+      "start": 3.23,
+      "end": 3.47,
+      "startFrame": 97,
+      "endFrame": 104
+    },
+    {
+      "word": "a",
+      "start": 3.47,
+      "end": 3.53,
+      "startFrame": 104,
+      "endFrame": 106
+    },
+    {
+      "word": "sail.",
+      "start": 3.53,
+      "end": 3.88,
+      "startFrame": 106,
+      "endFrame": 116
+    },
+    {
+      "word": "Not",
+      "start": 4.09,
+      "end": 4.25,
+      "startFrame": 123,
+      "endFrame": 128
+    },
+    {
+      "word": "even",
+      "start": 4.25,
+      "end": 4.58,
+      "startFrame": 128,
+      "endFrame": 137
+    },
+    {
+      "word": "close.",
+      "start": 4.58,
+      "end": 5.09,
+      "startFrame": 137,
+      "endFrame": 153
+    },
+    {
+      "word": "First,",
+      "start": 5.35,
+      "end": 5.92,
+      "startFrame": 161,
+      "endFrame": 178
+    },
+    {
+      "word": "they",
+      "start": 5.99,
+      "end": 6.13,
+      "startFrame": 180,
+      "endFrame": 184
+    },
+    {
+      "word": "lived",
+      "start": 6.13,
+      "end": 6.39,
+      "startFrame": 184,
+      "endFrame": 192
+    },
+    {
+      "word": "about",
+      "start": 6.39,
+      "end": 6.65,
+      "startFrame": 192,
+      "endFrame": 200
+    },
+    {
+      "word": "30",
+      "start": 6.65,
+      "end": 6.96,
+      "startFrame": 200,
+      "endFrame": 209
+    },
+    {
+      "word": "million",
+      "start": 6.96,
+      "end": 7.32,
+      "startFrame": 209,
+      "endFrame": 220
+    },
+    {
+      "word": "years",
+      "start": 7.32,
+      "end": 7.58,
+      "startFrame": 220,
+      "endFrame": 227
+    },
+    {
+      "word": "apart.",
+      "start": 7.58,
+      "end": 7.94,
+      "startFrame": 227,
+      "endFrame": 238
+    },
+    {
+      "word": "Second,",
+      "start": 8.1,
+      "end": 8.44,
+      "startFrame": 243,
+      "endFrame": 253
+    },
+    {
+      "word": "scientists",
+      "start": 8.69,
+      "end": 9.08,
+      "startFrame": 261,
+      "endFrame": 272
+    },
+    {
+      "word": "keep",
+      "start": 9.08,
+      "end": 9.31,
+      "startFrame": 272,
+      "endFrame": 279
+    },
+    {
+      "word": "rewriting",
+      "start": 9.31,
+      "end": 9.86,
+      "startFrame": 279,
+      "endFrame": 296
+    },
+    {
+      "word": "what",
+      "start": 9.86,
+      "end": 10.11,
+      "startFrame": 296,
+      "endFrame": 303
+    },
+    {
+      "word": "it",
+      "start": 10.12,
+      "end": 10.24,
+      "startFrame": 304,
+      "endFrame": 307
+    },
+    {
+      "word": "even",
+      "start": 10.25,
+      "end": 10.46,
+      "startFrame": 308,
+      "endFrame": 314
+    },
+    {
+      "word": "looked",
+      "start": 10.56,
+      "end": 10.77,
+      "startFrame": 317,
+      "endFrame": 323
+    },
+    {
+      "word": "like.",
+      "start": 11.01,
+      "end": 11.17,
+      "startFrame": 330,
+      "endFrame": 335
+    },
+    {
+      "word": "Wait,",
+      "start": 11.53,
+      "end": 11.83,
+      "startFrame": 346,
+      "endFrame": 355
+    },
+    {
+      "word": "why?",
+      "start": 11.83,
+      "end": 12.14,
+      "startFrame": 355,
+      "endFrame": 364
+    },
+    {
+      "word": "Don't",
+      "start": 12.37,
+      "end": 12.68,
+      "startFrame": 371,
+      "endFrame": 380
+    },
+    {
+      "word": "we",
+      "start": 12.68,
+      "end": 12.8,
+      "startFrame": 380,
+      "endFrame": 384
+    },
+    {
+      "word": "have",
+      "start": 12.88,
+      "end": 13.16,
+      "startFrame": 386,
+      "endFrame": 395
+    },
+    {
+      "word": "a",
+      "start": 13.16,
+      "end": 13.22,
+      "startFrame": 395,
+      "endFrame": 397
+    },
+    {
+      "word": "skeleton?",
+      "start": 13.24,
+      "end": 13.99,
+      "startFrame": 397,
+      "endFrame": 420
+    },
+    {
+      "word": "The",
+      "start": 14.22,
+      "end": 14.32,
+      "startFrame": 427,
+      "endFrame": 430
+    },
+    {
+      "word": "first",
+      "start": 14.32,
+      "end": 14.57,
+      "startFrame": 430,
+      "endFrame": 437
+    },
+    {
+      "word": "one",
+      "start": 14.64,
+      "end": 14.75,
+      "startFrame": 439,
+      "endFrame": 443
+    },
+    {
+      "word": "was",
+      "start": 14.75,
+      "end": 14.9,
+      "startFrame": 443,
+      "endFrame": 447
+    },
+    {
+      "word": "destroyed",
+      "start": 14.91,
+      "end": 15.4,
+      "startFrame": 447,
+      "endFrame": 462
+    },
+    {
+      "word": "in",
+      "start": 15.4,
+      "end": 15.51,
+      "startFrame": 462,
+      "endFrame": 465
+    },
+    {
+      "word": "1944.",
+      "start": 15.51,
+      "end": 16.21,
+      "startFrame": 465,
+      "endFrame": 486
+    },
+    {
+      "word": "Newer",
+      "start": 16.46,
+      "end": 16.66,
+      "startFrame": 494,
+      "endFrame": 500
+    },
+    {
+      "word": "North",
+      "start": 16.66,
+      "end": 16.94,
+      "startFrame": 500,
+      "endFrame": 508
+    },
+    {
+      "word": "African",
+      "start": 16.94,
+      "end": 17.33,
+      "startFrame": 508,
+      "endFrame": 520
+    },
+    {
+      "word": "fossils",
+      "start": 17.33,
+      "end": 17.72,
+      "startFrame": 520,
+      "endFrame": 532
+    },
+    {
+      "word": "changed",
+      "start": 17.72,
+      "end": 18.11,
+      "startFrame": 532,
+      "endFrame": 543
+    },
+    {
+      "word": "everything.",
+      "start": 18.11,
+      "end": 18.72,
+      "startFrame": 543,
+      "endFrame": 562
+    },
+    {
+      "word": "About",
+      "start": 18.82,
+      "end": 18.96,
+      "startFrame": 565,
+      "endFrame": 569
+    },
+    {
+      "word": "14",
+      "start": 19.08,
+      "end": 19.41,
+      "startFrame": 572,
+      "endFrame": 582
+    },
+    {
+      "word": "meters,",
+      "start": 19.41,
+      "end": 19.82,
+      "startFrame": 582,
+      "endFrame": 595
+    },
+    {
+      "word": "longer",
+      "start": 19.98,
+      "end": 20.29,
+      "startFrame": 599,
+      "endFrame": 609
+    },
+    {
+      "word": "than",
+      "start": 20.29,
+      "end": 20.54,
+      "startFrame": 609,
+      "endFrame": 616
+    },
+    {
+      "word": "T. rex.",
+      "start": 20.54,
+      "end": 21.08,
+      "startFrame": 616,
+      "endFrame": 632
+    },
+    {
+      "word": "But",
+      "start": 21.17,
+      "end": 21.25,
+      "startFrame": 635,
+      "endFrame": 638
+    },
+    {
+      "word": "look",
+      "start": 21.57,
+      "end": 21.57,
+      "startFrame": 647,
+      "endFrame": 647
+    },
+    {
+      "word": "at",
+      "start": 21.58,
+      "end": 21.69,
+      "startFrame": 647,
+      "endFrame": 651
+    },
+    {
+      "word": "that",
+      "start": 21.71,
+      "end": 21.98,
+      "startFrame": 651,
+      "endFrame": 659
+    },
+    {
+      "word": "head.",
+      "start": 21.98,
+      "end": 22.48,
+      "startFrame": 659,
+      "endFrame": 674
+    },
+    {
+      "word": "Hold",
+      "start": 22.52,
+      "end": 22.81,
+      "startFrame": 676,
+      "endFrame": 684
+    },
+    {
+      "word": "on,",
+      "start": 22.81,
+      "end": 23.12,
+      "startFrame": 684,
+      "endFrame": 694
+    },
+    {
+      "word": "that's",
+      "start": 23.12,
+      "end": 23.62,
+      "startFrame": 694,
+      "endFrame": 709
+    },
+    {
+      "word": "a",
+      "start": 23.62,
+      "end": 23.68,
+      "startFrame": 709,
+      "endFrame": 710
+    },
+    {
+      "word": "crocodile",
+      "start": 23.97,
+      "end": 24.43,
+      "startFrame": 719,
+      "endFrame": 733
+    },
+    {
+      "word": "snout.",
+      "start": 24.43,
+      "end": 24.97,
+      "startFrame": 733,
+      "endFrame": 749
+    },
+    {
+      "word": "Long,",
+      "start": 25.21,
+      "end": 25.66,
+      "startFrame": 756,
+      "endFrame": 770
+    },
+    {
+      "word": "narrow",
+      "start": 25.67,
+      "end": 26.23,
+      "startFrame": 770,
+      "endFrame": 787
+    },
+    {
+      "word": "jaws,",
+      "start": 26.23,
+      "end": 26.66,
+      "startFrame": 787,
+      "endFrame": 800
+    },
+    {
+      "word": "straight",
+      "start": 26.88,
+      "end": 27.21,
+      "startFrame": 806,
+      "endFrame": 816
+    },
+    {
+      "word": "cone-shaped",
+      "start": 27.35,
+      "end": 27.83,
+      "startFrame": 821,
+      "endFrame": 835
+    },
+    {
+      "word": "teeth",
+      "start": 27.96,
+      "end": 28.14,
+      "startFrame": 839,
+      "endFrame": 844
+    },
+    {
+      "word": "for",
+      "start": 28.2,
+      "end": 28.41,
+      "startFrame": 846,
+      "endFrame": 852
+    },
+    {
+      "word": "gripping",
+      "start": 28.41,
+      "end": 28.85,
+      "startFrame": 852,
+      "endFrame": 866
+    },
+    {
+      "word": "fish,",
+      "start": 29.06,
+      "end": 29.41,
+      "startFrame": 872,
+      "endFrame": 882
+    },
+    {
+      "word": "nostrils",
+      "start": 29.41,
+      "end": 29.98,
+      "startFrame": 882,
+      "endFrame": 899
+    },
+    {
+      "word": "set",
+      "start": 29.98,
+      "end": 30.19,
+      "startFrame": 899,
+      "endFrame": 906
+    },
+    {
+      "word": "back,",
+      "start": 30.19,
+      "end": 30.63,
+      "startFrame": 906,
+      "endFrame": 919
+    },
+    {
+      "word": "and",
+      "start": 30.63,
+      "end": 30.79,
+      "startFrame": 919,
+      "endFrame": 924
+    },
+    {
+      "word": "sail",
+      "start": 30.79,
+      "end": 31.02,
+      "startFrame": 924,
+      "endFrame": 931
+    },
+    {
+      "word": "spines",
+      "start": 31.02,
+      "end": 31.36,
+      "startFrame": 931,
+      "endFrame": 941
+    },
+    {
+      "word": "over",
+      "start": 31.36,
+      "end": 31.58,
+      "startFrame": 941,
+      "endFrame": 947
+    },
+    {
+      "word": "one",
+      "start": 31.59,
+      "end": 31.76,
+      "startFrame": 948,
+      "endFrame": 953
+    },
+    {
+      "word": "and",
+      "start": 31.76,
+      "end": 31.93,
+      "startFrame": 953,
+      "endFrame": 958
+    },
+    {
+      "word": "a",
+      "start": 31.93,
+      "end": 31.97,
+      "startFrame": 958,
+      "endFrame": 959
+    },
+    {
+      "word": "half",
+      "start": 31.99,
+      "end": 32.21,
+      "startFrame": 960,
+      "endFrame": 966
+    },
+    {
+      "word": "meters",
+      "start": 32.21,
+      "end": 32.51,
+      "startFrame": 966,
+      "endFrame": 975
+    },
+    {
+      "word": "tall.",
+      "start": 32.55,
+      "end": 32.81,
+      "startFrame": 976,
+      "endFrame": 984
+    },
+    {
+      "word": "Whoa,",
+      "start": 33.04,
+      "end": 33.6,
+      "startFrame": 991,
+      "endFrame": 1008
+    },
+    {
+      "word": "giant",
+      "start": 33.61,
+      "end": 34.13,
+      "startFrame": 1008,
+      "endFrame": 1024
+    },
+    {
+      "word": "river",
+      "start": 34.13,
+      "end": 34.65,
+      "startFrame": 1024,
+      "endFrame": 1040
+    },
+    {
+      "word": "monster!",
+      "start": 34.65,
+      "end": 35.56,
+      "startFrame": 1040,
+      "endFrame": 1067
+    },
+    {
+      "word": "So",
+      "start": 35.81,
+      "end": 35.83,
+      "startFrame": 1074,
+      "endFrame": 1075
+    },
+    {
+      "word": "it",
+      "start": 35.83,
+      "end": 35.94,
+      "startFrame": 1075,
+      "endFrame": 1078
+    },
+    {
+      "word": "chased",
+      "start": 35.94,
+      "end": 36.24,
+      "startFrame": 1078,
+      "endFrame": 1087
+    },
+    {
+      "word": "fish",
+      "start": 36.34,
+      "end": 36.52,
+      "startFrame": 1090,
+      "endFrame": 1096
+    },
+    {
+      "word": "underwater?",
+      "start": 36.52,
+      "end": 37.16,
+      "startFrame": 1096,
+      "endFrame": 1115
+    },
+    {
+      "word": "That's",
+      "start": 37.38,
+      "end": 37.66,
+      "startFrame": 1121,
+      "endFrame": 1130
+    },
+    {
+      "word": "the",
+      "start": 37.66,
+      "end": 37.84,
+      "startFrame": 1130,
+      "endFrame": 1135
+    },
+    {
+      "word": "debate.",
+      "start": 37.85,
+      "end": 38.25,
+      "startFrame": 1136,
+      "endFrame": 1148
+    },
+    {
+      "word": "Its",
+      "start": 38.47,
+      "end": 38.62,
+      "startFrame": 1154,
+      "endFrame": 1159
+    },
+    {
+      "word": "hind",
+      "start": 38.72,
+      "end": 38.91,
+      "startFrame": 1162,
+      "endFrame": 1167
+    },
+    {
+      "word": "legs",
+      "start": 38.91,
+      "end": 39.19,
+      "startFrame": 1167,
+      "endFrame": 1176
+    },
+    {
+      "word": "were",
+      "start": 39.2,
+      "end": 39.47,
+      "startFrame": 1176,
+      "endFrame": 1184
+    },
+    {
+      "word": "weirdly",
+      "start": 39.52,
+      "end": 39.98,
+      "startFrame": 1186,
+      "endFrame": 1199
+    },
+    {
+      "word": "short.",
+      "start": 40,
+      "end": 40.37,
+      "startFrame": 1200,
+      "endFrame": 1211
+    },
+    {
+      "word": "Some",
+      "start": 40.74,
+      "end": 40.9,
+      "startFrame": 1222,
+      "endFrame": 1227
+    },
+    {
+      "word": "argued",
+      "start": 40.9,
+      "end": 41.28,
+      "startFrame": 1227,
+      "endFrame": 1238
+    },
+    {
+      "word": "it",
+      "start": 41.34,
+      "end": 41.42,
+      "startFrame": 1240,
+      "endFrame": 1243
+    },
+    {
+      "word": "walked",
+      "start": 41.42,
+      "end": 41.81,
+      "startFrame": 1243,
+      "endFrame": 1254
+    },
+    {
+      "word": "on",
+      "start": 41.81,
+      "end": 41.87,
+      "startFrame": 1254,
+      "endFrame": 1256
+    },
+    {
+      "word": "all",
+      "start": 42.01,
+      "end": 42.13,
+      "startFrame": 1260,
+      "endFrame": 1264
+    },
+    {
+      "word": "fours,",
+      "start": 42.13,
+      "end": 42.48,
+      "startFrame": 1264,
+      "endFrame": 1274
+    },
+    {
+      "word": "though",
+      "start": 42.48,
+      "end": 42.86,
+      "startFrame": 1274,
+      "endFrame": 1286
+    },
+    {
+      "word": "newer",
+      "start": 42.86,
+      "end": 43.17,
+      "startFrame": 1286,
+      "endFrame": 1295
+    },
+    {
+      "word": "models",
+      "start": 43.17,
+      "end": 43.43,
+      "startFrame": 1295,
+      "endFrame": 1303
+    },
+    {
+      "word": "balance",
+      "start": 43.56,
+      "end": 43.99,
+      "startFrame": 1307,
+      "endFrame": 1320
+    },
+    {
+      "word": "it",
+      "start": 43.99,
+      "end": 44.11,
+      "startFrame": 1320,
+      "endFrame": 1323
+    },
+    {
+      "word": "on",
+      "start": 44.11,
+      "end": 44.19,
+      "startFrame": 1323,
+      "endFrame": 1326
+    },
+    {
+      "word": "two.",
+      "start": 44.25,
+      "end": 44.64,
+      "startFrame": 1328,
+      "endFrame": 1339
+    },
+    {
+      "word": "Then,",
+      "start": 44.71,
+      "end": 45.03,
+      "startFrame": 1341,
+      "endFrame": 1351
+    },
+    {
+      "word": "in",
+      "start": 45.23,
+      "end": 45.23,
+      "startFrame": 1357,
+      "endFrame": 1357
+    },
+    {
+      "word": "2020,",
+      "start": 45.24,
+      "end": 46.16,
+      "startFrame": 1357,
+      "endFrame": 1385
+    },
+    {
+      "word": "researchers",
+      "start": 46.45,
+      "end": 47,
+      "startFrame": 1394,
+      "endFrame": 1410
+    },
+    {
+      "word": "found",
+      "start": 47.09,
+      "end": 47.41,
+      "startFrame": 1413,
+      "endFrame": 1422
+    },
+    {
+      "word": "the",
+      "start": 47.52,
+      "end": 47.61,
+      "startFrame": 1426,
+      "endFrame": 1428
+    },
+    {
+      "word": "tail.",
+      "start": 47.7,
+      "end": 48.04,
+      "startFrame": 1431,
+      "endFrame": 1441
+    },
+    {
+      "word": "Tall",
+      "start": 48.33,
+      "end": 48.53,
+      "startFrame": 1450,
+      "endFrame": 1456
+    },
+    {
+      "word": "spines,",
+      "start": 48.53,
+      "end": 49.09,
+      "startFrame": 1456,
+      "endFrame": 1473
+    },
+    {
+      "word": "top",
+      "start": 49.1,
+      "end": 49.32,
+      "startFrame": 1473,
+      "endFrame": 1480
+    },
+    {
+      "word": "and",
+      "start": 49.32,
+      "end": 49.54,
+      "startFrame": 1480,
+      "endFrame": 1486
+    },
+    {
+      "word": "bottom,",
+      "start": 49.54,
+      "end": 50.05,
+      "startFrame": 1486,
+      "endFrame": 1502
+    },
+    {
+      "word": "shaped",
+      "start": 50.34,
+      "end": 50.56,
+      "startFrame": 1510,
+      "endFrame": 1517
+    },
+    {
+      "word": "like",
+      "start": 50.56,
+      "end": 50.68,
+      "startFrame": 1517,
+      "endFrame": 1520
+    },
+    {
+      "word": "a",
+      "start": 50.85,
+      "end": 50.92,
+      "startFrame": 1526,
+      "endFrame": 1528
+    },
+    {
+      "word": "paddle.",
+      "start": 50.92,
+      "end": 51.52,
+      "startFrame": 1528,
+      "endFrame": 1546
+    },
+    {
+      "word": "Boom!",
+      "start": 51.74,
+      "end": 52.03,
+      "startFrame": 1552,
+      "endFrame": 1561
+    },
+    {
+      "word": "Case",
+      "start": 52.3,
+      "end": 52.44,
+      "startFrame": 1569,
+      "endFrame": 1573
+    },
+    {
+      "word": "closed!",
+      "start": 52.44,
+      "end": 52.93,
+      "startFrame": 1573,
+      "endFrame": 1588
+    },
+    {
+      "word": "Underwater",
+      "start": 53.26,
+      "end": 53.75,
+      "startFrame": 1598,
+      "endFrame": 1613
+    },
+    {
+      "word": "shark",
+      "start": 53.78,
+      "end": 54.07,
+      "startFrame": 1613,
+      "endFrame": 1622
+    },
+    {
+      "word": "dino!",
+      "start": 54.07,
+      "end": 54.31,
+      "startFrame": 1622,
+      "endFrame": 1629
+    },
+    {
+      "word": "Not",
+      "start": 54.55,
+      "end": 54.75,
+      "startFrame": 1637,
+      "endFrame": 1643
+    },
+    {
+      "word": "quite.",
+      "start": 54.75,
+      "end": 55.33,
+      "startFrame": 1643,
+      "endFrame": 1660
+    },
+    {
+      "word": "Other",
+      "start": 55.56,
+      "end": 55.8,
+      "startFrame": 1667,
+      "endFrame": 1674
+    },
+    {
+      "word": "studies",
+      "start": 55.8,
+      "end": 56.25,
+      "startFrame": 1674,
+      "endFrame": 1688
+    },
+    {
+      "word": "say",
+      "start": 56.25,
+      "end": 56.43,
+      "startFrame": 1688,
+      "endFrame": 1693
+    },
+    {
+      "word": "it",
+      "start": 56.48,
+      "end": 56.56,
+      "startFrame": 1694,
+      "endFrame": 1697
+    },
+    {
+      "word": "likely",
+      "start": 56.56,
+      "end": 56.94,
+      "startFrame": 1697,
+      "endFrame": 1708
+    },
+    {
+      "word": "wasn't",
+      "start": 56.94,
+      "end": 57.31,
+      "startFrame": 1708,
+      "endFrame": 1719
+    },
+    {
+      "word": "a",
+      "start": 57.31,
+      "end": 57.37,
+      "startFrame": 1719,
+      "endFrame": 1721
+    },
+    {
+      "word": "fast",
+      "start": 57.37,
+      "end": 57.6,
+      "startFrame": 1721,
+      "endFrame": 1728
+    },
+    {
+      "word": "swimmer.",
+      "start": 57.65,
+      "end": 58.12,
+      "startFrame": 1730,
+      "endFrame": 1744
+    },
+    {
+      "word": "More",
+      "start": 58.19,
+      "end": 58.42,
+      "startFrame": 1746,
+      "endFrame": 1753
+    },
+    {
+      "word": "like",
+      "start": 58.42,
+      "end": 58.7,
+      "startFrame": 1753,
+      "endFrame": 1761
+    },
+    {
+      "word": "a",
+      "start": 58.71,
+      "end": 58.72,
+      "startFrame": 1761,
+      "endFrame": 1762
+    },
+    {
+      "word": "giant",
+      "start": 58.79,
+      "end": 59.12,
+      "startFrame": 1764,
+      "endFrame": 1774
+    },
+    {
+      "word": "heron,",
+      "start": 59.19,
+      "end": 59.54,
+      "startFrame": 1776,
+      "endFrame": 1786
+    },
+    {
+      "word": "wading",
+      "start": 59.85,
+      "end": 60.16,
+      "startFrame": 1796,
+      "endFrame": 1805
+    },
+    {
+      "word": "the",
+      "start": 60.16,
+      "end": 60.31,
+      "startFrame": 1805,
+      "endFrame": 1809
+    },
+    {
+      "word": "shallows",
+      "start": 60.31,
+      "end": 60.71,
+      "startFrame": 1809,
+      "endFrame": 1821
+    },
+    {
+      "word": "and",
+      "start": 60.71,
+      "end": 60.86,
+      "startFrame": 1821,
+      "endFrame": 1826
+    },
+    {
+      "word": "snapping",
+      "start": 60.86,
+      "end": 61.26,
+      "startFrame": 1826,
+      "endFrame": 1838
+    },
+    {
+      "word": "up",
+      "start": 61.37,
+      "end": 61.37,
+      "startFrame": 1841,
+      "endFrame": 1841
+    },
+    {
+      "word": "fish.",
+      "start": 61.38,
+      "end": 61.59,
+      "startFrame": 1841,
+      "endFrame": 1848
+    },
+    {
+      "word": "Wait,",
+      "start": 61.84,
+      "end": 62.31,
+      "startFrame": 1855,
+      "endFrame": 1869
+    },
+    {
+      "word": "so",
+      "start": 62.41,
+      "end": 62.49,
+      "startFrame": 1872,
+      "endFrame": 1875
+    },
+    {
+      "word": "river",
+      "start": 62.49,
+      "end": 62.95,
+      "startFrame": 1875,
+      "endFrame": 1889
+    },
+    {
+      "word": "shark",
+      "start": 62.98,
+      "end": 63.36,
+      "startFrame": 1889,
+      "endFrame": 1901
+    },
+    {
+      "word": "or",
+      "start": 63.46,
+      "end": 63.59,
+      "startFrame": 1904,
+      "endFrame": 1908
+    },
+    {
+      "word": "giant",
+      "start": 63.59,
+      "end": 64.05,
+      "startFrame": 1908,
+      "endFrame": 1922
+    },
+    {
+      "word": "wading",
+      "start": 64.05,
+      "end": 64.7,
+      "startFrame": 1922,
+      "endFrame": 1941
+    },
+    {
+      "word": "bird?",
+      "start": 64.7,
+      "end": 65.4,
+      "startFrame": 1941,
+      "endFrame": 1962
+    },
+    {
+      "word": "Honestly?",
+      "start": 65.53,
+      "end": 65.96,
+      "startFrame": 1966,
+      "endFrame": 1979
+    },
+    {
+      "word": "Check",
+      "start": 66.07,
+      "end": 66.1,
+      "startFrame": 1982,
+      "endFrame": 1983
+    },
+    {
+      "word": "back",
+      "start": 66.47,
+      "end": 66.57,
+      "startFrame": 1994,
+      "endFrame": 1997
+    },
+    {
+      "word": "next",
+      "start": 66.64,
+      "end": 66.89,
+      "startFrame": 1999,
+      "endFrame": 2007
+    },
+    {
+      "word": "year.",
+      "start": 66.89,
+      "end": 67.19,
+      "startFrame": 2007,
+      "endFrame": 2016
+    },
+    {
+      "word": "Spinosaurus",
+      "start": 67.46,
+      "end": 68.53,
+      "startFrame": 2024,
+      "endFrame": 2056
+    },
+    {
+      "word": "never",
+      "start": 68.53,
+      "end": 69.06,
+      "startFrame": 2056,
+      "endFrame": 2072
+    },
+    {
+      "word": "stays",
+      "start": 69.06,
+      "end": 69.16,
+      "startFrame": 2072,
+      "endFrame": 2075
+    },
+    {
+      "word": "still.",
+      "start": 69.47,
+      "end": 69.47,
+      "startFrame": 2084,
+      "endFrame": 2084
+    }
+  ]
+}

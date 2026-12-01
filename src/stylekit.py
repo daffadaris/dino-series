@@ -256,7 +256,7 @@ def restyle_svg(src, render, *, head_extra="", after=None):
             own = [] if gid else bucket
             for c in el: walk(c, p, gid or part, own)
             if gid and after:
-                inner = next((c.get("transform", "") for c in el if c.tag == NS + "g"), "")
+                inner = el[0].get("transform", "") if len(el) == 1 and el[0].tag == NS + "g" else ""
                 m = re.fullmatch(r"translate\((-?[\d.]+) (-?[\d.]+)\)", inner)
                 pivot = (-float(m[1]), -float(m[2])) if m else None
                 extra = after(gid, own, pivot)

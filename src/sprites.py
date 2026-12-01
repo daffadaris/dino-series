@@ -10,6 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 W, H = 1600, 896
 OUT = ROOT / "public" / "sprites"
 CARDS, CARD_SCALE = ["hell-creek-ferns", "hell-creek-fan-palm", "hell-creek-broadleaf-tree", "hell-creek-dawn-redwood",
+                     "bahariya-tidal-mud-bank", "bahariya-weichselia-fern",
                      "any-habitat-boulder", "any-habitat-pebbles", "any-habitat-cloud"], 3   # 300x400 cards -> 900x1200
 
 # CSS pose overrides per class prefix. Moving parts pivot at their joint (transform-origin 0 0), so a rotation is about the joint.
@@ -67,6 +68,9 @@ MOVE = {
                                 "#leg-near{{transform:rotate(13deg)}}#leg-far{{transform:rotate(-10deg)}}"),
     "pachycephalosaurus": ("headbutt", "#act{{transform:translateX(26px)}}.{p}-head{{transform:rotate(15deg)}}"
                                        ".{p}-tail{{transform:rotate(5deg)}}"),
+    "spinosaurus": ("strike", "#act{{transform:translateX(12px)}}.{p}-neck{{transform:rotate(12deg)}}"
+                              ".{p}-neck-2{{transform:rotate(6deg)}}.{p}-head{{transform:rotate(6deg)}}"
+                              ".{p}-jaw{{transform:rotate(18deg)}}.{p}-tail{{transform:rotate(-4deg)}}"),
     "paleontologist": ("eureka", "#act{{transform:translateY(-44px)}}.{p}-arm-near{{transform:rotate(-87deg)}}"
                                  ".{p}-forearm-near{{transform:rotate(52deg)}}.{p}-head{{transform:rotate(-8deg)}}.{p}-tail{{transform:rotate(-14deg)}}"
                                  "#leg-near{{transform:rotate(-18deg)}}#leg-far{{transform:rotate(14deg)}}"
@@ -75,11 +79,21 @@ MOVE = {
                          ".{p}-forearm-near{{transform:rotate(26deg)}}.{p}-head{{transform:rotate(-6deg)}}"
                          ".{p}-mouth-smile{{opacity:0}}.{p}-mouth-open{{opacity:1}}"),
 }
+EXTRA_POSES = {
+    # 2014 quadrupedal hypothesis pose (Ibrahim et al. 2014): pivots about ground line so feet stay planted and arms reach the ground.
+    "spinosaurus": {
+        "quadruped": "#act{{transform:rotate(18deg)}}.{p}-neck{{transform:rotate(-14deg)}}"
+                     ".{p}-neck-2{{transform:rotate(-10deg)}}.{p}-head{{transform:rotate(-8deg)}}"
+                     "#arm-near{{transform:rotate(14deg)}}#arm-far{{transform:rotate(22deg)}}"
+                     "#leg-near{{transform:rotate(-16deg)}}#leg-far{{transform:rotate(-24deg)}}"
+                     ".{p}-tail{{transform:rotate(-15deg)}}",
+    },
+}
 POSES = ["default", *EMOTIONS, "walk"]
 # limbs drawn without a pivot wrapper: rotate them about the top centre of their own box instead of the page origin
 NO_PIVOT = {"trex": "#leg-near,#leg-far", "pachycephalosaurus": "#leg-near,#leg-far,#arm-near,#arm-far"}
 SPECIES = {"trex": ("tr", "arm", POSES), "triceratops": ("tri", "foreleg", POSES), "pachycephalosaurus": ("pch", "arm", POSES),
-           "paleontologist": ("pal", "arm", POSES), "skeptic": ("skp", "arm", POSES)}
+           "spinosaurus": ("spn", "arm", POSES), "paleontologist": ("pal", "arm", POSES), "skeptic": ("skp", "arm", POSES)}
 
 
 def browser():
@@ -118,14 +132,22 @@ def main(names):
     exe = browser()
     with tempfile.TemporaryDirectory() as t:
         tmp = pathlib.Path(t)
-        for sp in names or SPECIES:
+        want_scenery = (not names) or ("scenery" in names)
+        sp_names = [n for n in names if n != "scenery"] if names else list(SPECIES)
+        for sp in sp_names:
             p, fore, poses = SPECIES[sp]
             move, move_css = MOVE[sp]
-            for pose in poses + [move]:
-                css = move_css.format(p=p, fore=fore) if pose == move else pose_css(sp, pose)
+            extras = EXTRA_POSES.get(sp, {})
+            for pose in poses + [move] + list(extras):
+                if pose == move:
+                    css = move_css.format(p=p, fore=fore)
+                elif pose in extras:
+                    css = extras[pose].format(p=p, fore=fore)
+                else:
+                    css = pose_css(sp, pose)
                 if sp in NO_PIVOT: css = NO_PIVOT[sp] + "{transform-box:fill-box;transform-origin:50% 0}" + css
                 shoot(exe, posed(sp, pose, css), OUT / sp / f"{pose}.png", W, H, tmp)
-        if not names:
+        if want_scenery:
             w, h = 300 * CARD_SCALE, 400 * CARD_SCALE
             for card in CARDS:
                 src = (ROOT / "svg" / "scenery" / f"{card}.svg").read_text(encoding="utf-8")

@@ -16,7 +16,7 @@ type SpeciesCfg = {
   poses: readonly string[];
 };
 
-const SPECIES: Record<'trex' | 'triceratops' | 'paleontologist' | 'skeptic', SpeciesCfg> = {
+const SPECIES: Record<'trex' | 'triceratops' | 'spinosaurus' | 'paleontologist' | 'skeptic', SpeciesCfg> = {
   trex: {
     length: 12, span: [31.5, 916.3], ground: 514, stride: 1.9,
     poses: ['default', 'blink', 'mouth', 'happy', 'angry', 'sad', 'surprised', 'scared', 'smug', 'walk', 'roaring'],
@@ -24,6 +24,10 @@ const SPECIES: Record<'trex' | 'triceratops' | 'paleontologist' | 'skeptic', Spe
   triceratops: {
     length: 8.5, span: [142.1, 955.8], ground: 514, stride: 1.4,
     poses: ['default', 'blink', 'mouth', 'happy', 'angry', 'sad', 'surprised', 'scared', 'smug', 'walk', 'charging'],
+  },
+  spinosaurus: {
+    length: 14, span: [70.0, 858.1], ground: 515.6, stride: 1.7,
+    poses: ['default', 'blink', 'mouth', 'happy', 'angry', 'sad', 'surprised', 'scared', 'smug', 'walk', 'strike', 'quadruped'],
   },
   paleontologist: {
     height: 2.25, top: 142, cx: 504, ground: 514, stride: 0.72,
@@ -190,7 +194,7 @@ export const CutoutActor: React.FC<ActorSpec & { camPos: THREE.Vector3 }> = ({
     if (frame - t < 4 && t > 0) blink = true;
   }
 
-  const heroPose = rawBase === 'roaring' || rawBase === 'charging' || rawBase === 'eureka' || rawBase === 'point';
+  const heroPose = rawBase === 'roaring' || rawBase === 'charging' || rawBase === 'strike' || rawBase === 'quadruped' || rawBase === 'eureka' || rawBase === 'point';
   let pose = rawBase;
   if (isWalking && (rawBase === 'default' || rawBase === 'walk')) {
     pose = walkSpriteOn ? 'walk' : 'default';

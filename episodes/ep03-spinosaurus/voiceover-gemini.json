@@ -1,0 +1,80 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "speakers": [
+    {
+      "speaker": "Skeptic",
+      "voice": "Puck"
+    },
+    {
+      "speaker": "Paleontologist",
+      "voice": "Charon"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "Skeptic",
+      "style": "cocky, relaxed, amused; unhurried opening, dismissive scoff before 'Easy'",
+      "text": "Spinosaurus? <pff> Easy. Just a bigger T. rex with a sail."
+    },
+    {
+      "speaker": "Paleontologist",
+      "style": "calm, dry, gently amused; crisp enumeration on First and Second",
+      "text": "Not even close. <short pause> First, they lived about thirty million years apart. Second, scientists keep rewriting what it even looked like."
+    },
+    {
+      "speaker": "Skeptic",
+      "style": "startled, quick rising pitch, genuinely puzzled",
+      "text": "<gasp> Wait—why? Don't we have a skeleton?"
+    },
+    {
+      "speaker": "Paleontologist",
+      "style": "matter-of-fact, slightly solemn on 1944, then brightening with intrigue toward the head",
+      "text": "The first one was destroyed in nineteen forty-four. <short pause> Newer North African fossils changed everything. About fourteen meters—longer than T. rex—but look at that head."
+    },
+    {
+      "speaker": "Skeptic",
+      "style": "slowing down, squinting disbelief, half-laughing realization",
+      "text": "Hold on... that's a crocodile snout."
+    },
+    {
+      "speaker": "Paleontologist",
+      "style": "confident, brisk visual-tour delivery, each anatomical feature landing clearly",
+      "text": "Long, narrow jaws, straight cone-shaped teeth for gripping fish, nostrils set back, and sail spines over one-and-a-half meters tall."
+    },
+    {
+      "speaker": "Skeptic",
+      "style": "impressed, hyped up, jumping eagerly to a conclusion",
+      "text": "Whoa—giant river monster! So it chased fish underwater?"
+    },
+    {
+      "speaker": "Paleontologist",
+      "style": "measured, intrigued, steady explanatory pace with subtle emphasis on the contrast",
+      "text": "That's the debate. <short pause> Its hind legs were weirdly short—some argued it walked on all fours, though newer models balance it on two."
+    },
+    {
+      "speaker": "Paleontologist",
+      "style": "building suspense, leaning in on 'twenty-twenty', punchy reveal on 'paddle'",
+      "text": "Then in twenty-twenty, researchers found the tail... tall spines top and bottom, shaped like a paddle."
+    },
+    {
+      "speaker": "Skeptic",
+      "style": "triumphant, loud, celebratory mic-drop energy",
+      "text": "Boom! Case closed! Underwater shark-dino!"
+    },
+    {
+      "speaker": "Paleontologist",
+      "style": "dry, amused pump-the-brakes tone, vivid and conversational on 'giant heron'",
+      "text": "Not quite. <short pause> Other studies say it likely wasn't a fast swimmer—more like a giant heron, wading the shallows and snapping up fish."
+    },
+    {
+      "speaker": "Skeptic",
+      "style": "deflated, exasperated, bewildered pause after 'Wait'",
+      "text": "Wait... so river shark, or giant wading bird?"
+    },
+    {
+      "speaker": "Paleontologist",
+      "style": "warm, knowing chuckle, relaxed mic-drop close",
+      "text": "<chuckle> Honestly? Check back next year. Spinosaurus never stays still."
+    }
+  ]
+}

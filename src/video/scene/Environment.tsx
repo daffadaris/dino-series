@@ -37,17 +37,19 @@ function painterly(seed: string, base: string, tones: string[], dabs: number, cr
   return tex;
 }
 
-// Hell Creek cards from src/sprites.py (900x1200 PNGs). [drawn height in metres, content top px, ground px], measured
+// Scenery cards from src/sprites.py (900x1200 PNGs). [drawn height in metres, content top px, ground px], measured
 // from each PNG's alpha, so the plane is sized by what is drawn and its ground line sits on y = 0.
 const CARD_H = {
   'hell-creek-ferns': [1.4, 946, 1153], 'hell-creek-fan-palm': [6, 479, 1142], 'hell-creek-broadleaf-tree': [11, 543, 1142],
   'hell-creek-dawn-redwood': [14, 571, 1141], 'any-habitat-boulder': [1.8, 952, 1142],
+  'bahariya-weichselia-fern': [4.8, 481, 1143], 'bahariya-tidal-mud-bank': [0.55, 1091, 1143],
 } as const;
 type Card = keyof typeof CARD_H;
 type Placed = [Card, number, number]; // card, x, z
+export type Habitat = 'hell-creek' | 'bahariya';
 
 // Hand-placed set dressing around the face-off clearing (x ~0) and the fossil spot (x 12-17), plus foreground ferns on the camera glide paths for DoF parallax.
-const SET: Placed[] = [
+const SET_HELL_CREEK: Placed[] = [
   ['hell-creek-dawn-redwood', -22, -14], ['hell-creek-broadleaf-tree', -12, -12], ['hell-creek-fan-palm', -18, -6],
   ['hell-creek-ferns', -12.5, 1.8], ['hell-creek-ferns', -7.2, 2.2], ['any-habitat-boulder', -9, -4],
   ['hell-creek-ferns', -6, 9.5], ['hell-creek-ferns', -3.6, 8.6], ['hell-creek-fan-palm', -7, 11],
@@ -57,13 +59,25 @@ const SET: Placed[] = [
   ['any-habitat-boulder', 29, -3], ['hell-creek-broadleaf-tree', 34, -6],
   ['hell-creek-broadleaf-tree', -16, 15], ['hell-creek-fan-palm', 13, 12], ['hell-creek-ferns', 1, 13], ['hell-creek-ferns', 6.5, 14.5],
 ];
-const RIVER_Z = -9;
+
+// Bahariya Formation mangrove coast: tidal channels, mud banks and Weichselia ferns framing the riverbank (x ~0) and scale spot (x 16-26).
+const SET_BAHARIYA: Placed[] = [
+  ['bahariya-weichselia-fern', -16, -12], ['bahariya-weichselia-fern', -11, -9], ['bahariya-weichselia-fern', -14, -3],
+  ['bahariya-tidal-mud-bank', -10, -4.5], ['any-habitat-boulder', -10.5, -2.5], ['bahariya-weichselia-fern', -9.2, 1.8],
+  ['bahariya-weichselia-fern', -6.8, 9.2], ['bahariya-tidal-mud-bank', -4.2, 8.2],
+  ['bahariya-weichselia-fern', -3, -15], ['bahariya-weichselia-fern', 5, -15.5], ['bahariya-weichselia-fern', 11.5, -11],
+  ['bahariya-tidal-mud-bank', 3.5, -5.8], ['bahariya-tidal-mud-bank', 9.2, -4.6], ['any-habitat-boulder', 10.2, 1.5],
+  ['bahariya-weichselia-fern', 11.8, 3.4], ['bahariya-weichselia-fern', 13.5, -12],
+  ['bahariya-weichselia-fern', 29, -11], ['bahariya-weichselia-fern', 32, -4], ['bahariya-tidal-mud-bank', 27.5, -5.5],
+  ['any-habitat-boulder', 30, 1.0], ['bahariya-weichselia-fern', 28.5, 4.2], ['bahariya-weichselia-fern', 15.0, 9.5],
+  ['bahariya-weichselia-fern', 6.2, 12.8], ['bahariya-tidal-mud-bank', 1.5, 11.2],
+];
 
 const FoliageCard: React.FC<{ tex: THREE.Texture; card: Card; x: number; z: number; camPos: THREE.Vector3; t: number }> = ({ tex, card, x, z, camPos, t }) => {
   const [m, top, ground] = CARD_H[card];
   const h = (m * 1200) / (ground - top), w = h * 0.75;
   const depth = useMemo(() => new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 }), [tex]);
-  const sway = card === 'any-habitat-boulder' ? 0 : Math.sin(t * 1.9 + x * 0.7) * 0.045;
+  const sway = card === 'any-habitat-boulder' || card === 'bahariya-tidal-mud-bank' ? 0 : Math.sin(t * 1.9 + x * 0.7) * 0.045;
   return (
     <group position={[x, 0, z]} rotation={[0, Math.atan2(camPos.x - x, camPos.z - z), 0]}>
       <mesh rotation={[0, 0, sway]}>
@@ -76,7 +90,9 @@ const FoliageCard: React.FC<{ tex: THREE.Texture; card: Card; x: number; z: numb
   );
 };
 
-export const Environment: React.FC<{ camPos: THREE.Vector3; focus: THREE.Vector3; light: Lighting }> = ({ camPos, focus, light }) => {
+export const Environment: React.FC<{ camPos: THREE.Vector3; focus: THREE.Vector3; light: Lighting; habitat?: Habitat }> = ({
+  camPos, focus, light, habitat = 'hell-creek',
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -84,16 +100,25 @@ export const Environment: React.FC<{ camPos: THREE.Vector3; focus: THREE.Vector3
   const cardTex = useLoader(THREE.TextureLoader, cards.map((c) => staticFile(`sprites/scenery/${c}.png`)));
   useMemo(() => cardTex.forEach((x) => { x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; }), [cardTex]);
 
+  const isBahariya = habitat === 'bahariya';
+  const set = isBahariya ? SET_BAHARIYA : SET_HELL_CREEK;
+  const riverZ = isBahariya ? -8.5 : -9;
+  const riverW = isBahariya ? 10 : 5;
+
   const ground = useMemo(() => {
-    const tex = painterly('ground', '#7d7a52', ['#6a6b45', '#8f845c', '#5f6e48', '#9a8d68'], 520, 10);
+    const tex = isBahariya
+      ? painterly('ground-bahariya', '#948360', ['#82724f', '#a69671', '#74674a', '#b0a07a'], 520, 12)
+      : painterly('ground', '#7d7a52', ['#6a6b45', '#8f845c', '#5f6e48', '#9a8d68'], 520, 10);
     tex.repeat.set(24, 24);
     return tex;
-  }, []);
+  }, [isBahariya]);
   const water = useMemo(() => {
-    const tex = painterly('water', '#4d7f95', ['#5f95a8', '#3f6f86', '#7fb1bd', '#4a7a8c'], 380, 0);
+    const tex = isBahariya
+      ? painterly('water-bahariya', '#457b8c', ['#578fa0', '#386a7b', '#74a8b5', '#427585'], 420, 0)
+      : painterly('water', '#4d7f95', ['#5f95a8', '#3f6f86', '#7fb1bd', '#4a7a8c'], 380, 0);
     tex.repeat.set(16, 2);
     return tex;
-  }, []);
+  }, [isBahariya]);
   const rock = useMemo(() => painterly('rock', '#8c7e74', ['#7a6d64', '#9e8f82', '#6a7459', '#b2a392'], 420, 28), []);
   water.offset.x = (t * 0.08) % 1;
 
@@ -112,8 +137,8 @@ export const Environment: React.FC<{ camPos: THREE.Vector3; focus: THREE.Vector3
         <planeGeometry args={[240, 240]} />
         <meshStandardMaterial map={ground} roughness={0.95} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, RIVER_Z]} receiveShadow>
-        <planeGeometry args={[240, 5]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, riverZ]} receiveShadow>
+        <planeGeometry args={[240, riverW]} />
         <meshStandardMaterial map={water} roughness={0.25} metalness={0.1} />
       </mesh>
       {[[-6.5, -6.5, 1.1], [14, -5.5, 1.4], [21, 4.5, 0.8], [-5.5, 3.2, 0.7]].map(([x, z, s], i) => (
@@ -122,7 +147,7 @@ export const Environment: React.FC<{ camPos: THREE.Vector3; focus: THREE.Vector3
           <meshStandardMaterial map={rock} roughness={0.9} flatShading />
         </mesh>
       ))}
-      {SET.map(([card, x, z], i) => (
+      {set.map(([card, x, z], i) => (
         <FoliageCard key={i} tex={cardTex[cards.indexOf(card)]} card={card} x={x} z={z} camPos={camPos} t={t} />
       ))}
       <points geometry={moteGeo}>

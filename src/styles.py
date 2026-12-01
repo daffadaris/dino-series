@@ -529,7 +529,7 @@ def bauhaus(sp):
 def explainer(sp):
     src = (ROOT / "svg" / f"{sp}-animated.svg").read_text(encoding="utf-8")
     c = re.search(r'class="([\w]+)-eyelid"', src)[1]
-    eyes = [(float(x) - 0.4, float(y), 2 * float(r)) for x, y, r in re.findall(rf'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" fill="{PUPIL}"', src)]
+    eyes = [(float(x) - 0.4, float(y), 2 * float(r)) for x, y, r in re.findall(rf'<circle cx="(-?[\d.]+)" cy="(-?[\d.]+)" r="([\d.]+)" fill="{PUPIL}"', src)]
     found, skin = {}, {}
 
     def eye_of(polys):

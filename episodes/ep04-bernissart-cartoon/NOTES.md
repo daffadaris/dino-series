@@ -1,0 +1,16 @@
+# ep04 Bernissart cartoon short: progress notes
+- 2026-11-29 script v2 approved ("just do it"). Voice: Charon, raw 72.1 s -> prepped 59.78 s (4.01 wps). words.json hand-fixed (numerals as captions).
+- Code: src/video/bernissart/ (copied from shorts/src/videos/pisa), composition BernissartShort in src/video/Root.tsx. Voice at public/bernissart/voiceover.wav.
+- Installed @react-three/postprocessing 3.0.4 + postprocessing 6.39.6 (exact) in dino-series.
+- story.ts written: 29 shots, 4 sets (mine/yard/hall/cellar at PLACE offsets), EV event frames, glassAt, KICKS at drop/bottleCrack/apart/bomb.
+- Stills: REMOTION_TMP=D:/remotion-tmp node scripts/bridge-stills.mjs out/bernissart/x_ <frames> 0.5
+- audio/ copied from shorts/pisa-tower/audio; timeline.py now parses bernissart story.ts (29 shots, 12 xfades, EV, KICKS 940/1182/1311/1687). sfx.py/music.py/mix.py still Pisa: rewrite after the cast is done.
+- Project rule (dino-series CLAUDE.md): stills of every shot, then a half-res draft to the user, master only after approval.
+- Agents running (Sonnet): world (sets) and cast (characters + skeleton cards), separate files.
+- 2026-11-30 stills rounds s1-s3 (out/bernissart/s1..s3, sheets sent). Mine de-purpled, framing fixed, cellar glow shrunk.
+- Mix done: -14 LUFS-ish, -1.2 dBTP, LRA 2.0, exact 60.2 s (audio/mix.wav).
+- Half-res draft rendering -> out/bernissart/draft.mp4 (bundle taken before the Codex fixes).
+- Codex review (session 01a22850-f671-7282-a726-492ccb799b4e): 8 findings. Fixed myself: roll keys keep the push-in (story.ts). Sent to world agent: shared TONE/CHAR uniforms across crossfade canvases, dispose of shared geometry, cellar crate. Sent to cast agent: telegraph cache key, bubble key, dust timing, drip landing, bottle contrast. Not fixed: composer pass disposal on unmount (inherited from Pisa, rendered fine).
+- 2026-11-30 user: skip the draft, render final. Final 2K render started -> out/bernissart/video.mp4 (log render.log). Stopped draft had reached 1575/1806 with no errors.
+- 2026-11-30 DONE: out/bernissart/final.mp4 (1440x2560, 60.2 s, -14.4 LUFS, peak -0.9 dBFS). QA: no black/white/frozen; pops = glitter 97, crossfade starts 399/487/544, bone drop 941-947, apart 1313 (all planned). Not done: Opus max look audit, composer pass disposal fix.
+- 2026-11-30 remixed (chunk_land cue moved to drop+10 = f950), re-muxed final.mp4, uploaded to Drive Dino-series/ep04-bernissart-cartoon (folder 1S8Y9uX_apMgvvgx0QEUHFpq22nsxONRP): ep04-bernissart-cartoon.mp4, caption.txt, tiktok-post.md (local copies in out/ep04-bernissart-cartoon/). gdrive CLI: ~/.gemini/config/plugins/gdrive/skills/gdrive/scripts/gdrive.cmd (PowerShell); per-minute quota errors need a retry.

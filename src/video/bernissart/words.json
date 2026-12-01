@@ -1,0 +1,1682 @@
+[
+{
+"word": "The",
+"start": 0.01,
+"end": 0.17,
+"startFrame": 0,
+"endFrame": 5
+},
+{
+"word": "story",
+"start": 0.17,
+"end": 0.45,
+"startFrame": 5,
+"endFrame": 14
+},
+{
+"word": "goes",
+"start": 0.45,
+"end": 0.67,
+"startFrame": 14,
+"endFrame": 20
+},
+{
+"word": "that",
+"start": 0.67,
+"end": 0.89,
+"startFrame": 20,
+"endFrame": 27
+},
+{
+"word": "miners",
+"start": 0.89,
+"end": 1.23,
+"startFrame": 27,
+"endFrame": 37
+},
+{
+"word": "in",
+"start": 1.23,
+"end": 1.28,
+"startFrame": 37,
+"endFrame": 38
+},
+{
+"word": "Belgium",
+"start": 1.34,
+"end": 1.71,
+"startFrame": 40,
+"endFrame": 51
+},
+{
+"word": "found",
+"start": 1.81,
+"end": 2.04,
+"startFrame": 54,
+"endFrame": 61
+},
+{
+"word": "what",
+"start": 2.04,
+"end": 2.285,
+"startFrame": 61,
+"endFrame": 69
+},
+{
+"word": "looked",
+"start": 2.285,
+"end": 2.53,
+"startFrame": 69,
+"endFrame": 76
+},
+{
+"word": "like",
+"start": 2.53,
+"end": 2.75,
+"startFrame": 76,
+"endFrame": 82
+},
+{
+"word": "a",
+"start": 2.75,
+"end": 2.8,
+"startFrame": 82,
+"endFrame": 84
+},
+{
+"word": "log",
+"start": 2.8,
+"end": 2.85,
+"startFrame": 84,
+"endFrame": 86
+},
+{
+"word": "full",
+"start": 3,
+"end": 3.15,
+"startFrame": 90,
+"endFrame": 94
+},
+{
+"word": "of",
+"start": 3.27,
+"end": 3.333,
+"startFrame": 98,
+"endFrame": 100
+},
+{
+"word": "gold.",
+"start": 3.29,
+"end": 3.72,
+"startFrame": 99,
+"endFrame": 112
+},
+{
+"word": "The",
+"start": 3.72,
+"end": 3.86,
+"startFrame": 112,
+"endFrame": 116
+},
+{
+"word": "museum",
+"start": 3.86,
+"end": 4.14,
+"startFrame": 116,
+"endFrame": 124
+},
+{
+"word": "got",
+"start": 4.14,
+"end": 4.28,
+"startFrame": 124,
+"endFrame": 128
+},
+{
+"word": "eleven",
+"start": 4.28,
+"end": 4.56,
+"startFrame": 128,
+"endFrame": 137
+},
+{
+"word": "mounted",
+"start": 4.56,
+"end": 4.89,
+"startFrame": 137,
+"endFrame": 147
+},
+{
+"word": "dinosaurs",
+"start": 4.89,
+"end": 5.31,
+"startFrame": 147,
+"endFrame": 159
+},
+{
+"word": "out",
+"start": 5.32,
+"end": 5.46,
+"startFrame": 160,
+"endFrame": 164
+},
+{
+"word": "of",
+"start": 5.46,
+"end": 5.55,
+"startFrame": 164,
+"endFrame": 166
+},
+{
+"word": "it.",
+"start": 5.55,
+"end": 5.84,
+"startFrame": 166,
+"endFrame": 175
+},
+{
+"word": "By",
+"start": 5.84,
+"end": 5.95,
+"startFrame": 175,
+"endFrame": 178
+},
+{
+"word": "late",
+"start": 5.95,
+"end": 6.18,
+"startFrame": 178,
+"endFrame": 185
+},
+{
+"word": "March",
+"start": 6.18,
+"end": 6.46,
+"startFrame": 185,
+"endFrame": 194
+},
+{
+"word": "1878,",
+"start": 6.46,
+"end": 7.28,
+"startFrame": 194,
+"endFrame": 218
+},
+{
+"word": "miners",
+"start": 7.28,
+"end": 7.58,
+"startFrame": 218,
+"endFrame": 227
+},
+{
+"word": "at",
+"start": 7.58,
+"end": 7.61,
+"startFrame": 227,
+"endFrame": 228
+},
+{
+"word": "Bernissart",
+"start": 7.7,
+"end": 8.24,
+"startFrame": 231,
+"endFrame": 247
+},
+{
+"word": "had",
+"start": 8.24,
+"end": 8.42,
+"startFrame": 247,
+"endFrame": 253
+},
+{
+"word": "found",
+"start": 8.42,
+"end": 8.71,
+"startFrame": 253,
+"endFrame": 261
+},
+{
+"word": "bones",
+"start": 8.71,
+"end": 9,
+"startFrame": 261,
+"endFrame": 270
+},
+{
+"word": "in",
+"start": 9,
+"end": 9.06,
+"startFrame": 270,
+"endFrame": 272
+},
+{
+"word": "a",
+"start": 9.12,
+"end": 9.18,
+"startFrame": 274,
+"endFrame": 275
+},
+{
+"word": "pocket",
+"start": 9.18,
+"end": 9.51,
+"startFrame": 275,
+"endFrame": 285
+},
+{
+"word": "of",
+"start": 9.58,
+"end": 9.65,
+"startFrame": 287,
+"endFrame": 290
+},
+{
+"word": "clay",
+"start": 9.65,
+"end": 9.8,
+"startFrame": 290,
+"endFrame": 294
+},
+{
+"word": "322",
+"start": 9.97,
+"end": 10.525,
+"startFrame": 299,
+"endFrame": 316
+},
+{
+"word": "metres",
+"start": 10.525,
+"end": 11.08,
+"startFrame": 316,
+"endFrame": 332
+},
+{
+"word": "down.",
+"start": 11.08,
+"end": 11.55,
+"startFrame": 332,
+"endFrame": 346
+},
+{
+"word": "The",
+"start": 11.64,
+"end": 11.79,
+"startFrame": 349,
+"endFrame": 354
+},
+{
+"word": "glitter",
+"start": 11.79,
+"end": 12.15,
+"startFrame": 354,
+"endFrame": 364
+},
+{
+"word": "was",
+"start": 12.15,
+"end": 12.29,
+"startFrame": 364,
+"endFrame": 369
+},
+{
+"word": "pyrite,",
+"start": 12.3,
+"end": 12.6,
+"startFrame": 369,
+"endFrame": 378
+},
+{
+"word": "or",
+"start": 12.6,
+"end": 12.66,
+"startFrame": 378,
+"endFrame": 380
+},
+{
+"word": "fool's",
+"start": 12.8,
+"end": 12.96,
+"startFrame": 384,
+"endFrame": 389
+},
+{
+"word": "gold.",
+"start": 12.99,
+"end": 13.4,
+"startFrame": 390,
+"endFrame": 402
+},
+{
+"word": "On",
+"start": 13.4,
+"end": 13.5,
+"startFrame": 402,
+"endFrame": 405
+},
+{
+"word": "the",
+"start": 13.5,
+"end": 13.65,
+"startFrame": 405,
+"endFrame": 410
+},
+{
+"word": "12th",
+"start": 13.65,
+"end": 13.98,
+"startFrame": 410,
+"endFrame": 419
+},
+{
+"word": "of",
+"start": 14.06,
+"end": 14.15,
+"startFrame": 422,
+"endFrame": 424
+},
+{
+"word": "April,",
+"start": 14.15,
+"end": 14.45,
+"startFrame": 424,
+"endFrame": 434
+},
+{
+"word": "Gustave",
+"start": 14.5,
+"end": 14.765,
+"startFrame": 435,
+"endFrame": 443
+},
+{
+"word": "Arnaut",
+"start": 14.765,
+"end": 15.03,
+"startFrame": 443,
+"endFrame": 451
+},
+{
+"word": "warned",
+"start": 15.04,
+"end": 15.28,
+"startFrame": 451,
+"endFrame": 458
+},
+{
+"word": "the",
+"start": 15.28,
+"end": 15.44,
+"startFrame": 458,
+"endFrame": 463
+},
+{
+"word": "museum",
+"start": 15.44,
+"end": 15.76,
+"startFrame": 463,
+"endFrame": 473
+},
+{
+"word": "by",
+"start": 15.76,
+"end": 15.833,
+"startFrame": 473,
+"endFrame": 475
+},
+{
+"word": "telegram",
+"start": 15.91,
+"end": 16.27,
+"startFrame": 477,
+"endFrame": 488
+},
+{
+"word": "that",
+"start": 16.27,
+"end": 16.47,
+"startFrame": 488,
+"endFrame": 494
+},
+{
+"word": "the",
+"start": 16.52,
+"end": 16.62,
+"startFrame": 496,
+"endFrame": 499
+},
+{
+"word": "bones",
+"start": 16.63,
+"end": 16.92,
+"startFrame": 499,
+"endFrame": 508
+},
+{
+"word": "were",
+"start": 16.92,
+"end": 17.11,
+"startFrame": 508,
+"endFrame": 513
+},
+{
+"word": "already",
+"start": 17.11,
+"end": 17.44,
+"startFrame": 513,
+"endFrame": 523
+},
+{
+"word": "deteriorating.",
+"start": 17.44,
+"end": 18.24,
+"startFrame": 523,
+"endFrame": 547
+},
+{
+"word": "The",
+"start": 18.24,
+"end": 18.4,
+"startFrame": 547,
+"endFrame": 552
+},
+{
+"word": "crew",
+"start": 18.4,
+"end": 18.61,
+"startFrame": 552,
+"endFrame": 558
+},
+{
+"word": "dug",
+"start": 18.61,
+"end": 18.76,
+"startFrame": 558,
+"endFrame": 563
+},
+{
+"word": "out",
+"start": 18.76,
+"end": 18.89,
+"startFrame": 563,
+"endFrame": 567
+},
+{
+"word": "about",
+"start": 19.02,
+"end": 19.19,
+"startFrame": 571,
+"endFrame": 576
+},
+{
+"word": "30",
+"start": 19.19,
+"end": 19.5,
+"startFrame": 576,
+"endFrame": 585
+},
+{
+"word": "skeletons",
+"start": 19.5,
+"end": 19.73,
+"startFrame": 585,
+"endFrame": 592
+},
+{
+"word": "and",
+"start": 20.03,
+"end": 20.15,
+"startFrame": 601,
+"endFrame": 604
+},
+{
+"word": "hauled",
+"start": 20.15,
+"end": 20.45,
+"startFrame": 604,
+"endFrame": 614
+},
+{
+"word": "up",
+"start": 20.45,
+"end": 20.55,
+"startFrame": 614,
+"endFrame": 616
+},
+{
+"word": "nearly",
+"start": 20.55,
+"end": 20.85,
+"startFrame": 616,
+"endFrame": 626
+},
+{
+"word": "600",
+"start": 20.85,
+"end": 21.26,
+"startFrame": 626,
+"endFrame": 638
+},
+{
+"word": "blocks",
+"start": 21.31,
+"end": 21.47,
+"startFrame": 639,
+"endFrame": 644
+},
+{
+"word": "in",
+"start": 21.6,
+"end": 21.69,
+"startFrame": 648,
+"endFrame": 651
+},
+{
+"word": "plaster.",
+"start": 21.72,
+"end": 22.24,
+"startFrame": 652,
+"endFrame": 667
+},
+{
+"word": "Before",
+"start": 22.24,
+"end": 22.52,
+"startFrame": 667,
+"endFrame": 676
+},
+{
+"word": "mounting",
+"start": 22.52,
+"end": 22.9,
+"startFrame": 676,
+"endFrame": 687
+},
+{
+"word": "the",
+"start": 22.9,
+"end": 22.96,
+"startFrame": 687,
+"endFrame": 689
+},
+{
+"word": "first",
+"start": 23.07,
+"end": 23.22,
+"startFrame": 692,
+"endFrame": 697
+},
+{
+"word": "skeleton,",
+"start": 23.3,
+"end": 23.68,
+"startFrame": 699,
+"endFrame": 710
+},
+{
+"word": "preparators",
+"start": 23.71,
+"end": 24.14,
+"startFrame": 711,
+"endFrame": 724
+},
+{
+"word": "strengthened",
+"start": 24.14,
+"end": 24.67,
+"startFrame": 724,
+"endFrame": 740
+},
+{
+"word": "the",
+"start": 24.67,
+"end": 24.8,
+"startFrame": 740,
+"endFrame": 744
+},
+{
+"word": "bones",
+"start": 24.8,
+"end": 25.03,
+"startFrame": 744,
+"endFrame": 751
+},
+{
+"word": "with",
+"start": 25.18,
+"end": 25.22,
+"startFrame": 755,
+"endFrame": 757
+},
+{
+"word": "boiling",
+"start": 25.22,
+"end": 25.5,
+"startFrame": 757,
+"endFrame": 765
+},
+{
+"word": "carpenter's",
+"start": 25.6,
+"end": 25.97,
+"startFrame": 768,
+"endFrame": 779
+},
+{
+"word": "glue.",
+"start": 25.98,
+"end": 26.32,
+"startFrame": 779,
+"endFrame": 790
+},
+{
+"word": "In",
+"start": 26.32,
+"end": 26.4,
+"startFrame": 790,
+"endFrame": 792
+},
+{
+"word": "Brussels,",
+"start": 26.4,
+"end": 26.83,
+"startFrame": 792,
+"endFrame": 805
+},
+{
+"word": "the",
+"start": 26.85,
+"end": 26.96,
+"startFrame": 806,
+"endFrame": 809
+},
+{
+"word": "collection",
+"start": 26.96,
+"end": 27.39,
+"startFrame": 809,
+"endFrame": 822
+},
+{
+"word": "became",
+"start": 27.39,
+"end": 27.65,
+"startFrame": 822,
+"endFrame": 830
+},
+{
+"word": "a",
+"start": 27.65,
+"end": 27.69,
+"startFrame": 830,
+"endFrame": 831
+},
+{
+"word": "showpiece.",
+"start": 27.69,
+"end": 28.12,
+"startFrame": 831,
+"endFrame": 844
+},
+{
+"word": "In",
+"start": 28.12,
+"end": 28.22,
+"startFrame": 844,
+"endFrame": 847
+},
+{
+"word": "the",
+"start": 28.22,
+"end": 28.37,
+"startFrame": 847,
+"endFrame": 851
+},
+{
+"word": "Janlet",
+"start": 28.37,
+"end": 28.72,
+"startFrame": 851,
+"endFrame": 862
+},
+{
+"word": "Wing,",
+"start": 28.72,
+"end": 29.02,
+"startFrame": 862,
+"endFrame": 871
+},
+{
+"word": "bones",
+"start": 29.02,
+"end": 29.27,
+"startFrame": 871,
+"endFrame": 878
+},
+{
+"word": "began",
+"start": 29.27,
+"end": 29.48,
+"startFrame": 878,
+"endFrame": 884
+},
+{
+"word": "to",
+"start": 29.52,
+"end": 29.6,
+"startFrame": 886,
+"endFrame": 888
+},
+{
+"word": "crumble",
+"start": 29.64,
+"end": 30,
+"startFrame": 889,
+"endFrame": 900
+},
+{
+"word": "while",
+"start": 30,
+"end": 30.1,
+"startFrame": 900,
+"endFrame": 903
+},
+{
+"word": "the",
+"start": 30.22,
+"end": 30.32,
+"startFrame": 907,
+"endFrame": 910
+},
+{
+"word": "skeletons",
+"start": 30.32,
+"end": 30.67,
+"startFrame": 910,
+"endFrame": 920
+},
+{
+"word": "were",
+"start": 30.73,
+"end": 30.78,
+"startFrame": 922,
+"endFrame": 923
+},
+{
+"word": "still",
+"start": 30.84,
+"end": 30.99,
+"startFrame": 925,
+"endFrame": 930
+},
+{
+"word": "up",
+"start": 31.05,
+"end": 31.12,
+"startFrame": 932,
+"endFrame": 934
+},
+{
+"word": "on",
+"start": 31.12,
+"end": 31.2,
+"startFrame": 934,
+"endFrame": 936
+},
+{
+"word": "their",
+"start": 31.2,
+"end": 31.39,
+"startFrame": 936,
+"endFrame": 942
+},
+{
+"word": "frames.",
+"start": 31.39,
+"end": 31.8,
+"startFrame": 942,
+"endFrame": 954
+},
+{
+"word": "Luckily,",
+"start": 31.8,
+"end": 32.15,
+"startFrame": 954,
+"endFrame": 964
+},
+{
+"word": "the",
+"start": 32.29,
+"end": 32.33,
+"startFrame": 969,
+"endFrame": 970
+},
+{
+"word": "preparators",
+"start": 32.43,
+"end": 32.92,
+"startFrame": 973,
+"endFrame": 988
+},
+{
+"word": "had",
+"start": 32.92,
+"end": 33.03,
+"startFrame": 988,
+"endFrame": 991
+},
+{
+"word": "scraped",
+"start": 33.06,
+"end": 33.31,
+"startFrame": 992,
+"endFrame": 999
+},
+{
+"word": "out",
+"start": 33.38,
+"end": 33.4,
+"startFrame": 1001,
+"endFrame": 1002
+},
+{
+"word": "the",
+"start": 33.47,
+"end": 33.56,
+"startFrame": 1004,
+"endFrame": 1007
+},
+{
+"word": "pyrite",
+"start": 33.56,
+"end": 33.77,
+"startFrame": 1007,
+"endFrame": 1013
+},
+{
+"word": "they",
+"start": 33.79,
+"end": 33.9,
+"startFrame": 1014,
+"endFrame": 1017
+},
+{
+"word": "could",
+"start": 33.96,
+"end": 34.13,
+"startFrame": 1019,
+"endFrame": 1024
+},
+{
+"word": "see.",
+"start": 34.13,
+"end": 34.4,
+"startFrame": 1024,
+"endFrame": 1032
+},
+{
+"word": "Unluckily,",
+"start": 34.4,
+"end": 34.87,
+"startFrame": 1032,
+"endFrame": 1046
+},
+{
+"word": "some",
+"start": 34.95,
+"end": 35.07,
+"startFrame": 1048,
+"endFrame": 1052
+},
+{
+"word": "of",
+"start": 35.07,
+"end": 35.16,
+"startFrame": 1052,
+"endFrame": 1055
+},
+{
+"word": "it",
+"start": 35.16,
+"end": 35.22,
+"startFrame": 1055,
+"endFrame": 1057
+},
+{
+"word": "was",
+"start": 35.25,
+"end": 35.38,
+"startFrame": 1058,
+"endFrame": 1061
+},
+{
+"word": "still",
+"start": 35.38,
+"end": 35.61,
+"startFrame": 1061,
+"endFrame": 1068
+},
+{
+"word": "inside",
+"start": 35.61,
+"end": 35.87,
+"startFrame": 1068,
+"endFrame": 1076
+},
+{
+"word": "the",
+"start": 35.87,
+"end": 36,
+"startFrame": 1076,
+"endFrame": 1080
+},
+{
+"word": "bones.",
+"start": 36,
+"end": 36.44,
+"startFrame": 1080,
+"endFrame": 1093
+},
+{
+"word": "A",
+"start": 36.44,
+"end": 36.46,
+"startFrame": 1093,
+"endFrame": 1094
+},
+{
+"word": "full",
+"start": 36.53,
+"end": 36.61,
+"startFrame": 1096,
+"endFrame": 1098
+},
+{
+"word": "bottle",
+"start": 36.67,
+"end": 36.88,
+"startFrame": 1100,
+"endFrame": 1106
+},
+{
+"word": "can",
+"start": 36.97,
+"end": 37.09,
+"startFrame": 1109,
+"endFrame": 1113
+},
+{
+"word": "split",
+"start": 37.09,
+"end": 37.32,
+"startFrame": 1113,
+"endFrame": 1120
+},
+{
+"word": "in",
+"start": 37.32,
+"end": 37.41,
+"startFrame": 1120,
+"endFrame": 1122
+},
+{
+"word": "the",
+"start": 37.41,
+"end": 37.44,
+"startFrame": 1122,
+"endFrame": 1123
+},
+{
+"word": "freezer",
+"start": 37.55,
+"end": 37.92,
+"startFrame": 1126,
+"endFrame": 1138
+},
+{
+"word": "when",
+"start": 37.92,
+"end": 38.13,
+"startFrame": 1138,
+"endFrame": 1144
+},
+{
+"word": "water",
+"start": 38.13,
+"end": 38.39,
+"startFrame": 1144,
+"endFrame": 1152
+},
+{
+"word": "turns",
+"start": 38.39,
+"end": 38.65,
+"startFrame": 1152,
+"endFrame": 1160
+},
+{
+"word": "to",
+"start": 38.65,
+"end": 38.73,
+"startFrame": 1160,
+"endFrame": 1162
+},
+{
+"word": "ice",
+"start": 38.85,
+"end": 38.92,
+"startFrame": 1166,
+"endFrame": 1168
+},
+{
+"word": "and",
+"start": 38.92,
+"end": 39.04,
+"startFrame": 1168,
+"endFrame": 1171
+},
+{
+"word": "takes",
+"start": 39.04,
+"end": 39.24,
+"startFrame": 1171,
+"endFrame": 1177
+},
+{
+"word": "up",
+"start": 39.24,
+"end": 39.32,
+"startFrame": 1177,
+"endFrame": 1180
+},
+{
+"word": "more",
+"start": 39.32,
+"end": 39.47,
+"startFrame": 1180,
+"endFrame": 1184
+},
+{
+"word": "room.",
+"start": 39.48,
+"end": 39.8,
+"startFrame": 1184,
+"endFrame": 1194
+},
+{
+"word": "In",
+"start": 39.8,
+"end": 39.92,
+"startFrame": 1194,
+"endFrame": 1198
+},
+{
+"word": "damp",
+"start": 39.92,
+"end": 40.17,
+"startFrame": 1198,
+"endFrame": 1205
+},
+{
+"word": "air,",
+"start": 40.17,
+"end": 40.48,
+"startFrame": 1205,
+"endFrame": 1214
+},
+{
+"word": "leftover",
+"start": 40.5,
+"end": 40.99,
+"startFrame": 1215,
+"endFrame": 1230
+},
+{
+"word": "pyrite",
+"start": 40.99,
+"end": 41.4,
+"startFrame": 1230,
+"endFrame": 1242
+},
+{
+"word": "can",
+"start": 41.4,
+"end": 41.52,
+"startFrame": 1242,
+"endFrame": 1246
+},
+{
+"word": "produce",
+"start": 41.52,
+"end": 41.8,
+"startFrame": 1246,
+"endFrame": 1254
+},
+{
+"word": "acid",
+"start": 41.8,
+"end": 42.24,
+"startFrame": 1254,
+"endFrame": 1267
+},
+{
+"word": "and",
+"start": 42.24,
+"end": 42.38,
+"startFrame": 1267,
+"endFrame": 1271
+},
+{
+"word": "growing",
+"start": 42.38,
+"end": 42.63,
+"startFrame": 1271,
+"endFrame": 1279
+},
+{
+"word": "crystals",
+"start": 42.71,
+"end": 43.07,
+"startFrame": 1281,
+"endFrame": 1292
+},
+{
+"word": "that",
+"start": 43.07,
+"end": 43.1,
+"startFrame": 1292,
+"endFrame": 1293
+},
+{
+"word": "push",
+"start": 43.26,
+"end": 43.39,
+"startFrame": 1298,
+"endFrame": 1302
+},
+{
+"word": "the",
+"start": 43.46,
+"end": 43.57,
+"startFrame": 1304,
+"endFrame": 1307
+},
+{
+"word": "bone",
+"start": 43.57,
+"end": 43.69,
+"startFrame": 1307,
+"endFrame": 1311
+},
+{
+"word": "apart.",
+"start": 43.77,
+"end": 44.16,
+"startFrame": 1313,
+"endFrame": 1325
+},
+{
+"word": "Changes",
+"start": 44.18,
+"end": 44.44,
+"startFrame": 1325,
+"endFrame": 1333
+},
+{
+"word": "in",
+"start": 44.49,
+"end": 44.58,
+"startFrame": 1335,
+"endFrame": 1337
+},
+{
+"word": "temperature",
+"start": 44.58,
+"end": 45.06,
+"startFrame": 1337,
+"endFrame": 1352
+},
+{
+"word": "and",
+"start": 45.11,
+"end": 45.24,
+"startFrame": 1353,
+"endFrame": 1357
+},
+{
+"word": "humidity",
+"start": 45.24,
+"end": 45.55,
+"startFrame": 1357,
+"endFrame": 1366
+},
+{
+"word": "also",
+"start": 45.65,
+"end": 45.77,
+"startFrame": 1370,
+"endFrame": 1373
+},
+{
+"word": "strained",
+"start": 45.87,
+"end": 46.22,
+"startFrame": 1376,
+"endFrame": 1387
+},
+{
+"word": "the",
+"start": 46.22,
+"end": 46.36,
+"startFrame": 1387,
+"endFrame": 1391
+},
+{
+"word": "bone",
+"start": 46.36,
+"end": 46.55,
+"startFrame": 1391,
+"endFrame": 1396
+},
+{
+"word": "and",
+"start": 46.55,
+"end": 46.69,
+"startFrame": 1396,
+"endFrame": 1401
+},
+{
+"word": "glue.",
+"start": 46.69,
+"end": 47.08,
+"startFrame": 1401,
+"endFrame": 1412
+},
+{
+"word": "The",
+"start": 47.08,
+"end": 47.21,
+"startFrame": 1412,
+"endFrame": 1416
+},
+{
+"word": "museum",
+"start": 47.21,
+"end": 47.42,
+"startFrame": 1416,
+"endFrame": 1423
+},
+{
+"word": "took",
+"start": 47.48,
+"end": 47.57,
+"startFrame": 1424,
+"endFrame": 1427
+},
+{
+"word": "the",
+"start": 47.68,
+"end": 47.77,
+"startFrame": 1430,
+"endFrame": 1433
+},
+{
+"word": "mounts",
+"start": 47.77,
+"end": 47.97,
+"startFrame": 1433,
+"endFrame": 1439
+},
+{
+"word": "apart,",
+"start": 48.03,
+"end": 48.36,
+"startFrame": 1441,
+"endFrame": 1451
+},
+{
+"word": "soaked",
+"start": 48.36,
+"end": 48.67,
+"startFrame": 1451,
+"endFrame": 1460
+},
+{
+"word": "the",
+"start": 48.67,
+"end": 48.82,
+"startFrame": 1460,
+"endFrame": 1465
+},
+{
+"word": "bones",
+"start": 48.82,
+"end": 49.08,
+"startFrame": 1465,
+"endFrame": 1472
+},
+{
+"word": "in",
+"start": 49.08,
+"end": 49.16,
+"startFrame": 1472,
+"endFrame": 1475
+},
+{
+"word": "alcohol",
+"start": 49.18,
+"end": 49.53,
+"startFrame": 1475,
+"endFrame": 1486
+},
+{
+"word": "and",
+"start": 49.54,
+"end": 49.69,
+"startFrame": 1486,
+"endFrame": 1491
+},
+{
+"word": "shellac,",
+"start": 49.69,
+"end": 50.08,
+"startFrame": 1491,
+"endFrame": 1502
+},
+{
+"word": "and",
+"start": 50.2,
+"end": 50.24,
+"startFrame": 1506,
+"endFrame": 1507
+},
+{
+"word": "put",
+"start": 50.24,
+"end": 50.37,
+"startFrame": 1507,
+"endFrame": 1511
+},
+{
+"word": "them",
+"start": 50.44,
+"end": 50.58,
+"startFrame": 1513,
+"endFrame": 1517
+},
+{
+"word": "behind",
+"start": 50.64,
+"end": 50.95,
+"startFrame": 1519,
+"endFrame": 1528
+},
+{
+"word": "glass",
+"start": 50.95,
+"end": 51.24,
+"startFrame": 1528,
+"endFrame": 1537
+},
+{
+"word": "to",
+"start": 51.24,
+"end": 51.32,
+"startFrame": 1537,
+"endFrame": 1540
+},
+{
+"word": "steady",
+"start": 51.38,
+"end": 51.6,
+"startFrame": 1541,
+"endFrame": 1548
+},
+{
+"word": "the",
+"start": 51.6,
+"end": 51.7,
+"startFrame": 1548,
+"endFrame": 1551
+},
+{
+"word": "temperature",
+"start": 51.71,
+"end": 52.11,
+"startFrame": 1551,
+"endFrame": 1563
+},
+{
+"word": "and",
+"start": 52.11,
+"end": 52.22,
+"startFrame": 1563,
+"endFrame": 1567
+},
+{
+"word": "humidity.",
+"start": 52.22,
+"end": 52.64,
+"startFrame": 1567,
+"endFrame": 1579
+},
+{
+"word": "In",
+"start": 52.64,
+"end": 52.73,
+"startFrame": 1579,
+"endFrame": 1582
+},
+{
+"word": "1940,",
+"start": 52.73,
+"end": 53.39,
+"startFrame": 1582,
+"endFrame": 1602
+},
+{
+"word": "the",
+"start": 53.39,
+"end": 53.53,
+"startFrame": 1602,
+"endFrame": 1606
+},
+{
+"word": "museum",
+"start": 53.53,
+"end": 53.81,
+"startFrame": 1606,
+"endFrame": 1614
+},
+{
+"word": "sent",
+"start": 53.81,
+"end": 54,
+"startFrame": 1614,
+"endFrame": 1620
+},
+{
+"word": "the",
+"start": 54,
+"end": 54.14,
+"startFrame": 1620,
+"endFrame": 1624
+},
+{
+"word": "fool's",
+"start": 54.14,
+"end": 54.42,
+"startFrame": 1624,
+"endFrame": 1633
+},
+{
+"word": "gold",
+"start": 54.42,
+"end": 54.64,
+"startFrame": 1633,
+"endFrame": 1639
+},
+{
+"word": "back",
+"start": 54.64,
+"end": 54.76,
+"startFrame": 1639,
+"endFrame": 1643
+},
+{
+"word": "underground",
+"start": 54.84,
+"end": 55.26,
+"startFrame": 1645,
+"endFrame": 1658
+},
+{
+"word": "to",
+"start": 55.26,
+"end": 55.34,
+"startFrame": 1658,
+"endFrame": 1660
+},
+{
+"word": "protect",
+"start": 55.34,
+"end": 55.57,
+"startFrame": 1660,
+"endFrame": 1667
+},
+{
+"word": "the",
+"start": 55.68,
+"end": 55.74,
+"startFrame": 1670,
+"endFrame": 1672
+},
+{
+"word": "dinosaurs",
+"start": 55.75,
+"end": 56.12,
+"startFrame": 1672,
+"endFrame": 1684
+},
+{
+"word": "from",
+"start": 56.23,
+"end": 56.29,
+"startFrame": 1687,
+"endFrame": 1689
+},
+{
+"word": "bombing.",
+"start": 56.29,
+"end": 56.76,
+"startFrame": 1689,
+"endFrame": 1703
+},
+{
+"word": "The",
+"start": 56.76,
+"end": 56.88,
+"startFrame": 1703,
+"endFrame": 1706
+},
+{
+"word": "cellar",
+"start": 56.88,
+"end": 57.09,
+"startFrame": 1706,
+"endFrame": 1713
+},
+{
+"word": "was",
+"start": 57.12,
+"end": 57.24,
+"startFrame": 1714,
+"endFrame": 1717
+},
+{
+"word": "so",
+"start": 57.24,
+"end": 57.28,
+"startFrame": 1717,
+"endFrame": 1718
+},
+{
+"word": "damp",
+"start": 57.33,
+"end": 57.49,
+"startFrame": 1720,
+"endFrame": 1725
+},
+{
+"word": "they",
+"start": 57.59,
+"end": 57.72,
+"startFrame": 1728,
+"endFrame": 1732
+},
+{
+"word": "brought",
+"start": 57.72,
+"end": 58,
+"startFrame": 1732,
+"endFrame": 1740
+},
+{
+"word": "the",
+"start": 58,
+"end": 58.11,
+"startFrame": 1740,
+"endFrame": 1743
+},
+{
+"word": "bones",
+"start": 58.2,
+"end": 58.29,
+"startFrame": 1746,
+"endFrame": 1749
+},
+{
+"word": "back",
+"start": 58.37,
+"end": 58.48,
+"startFrame": 1751,
+"endFrame": 1754
+},
+{
+"word": "upstairs",
+"start": 58.48,
+"end": 58.8,
+"startFrame": 1754,
+"endFrame": 1764
+},
+{
+"word": "before",
+"start": 58.8,
+"end": 59.04,
+"startFrame": 1764,
+"endFrame": 1771
+},
+{
+"word": "the",
+"start": 59.04,
+"end": 59.16,
+"startFrame": 1771,
+"endFrame": 1775
+},
+{
+"word": "war",
+"start": 59.16,
+"end": 59.25,
+"startFrame": 1775,
+"endFrame": 1778
+},
+{
+"word": "ended.",
+"start": 59.28,
+"end": 59.6,
+"startFrame": 1778,
+"endFrame": 1788
+}
+]
